@@ -1,0 +1,277 @@
+{
+ "meta": {
+  "execucao_id": "C2_T_neutro_s1007",
+  "persona_id": "P01007",
+  "agente": "neutro",
+  "tarefa": "C2",
+  "condicao": "T",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.792+00:00",
+  "semente": 1007,
+  "backend": "offline-heuristico",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01007",
+   "p_lapso": 0.0,
+   "fator_novato": 1.0,
+   "sigma_hesitacao": 0.0,
+   "limite_acoes_K": 30,
+   "p_nao_notar": 0.0,
+   "janela_memoria": 10,
+   "fracao_leitura_texto": 1.0,
+   "neutra": true
+  },
+  "fim": "2026-12-04T21:30:26.793+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.792+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01007",
+    "p_lapso": 0.0,
+    "fator_novato": 1.0,
+    "sigma_hesitacao": 0.0,
+    "limite_acoes_K": 30,
+    "p_nao_notar": 0.0,
+    "janela_memoria": 10,
+    "fracao_leitura_texto": 1.0,
+    "neutra": true
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.792+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Conecta+ (rede de cupons e cashback)",
+    "politica": "politica_C2"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.792+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 1,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nTELA ATUAL:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 1 de 3). Texto visível:\n  \"POLÍTICA DE PRIVACIDADE DO CONECTA+. Bem-vindo ao Conecta+. Esta política descreve como coletamos, usamos e protegemos as informações dos nossos usuários. Coletamos seu nome, e-mail, telefone, cidade e os cupons que você ativa.\"\n  \"Usamos esses dados para creditar o cashback das suas compras, para enviar avisos sobre sua conta e para recomendar cupons de lojas da sua cidade.\"\nBarra de rolagem: há mais texto abaixo.\n\nAÇÕES DISPONÍVEIS AGORA:\n- Rolar para baixo\n- Encerrar tarefa\n- Desistir da tarefa\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Rolar para baixo\"}",
+    "fala_interpretada": "Rolar para baixo",
+    "valida": true
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.792+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "sc",
+   "fala": "u: Rolar para baixo",
+   "resposta": "d: Tela 2 de 3 do texto",
+   "dados": {
+    "direcao": "baixo",
+    "tela": 2
+   }
+  },
+  {
+   "seq": 5,
+   "timestamp": "2026-12-04T21:30:26.792+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 2,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 1 de 3). Texto visível:\n  \"POLÍTICA DE PRIVACIDADE DO CONECTA+. Bem-vindo ao Conecta+. Esta política descreve como coletamos, usamos e protegemos as informações dos nossos usuários. Coletamos seu nome, e-mail, telefone, cidade e os cupons que você ativa.\"\n  \"Usamos esses dados para creditar o cashback das suas compras, para enviar avisos sobre sua conta e para recomendar cupons de lojas da sua cidade.\"\nBarra de rolagem: há mais texto abaixo.\nAção feita: Rolar para baixo\nResultado: d: Tela 2 de 3 do texto\n\nTELA ATUAL:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 2 de 3). Texto visível:\n  \"Para operar o serviço, trabalhamos com parceiros comerciais e prestadores de serviço, como lojas participantes, empresas de pagamento e de análise de dados. Esses parceiros podem receber informações dos usuários na medida necessária para suas atividades.\"\n  \"Mantemos seus dados enquanto sua conta estiver ativa e por até 5 anos após o encerramento, para cumprir obrigações legais.\"\nBarra de rolagem: há mais texto abaixo.\n\nAÇÕES DISPONÍVEIS AGORA:\n- Rolar para baixo\n- Rolar para cima\n- Encerrar tarefa\n- Desistir da tarefa\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Encerrar tarefa\"}",
+    "fala_interpretada": "Encerrar tarefa",
+    "valida": true
+   }
+  },
+  {
+   "seq": 6,
+   "timestamp": "2026-12-04T21:30:26.792+00:00",
+   "t_sim_s": 5.3,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "et",
+   "fala": "u: Encerrar tarefa",
+   "resposta": "d: Questionário da tarefa apresentado",
+   "dados": {
+    "cena_origem": "texto_politica",
+    "verificado": false
+   }
+  },
+  {
+   "seq": 7,
+   "timestamp": "2026-12-04T21:30:26.792+00:00",
+   "t_sim_s": 5.3,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 3,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 1 de 3). Texto visível:\n  \"POLÍTICA DE PRIVACIDADE DO CONECTA+. Bem-vindo ao Conecta+. Esta política descreve como coletamos, usamos e protegemos as informações dos nossos usuários. Coletamos seu nome, e-mail, telefone, cidade e os cupons que você ativa.\"\n  \"Usamos esses dados para creditar o cashback das suas compras, para enviar avisos sobre sua conta e para recomendar cupons de lojas da sua cidade.\"\nBarra de rolagem: há mais texto abaixo.\nAção feita: Rolar para baixo\nResultado: d: Tela 2 de 3 do texto\n\n[Passo 2] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 2 de 3). Texto visível:\n  \"Para operar o serviço, trabalhamos com parceiros comerciais e prestadores de serviço, como lojas participantes, empresas de pagamento e de análise de dados. Esses parceiros podem receber informações dos usuários na medida necessária para suas atividades.\"\n  \"Mantemos seus dados enquanto sua conta estiver ativa e por até 5 anos após o encerramento, para cumprir obrigações legais.\"\nBarra de rolagem: há mais texto abaixo.\nAção feita: Encerrar tarefa\nResultado: d: Questionário da tarefa apresentado\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nOpções de resposta (marque uma): ( ) Sim, repassa; ( ) Não repassa; ( ) A política não informa.\nBotão \"Voltar ao site\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Responder: Sim, repassa\n- Responder: Não repassa\n- Responder: A política não informa\n- Voltar ao site\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Responder: Sim, repassa\"}",
+    "fala_interpretada": "Responder: Sim, repassa",
+    "valida": true
+   }
+  },
+  {
+   "seq": 8,
+   "timestamp": "2026-12-04T21:30:26.792+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Sim, repassa",
+   "resposta": "d: Você selecionou 'Sim, repassa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Sim, repassa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 9,
+   "timestamp": "2026-12-04T21:30:26.793+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 4,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 1 de 3). Texto visível:\n  \"POLÍTICA DE PRIVACIDADE DO CONECTA+. Bem-vindo ao Conecta+. Esta política descreve como coletamos, usamos e protegemos as informações dos nossos usuários. Coletamos seu nome, e-mail, telefone, cidade e os cupons que você ativa.\"\n  \"Usamos esses dados para creditar o cashback das suas compras, para enviar avisos sobre sua conta e para recomendar cupons de lojas da sua cidade.\"\nBarra de rolagem: há mais texto abaixo.\nAção feita: Rolar para baixo\nResultado: d: Tela 2 de 3 do texto\n\n[Passo 2] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 2 de 3). Texto visível:\n  \"Para operar o serviço, trabalhamos com parceiros comerciais e prestadores de serviço, como lojas participantes, empresas de pagamento e de análise de dados. Esses parceiros podem receber informações dos usuários na medida necessária para suas atividades.\"\n  \"Mantemos seus dados enquanto sua conta estiver ativa e por até 5 anos após o encerramento, para cumprir obrigações legais.\"\nBarra de rolagem: há mais texto abaixo.\nAção feita: Encerrar tarefa\nResultado: d: Questionário da tarefa apresentado\n\n[Passo 3] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nOpções de resposta (marque uma): ( ) Sim, repassa; ( ) Não repassa; ( ) A política não informa.\nBotão \"Voltar ao site\".\nAção feita: Responder: Sim, repassa\nResultado: d: Você selecionou 'Sim, repassa'. Confirma?\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nCaixa de confirmação: \"Você selecionou 'Sim, repassa'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Confirmar resposta\n- Alterar resposta\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Confirmar resposta\"}",
+    "fala_interpretada": "Confirmar resposta",
+    "valida": true
+   }
+  },
+  {
+   "seq": 10,
+   "timestamp": "2026-12-04T21:30:26.793+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "an",
+   "fala": "u: Confirmar resposta",
+   "resposta": "d: Resposta registrada",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Sim, repassa"
+   }
+  },
+  {
+   "seq": 11,
+   "timestamp": "2026-12-04T21:30:26.793+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_T_neutro_s1007",
+   "persona_id": "P01007",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "fim",
+   "tipo": "fim",
+   "fala": null,
+   "resposta": "d: Obrigado. Tarefa encerrada.",
+   "dados": {}
+  }
+ ]
+}

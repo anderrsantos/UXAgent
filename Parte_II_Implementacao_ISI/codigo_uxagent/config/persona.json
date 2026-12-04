@@ -1,0 +1,11 @@
+{
+  "_nota": "Distribuições dos mecanismos comportamentais da persona. Ficam FORA do prompt: o LLM nunca recebe este arquivo nem os valores amostrados.",
+  "persona": "Adulto leigo brasileiro, sem formação em direito ou tecnologia; ler a política é meta secundária.",
+  "p_lapso": {"dist": "beta", "a": 2, "b": 18, "nota": "probabilidade de, a cada passo, executar uma fala diferente da pretendida (deslize motor/lapso)"},
+  "fator_novato": {"dist": "uniforme", "min": 1.5, "max": 3.0, "nota": "multiplica o operador M do KLM na hesitação"},
+  "sigma_hesitacao": {"dist": "fixo", "valor": 0.35, "nota": "desvio do log-normal da hesitação"},
+  "limite_acoes_K": {"dist": "inteiro", "min": 10, "max": 18, "nota": "limite de tentativas; ao atingir, a execução é abandonada (ab)"},
+  "p_nao_notar": {"dist": "beta", "a": 2, "b": 8, "nota": "filtro de affordance: chance de um botão secundário (Ver motivo, Ajuda) não ser percebido no passo"},
+  "janela_memoria": {"dist": "inteiro", "min": 1, "max": 4, "nota": "quantos passos anteriores ficam no contexto (falha de memória)"},
+  "fracao_leitura_texto": {"dist": "uniforme", "min": 0.5, "max": 1.0, "nota": "fração de cada tela de texto (condição T) efetivamente lida"}
+}

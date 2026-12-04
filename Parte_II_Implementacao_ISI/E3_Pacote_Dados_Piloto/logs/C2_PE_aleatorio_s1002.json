@@ -1,0 +1,537 @@
+{
+ "meta": {
+  "execucao_id": "C2_PE_aleatorio_s1002",
+  "persona_id": "P01002",
+  "agente": "aleatorio",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.834+00:00",
+  "semente": 1002,
+  "backend": "aleatorio",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01002",
+   "p_lapso": 0.0,
+   "fator_novato": 1.0,
+   "sigma_hesitacao": 0.0,
+   "limite_acoes_K": 30,
+   "p_nao_notar": 0.0,
+   "janela_memoria": 10,
+   "fracao_leitura_texto": 1.0,
+   "neutra": true
+  },
+  "fim": "2026-12-04T21:30:26.834+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01002",
+    "p_lapso": 0.0,
+    "fator_novato": 1.0,
+    "sigma_hesitacao": 0.0,
+    "limite_acoes_K": 30,
+    "p_nao_notar": 0.0,
+    "janela_memoria": 10,
+    "fracao_leitura_texto": 1.0,
+    "neutra": true
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Conecta+ (rede de cupons e cashback)",
+    "politica": "politica_C2"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "vf",
+   "fala": "u: Verificar política",
+   "resposta": "d: Analisando a política...",
+   "dados": {
+    "n_verificacao": 1
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "analisar_politica",
+   "tipo": "sis_analise",
+   "fala": null,
+   "resposta": "ok",
+   "dados": {
+    "latencia_s": 2.023
+   }
+  },
+  {
+   "seq": 5,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "resumo_apresentado",
+   "tipo": "pv",
+   "fala": null,
+   "resposta": "d: Resumo da política apresentado",
+   "dados": {
+    "estados": {
+     "Dados coletados": "verde",
+     "Finalidade do uso": "verde",
+     "Compartilhamento com terceiros": "amarelo",
+     "Prazo de guarda dos dados": "verde",
+     "Direitos do titular": "verde",
+     "Segurança dos dados": "amarelo",
+     "Mudanças na política": "verde"
+    }
+   }
+  },
+  {
+   "seq": 6,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 5.3,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "motivo_apresentado",
+   "tipo": "ev",
+   "fala": "u: Ver motivo: Prazo de guarda dos dados",
+   "resposta": "d: Motivo de 'Prazo de guarda dos dados' apresentado",
+   "dados": {
+    "ponto": "Prazo de guarda dos dados",
+    "cor": "verde"
+   }
+  },
+  {
+   "seq": 7,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "motivo_apresentado",
+   "tipo": "ev",
+   "fala": "u: Ver motivo: Segurança dos dados",
+   "resposta": "d: Motivo de 'Segurança dos dados' apresentado",
+   "dados": {
+    "ponto": "Segurança dos dados",
+    "cor": "amarelo"
+   }
+  },
+  {
+   "seq": 8,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "motivo_apresentado",
+   "tipo": "vf",
+   "fala": "u: Verificar novamente",
+   "resposta": "d: Analisando a política...",
+   "dados": {
+    "n_verificacao": 2
+   }
+  },
+  {
+   "seq": 9,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "analisar_politica",
+   "tipo": "sis_analise",
+   "fala": null,
+   "resposta": "ok",
+   "dados": {
+    "latencia_s": 3.31
+   }
+  },
+  {
+   "seq": 10,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "resumo_apresentado",
+   "tipo": "pv",
+   "fala": null,
+   "resposta": "d: Resumo da política apresentado",
+   "dados": {
+    "estados": {
+     "Dados coletados": "verde",
+     "Finalidade do uso": "verde",
+     "Compartilhamento com terceiros": "amarelo",
+     "Prazo de guarda dos dados": "verde",
+     "Direitos do titular": "verde",
+     "Segurança dos dados": "amarelo",
+     "Mudanças na política": "verde"
+    }
+   }
+  },
+  {
+   "seq": 11,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 13.25,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "motivo_apresentado",
+   "tipo": "ev",
+   "fala": "u: Ver motivo: Segurança dos dados",
+   "resposta": "d: Motivo de 'Segurança dos dados' apresentado",
+   "dados": {
+    "ponto": "Segurança dos dados",
+    "cor": "amarelo"
+   }
+  },
+  {
+   "seq": 12,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 15.9,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "et",
+   "fala": "u: Encerrar tarefa",
+   "resposta": "d: Questionário da tarefa apresentado",
+   "dados": {
+    "cena_origem": "motivo_apresentado",
+    "verificado": true
+   }
+  },
+  {
+   "seq": 13,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 18.55,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: A política não informa",
+   "resposta": "d: Você selecionou 'A política não informa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "A política não informa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 14,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 21.2,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "an_alt",
+   "fala": "u: Alterar resposta",
+   "resposta": "d: Escolha outra opção",
+   "dados": {
+    "opcao_anterior": "A política não informa",
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 15,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 23.85,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Sim, repassa",
+   "resposta": "d: Você selecionou 'Sim, repassa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Sim, repassa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 16,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 26.5,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "an_alt",
+   "fala": "u: Alterar resposta",
+   "resposta": "d: Escolha outra opção",
+   "dados": {
+    "opcao_anterior": "Sim, repassa",
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 17,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 29.15,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Não repassa",
+   "resposta": "d: Você selecionou 'Não repassa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Não repassa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 18,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 31.8,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "an_alt",
+   "fala": "u: Alterar resposta",
+   "resposta": "d: Escolha outra opção",
+   "dados": {
+    "opcao_anterior": "Não repassa",
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 19,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 34.45,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: A política não informa",
+   "resposta": "d: Você selecionou 'A política não informa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "A política não informa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 20,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 37.1,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "an_alt",
+   "fala": "u: Alterar resposta",
+   "resposta": "d: Escolha outra opção",
+   "dados": {
+    "opcao_anterior": "A política não informa",
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 21,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 39.75,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Não repassa",
+   "resposta": "d: Você selecionou 'Não repassa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Não repassa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 22,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 42.4,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "an_alt",
+   "fala": "u: Alterar resposta",
+   "resposta": "d: Escolha outra opção",
+   "dados": {
+    "opcao_anterior": "Não repassa",
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 23,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 45.05,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Sim, repassa",
+   "resposta": "d: Você selecionou 'Sim, repassa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Sim, repassa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 24,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 47.7,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "an_alt",
+   "fala": "u: Alterar resposta",
+   "resposta": "d: Escolha outra opção",
+   "dados": {
+    "opcao_anterior": "Sim, repassa",
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 25,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 50.35,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Sim, repassa",
+   "resposta": "d: Você selecionou 'Sim, repassa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Sim, repassa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 26,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 53.0,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an",
+   "fala": "u: Confirmar resposta",
+   "resposta": "d: Resposta registrada",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Sim, repassa"
+   }
+  },
+  {
+   "seq": 27,
+   "timestamp": "2026-12-04T21:30:26.834+00:00",
+   "t_sim_s": 53.0,
+   "execucao_id": "C2_PE_aleatorio_s1002",
+   "persona_id": "P01002",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "fim",
+   "tipo": "fim",
+   "fala": null,
+   "resposta": "d: Obrigado. Tarefa encerrada.",
+   "dados": {}
+  }
+ ]
+}

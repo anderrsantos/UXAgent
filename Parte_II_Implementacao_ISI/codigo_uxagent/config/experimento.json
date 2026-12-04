@@ -1,0 +1,29 @@
+{
+  "versao_interface": "1.0",
+  "modelo": {
+    "backend": "anthropic",
+    "nome": "claude-haiku-4-5",
+    "temperatura": 0.7,
+    "max_tokens": 200,
+    "tentativas_formato": 2
+  },
+  "sistema": {
+    "p_falha_analise": 0.10,
+    "latencia_analise_s": [1.5, 4.0],
+    "paragrafos_por_tela_T": 2
+  },
+  "tempos_motores_s": {"clique": 1.30},
+  "tarefas_calibracao": ["C1", "C2"],
+  "tarefas_validacao": ["V1", "V2"],
+  "condicoes_por_tarefa": {
+    "C1": ["P", "PE"],
+    "C2": ["T", "P", "PE"],
+    "V1": ["T", "P", "PE"],
+    "V2": ["P", "PE"]
+  },
+  "piloto": {
+    "n_por_celula": 10,
+    "semente_base": 1000,
+    "agentes": ["persona", "neutro", "aleatorio"]
+  }
+}

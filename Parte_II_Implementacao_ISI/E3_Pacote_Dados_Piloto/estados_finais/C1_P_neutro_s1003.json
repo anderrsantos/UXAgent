@@ -1,0 +1,19 @@
+{
+ "execucao_id": "C1_P_neutro_s1003",
+ "tarefa": "C1",
+ "condicao": "P",
+ "versao_interface": "1.0",
+ "cena_final": "fim",
+ "concluida": true,
+ "abandonada": false,
+ "motivo_abandono": null,
+ "respostas": {
+  "Q": "Não aceitaria"
+ },
+ "verificado": true,
+ "n_verificacoes": 1,
+ "motivos_abertos": [],
+ "telas_texto_lidas": [],
+ "n_ajuda": 0,
+ "acoes": 4
+}

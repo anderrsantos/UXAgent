@@ -1,0 +1,22 @@
+{
+  "id": "politica_C2",
+  "site": "Conecta+ (rede de cupons e cashback)",
+  "observacao_autoria": "Política fictícia, escrita para o estudo. Estados e motivos representam o resumo da IA congelado na versão 1.0 da interface.",
+  "texto_completo": [
+    "POLÍTICA DE PRIVACIDADE DO CONECTA+. Bem-vindo ao Conecta+. Esta política descreve como coletamos, usamos e protegemos as informações dos nossos usuários. Coletamos seu nome, e-mail, telefone, cidade e os cupons que você ativa.",
+    "Usamos esses dados para creditar o cashback das suas compras, para enviar avisos sobre sua conta e para recomendar cupons de lojas da sua cidade.",
+    "Para operar o serviço, trabalhamos com parceiros comerciais e prestadores de serviço, como lojas participantes, empresas de pagamento e de análise de dados. Esses parceiros podem receber informações dos usuários na medida necessária para suas atividades.",
+    "Mantemos seus dados enquanto sua conta estiver ativa e por até 5 anos após o encerramento, para cumprir obrigações legais.",
+    "Você pode acessar, corrigir ou excluir seus dados na área Minha Conta. Adotamos medidas de segurança adequadas para proteger as informações.",
+    "Se esta política mudar, avisaremos você por e-mail com 30 dias de antecedência."
+  ],
+  "pontos": [
+    {"nome": "Dados coletados", "estado": "em_ordem", "motivo": "A política lista os dados coletados (nome, e-mail, telefone, cidade e cupons ativados) e para que servem."},
+    {"nome": "Finalidade do uso", "estado": "em_ordem", "motivo": "A política dá finalidades específicas: creditar cashback, avisar sobre a conta e recomendar cupons da cidade."},
+    {"nome": "Compartilhamento com terceiros", "estado": "atencao", "motivo": "A política diz que 'parceiros comerciais e prestadores de serviço' podem receber informações dos usuários, sem dizer quais empresas nem quais dados."},
+    {"nome": "Prazo de guarda dos dados", "estado": "em_ordem", "motivo": "A política define o prazo: enquanto a conta estiver ativa e até 5 anos após o encerramento."},
+    {"nome": "Direitos do titular", "estado": "em_ordem", "motivo": "A política explica onde exercer os direitos: na área Minha Conta."},
+    {"nome": "Segurança dos dados", "estado": "atencao", "motivo": "A política só diz que adota 'medidas de segurança adequadas', sem descrever quais."},
+    {"nome": "Mudanças na política", "estado": "em_ordem", "motivo": "A política promete aviso por e-mail com 30 dias de antecedência."}
+  ]
+}

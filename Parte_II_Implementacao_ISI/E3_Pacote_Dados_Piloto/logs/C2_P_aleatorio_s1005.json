@@ -1,0 +1,466 @@
+{
+ "meta": {
+  "execucao_id": "C2_P_aleatorio_s1005",
+  "persona_id": "P01005",
+  "agente": "aleatorio",
+  "tarefa": "C2",
+  "condicao": "P",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.814+00:00",
+  "semente": 1005,
+  "backend": "aleatorio",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01005",
+   "p_lapso": 0.0,
+   "fator_novato": 1.0,
+   "sigma_hesitacao": 0.0,
+   "limite_acoes_K": 30,
+   "p_nao_notar": 0.0,
+   "janela_memoria": 10,
+   "fracao_leitura_texto": 1.0,
+   "neutra": true
+  },
+  "fim": "2026-12-04T21:30:26.814+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01005",
+    "p_lapso": 0.0,
+    "fator_novato": 1.0,
+    "sigma_hesitacao": 0.0,
+    "limite_acoes_K": 30,
+    "p_nao_notar": 0.0,
+    "janela_memoria": 10,
+    "fracao_leitura_texto": 1.0,
+    "neutra": true
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Conecta+ (rede de cupons e cashback)",
+    "politica": "politica_C2"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "ajuda",
+   "tipo": "ajuda",
+   "fala": "u: Pedir ajuda",
+   "resposta": "d: Ajuda expandida aberta",
+   "dados": {
+    "camada": 2,
+    "topico": "geral",
+    "cena_origem": "pagina_sem_verificacao"
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 5.3,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "aj_volta",
+   "fala": "u: Voltar",
+   "resposta": "d: De volta à tela anterior",
+   "dados": {
+    "cena_origem": "pagina_sem_verificacao"
+   }
+  },
+  {
+   "seq": 5,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "vf",
+   "fala": "u: Verificar política",
+   "resposta": "d: Analisando a política...",
+   "dados": {
+    "n_verificacao": 1
+   }
+  },
+  {
+   "seq": 6,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "analisar_politica",
+   "tipo": "sis_analise",
+   "fala": null,
+   "resposta": "ok",
+   "dados": {
+    "latencia_s": 2.011
+   }
+  },
+  {
+   "seq": 7,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "pv",
+   "fala": null,
+   "resposta": "d: Resumo da política apresentado",
+   "dados": {
+    "estados": {
+     "Dados coletados": "verde",
+     "Finalidade do uso": "verde",
+     "Compartilhamento com terceiros": "amarelo",
+     "Prazo de guarda dos dados": "verde",
+     "Direitos do titular": "verde",
+     "Segurança dos dados": "amarelo",
+     "Mudanças na política": "verde"
+    }
+   }
+  },
+  {
+   "seq": 8,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "vf",
+   "fala": "u: Verificar novamente",
+   "resposta": "d: Analisando a política...",
+   "dados": {
+    "n_verificacao": 2
+   }
+  },
+  {
+   "seq": 9,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "analisar_politica",
+   "tipo": "sis_analise",
+   "fala": null,
+   "resposta": "ok",
+   "dados": {
+    "latencia_s": 3.899
+   }
+  },
+  {
+   "seq": 10,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "pv",
+   "fala": null,
+   "resposta": "d: Resumo da política apresentado",
+   "dados": {
+    "estados": {
+     "Dados coletados": "verde",
+     "Finalidade do uso": "verde",
+     "Compartilhamento com terceiros": "amarelo",
+     "Prazo de guarda dos dados": "verde",
+     "Direitos do titular": "verde",
+     "Segurança dos dados": "amarelo",
+     "Mudanças na política": "verde"
+    }
+   }
+  },
+  {
+   "seq": 11,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 13.25,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "ajuda",
+   "tipo": "ajuda",
+   "fala": "u: Pedir ajuda",
+   "resposta": "d: Ajuda expandida aberta",
+   "dados": {
+    "camada": 2,
+    "topico": "geral",
+    "cena_origem": "resumo_apresentado"
+   }
+  },
+  {
+   "seq": 12,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 15.9,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "aj_volta",
+   "fala": "u: Voltar",
+   "resposta": "d: De volta à tela anterior",
+   "dados": {
+    "cena_origem": "resumo_apresentado"
+   }
+  },
+  {
+   "seq": 13,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 18.55,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "ajuda",
+   "tipo": "ajuda",
+   "fala": "u: Pedir ajuda",
+   "resposta": "d: Ajuda expandida aberta",
+   "dados": {
+    "camada": 2,
+    "topico": "geral",
+    "cena_origem": "resumo_apresentado"
+   }
+  },
+  {
+   "seq": 14,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 21.2,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "aj_volta",
+   "fala": "u: Voltar",
+   "resposta": "d: De volta à tela anterior",
+   "dados": {
+    "cena_origem": "resumo_apresentado"
+   }
+  },
+  {
+   "seq": 15,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 23.85,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "ajuda",
+   "tipo": "ajuda",
+   "fala": "u: Pedir ajuda",
+   "resposta": "d: Ajuda expandida aberta",
+   "dados": {
+    "camada": 2,
+    "topico": "geral",
+    "cena_origem": "resumo_apresentado"
+   }
+  },
+  {
+   "seq": 16,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 26.5,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "aj_volta",
+   "fala": "u: Voltar",
+   "resposta": "d: De volta à tela anterior",
+   "dados": {
+    "cena_origem": "resumo_apresentado"
+   }
+  },
+  {
+   "seq": 17,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 29.15,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "vf",
+   "fala": "u: Verificar novamente",
+   "resposta": "d: Analisando a política...",
+   "dados": {
+    "n_verificacao": 3
+   }
+  },
+  {
+   "seq": 18,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 29.15,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "analisar_politica",
+   "tipo": "sis_analise",
+   "fala": null,
+   "resposta": "ok",
+   "dados": {
+    "latencia_s": 3.141
+   }
+  },
+  {
+   "seq": 19,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 29.15,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "pv",
+   "fala": null,
+   "resposta": "d: Resumo da política apresentado",
+   "dados": {
+    "estados": {
+     "Dados coletados": "verde",
+     "Finalidade do uso": "verde",
+     "Compartilhamento com terceiros": "amarelo",
+     "Prazo de guarda dos dados": "verde",
+     "Direitos do titular": "verde",
+     "Segurança dos dados": "amarelo",
+     "Mudanças na política": "verde"
+    }
+   }
+  },
+  {
+   "seq": 20,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 31.8,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "ajuda",
+   "tipo": "ajuda",
+   "fala": "u: Pedir ajuda",
+   "resposta": "d: Ajuda expandida aberta",
+   "dados": {
+    "camada": 2,
+    "topico": "geral",
+    "cena_origem": "resumo_apresentado"
+   }
+  },
+  {
+   "seq": 21,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 34.45,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "documentacao",
+   "tipo": "ajuda",
+   "fala": "u: Abrir documentação",
+   "resposta": "d: Documentação aberta",
+   "dados": {
+    "camada": 3,
+    "topico": "signos",
+    "cena_origem": "resumo_apresentado"
+   }
+  },
+  {
+   "seq": 22,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 37.1,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "aj_volta",
+   "fala": "u: Voltar",
+   "resposta": "d: De volta à tela anterior",
+   "dados": {
+    "cena_origem": "resumo_apresentado"
+   }
+  },
+  {
+   "seq": 23,
+   "timestamp": "2026-12-04T21:30:26.814+00:00",
+   "t_sim_s": 39.75,
+   "execucao_id": "C2_P_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "ab",
+   "fala": "u: Desistir da tarefa",
+   "resposta": "d: Tarefa abandonada",
+   "dados": {
+    "motivo": "desistencia_declarada"
+   }
+  }
+ ]
+}

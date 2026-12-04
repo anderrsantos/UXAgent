@@ -1,0 +1,17 @@
+{
+ "execucao_id": "C2_PE_aleatorio_s1000",
+ "tarefa": "C2",
+ "condicao": "PE",
+ "versao_interface": "1.0",
+ "cena_final": "abandonada",
+ "concluida": false,
+ "abandonada": true,
+ "motivo_abandono": "desistencia_declarada",
+ "respostas": {},
+ "verificado": false,
+ "n_verificacoes": 0,
+ "motivos_abertos": [],
+ "telas_texto_lidas": [],
+ "n_ajuda": 0,
+ "acoes": 1
+}

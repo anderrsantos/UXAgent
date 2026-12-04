@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "execucao_id": "C1_PE_aleatorio_s1006",
+  "persona_id": "P01006",
+  "agente": "aleatorio",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.777+00:00",
+  "semente": 1006,
+  "backend": "aleatorio",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01006",
+   "p_lapso": 0.0,
+   "fator_novato": 1.0,
+   "sigma_hesitacao": 0.0,
+   "limite_acoes_K": 30,
+   "p_nao_notar": 0.0,
+   "janela_memoria": 10,
+   "fracao_leitura_texto": 1.0,
+   "neutra": true
+  },
+  "fim": "2026-12-04T21:30:26.778+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.777+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_aleatorio_s1006",
+   "persona_id": "P01006",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01006",
+    "p_lapso": 0.0,
+    "fator_novato": 1.0,
+    "sigma_hesitacao": 0.0,
+    "limite_acoes_K": 30,
+    "p_nao_notar": 0.0,
+    "janela_memoria": 10,
+    "fracao_leitura_texto": 1.0,
+    "neutra": true
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.777+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_aleatorio_s1006",
+   "persona_id": "P01006",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Vitrine Fácil (loja on-line)",
+    "politica": "politica_C1"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.777+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C1_PE_aleatorio_s1006",
+   "persona_id": "P01006",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "ab",
+   "fala": "u: Desistir da tarefa",
+   "resposta": "d: Tarefa abandonada",
+   "dados": {
+    "motivo": "desistencia_declarada"
+   }
+  }
+ ]
+}

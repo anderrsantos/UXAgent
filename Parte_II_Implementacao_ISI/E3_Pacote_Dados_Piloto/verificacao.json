@@ -1,0 +1,2326 @@
+[
+ {
+  "execucao_id": "C1_PE_aleatorio_s1000",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_aleatorio_s1001",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_aleatorio_s1002",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_aleatorio_s1003",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_aleatorio_s1004",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_aleatorio_s1005",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_aleatorio_s1006",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_aleatorio_s1007",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_aleatorio_s1008",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_aleatorio_s1009",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1000",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1001",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1002",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1003",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1004",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1005",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1006",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1007",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1008",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_neutro_s1009",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1000",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1001",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1002",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1003",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1004",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1005",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1006",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1007",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1008",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_PE_persona_s1009",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1000",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1001",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1002",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1003",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1004",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1005",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1006",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1007",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1008",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_aleatorio_s1009",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1000",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1001",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1002",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1003",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1004",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1005",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1006",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1007",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1008",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_neutro_s1009",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1000",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1001",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1002",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1003",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1004",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1005",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1006",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1007",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1008",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C1_P_persona_s1009",
+  "tarefa": "C1",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não aceitaria"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1000",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1001",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1002",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1003",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1004",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1005",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1006",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1007",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1008",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_aleatorio_s1009",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1000",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1001",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1002",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1003",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1004",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1005",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1006",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1007",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1008",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_neutro_s1009",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1000",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1001",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1002",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1003",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1004",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1005",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1006",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1007",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1008",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_PE_persona_s1009",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": true,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1000",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1001",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1002",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1003",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1004",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1005",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1006",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1007",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1008",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_aleatorio_s1009",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1000",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1001",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1002",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1003",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1004",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1005",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1006",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1007",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1008",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_neutro_s1009",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1000",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1001",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1002",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1003",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1004",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1005",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1006",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1007",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1008",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_P_persona_s1009",
+  "tarefa": "C2",
+  "condicao": "P",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1000",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1001",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "A política não informa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1002",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1003",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1004",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não repassa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1005",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1006",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1007",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1008",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_aleatorio_s1009",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": false,
+  "abandonada": true,
+  "respostas": {},
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1000",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1001",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1002",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1003",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1004",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1005",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1006",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1007",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1008",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_neutro_s1009",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1000",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1001",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1002",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1003",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1004",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1005",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1006",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": false,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Não repassa"
+  },
+  "respostas_corretas": {
+   "Q": false
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1007",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1008",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ },
+ {
+  "execucao_id": "C2_T_persona_s1009",
+  "tarefa": "C2",
+  "condicao": "T",
+  "sucesso": true,
+  "concluida": true,
+  "abandonada": false,
+  "respostas": {
+   "Q": "Sim, repassa"
+  },
+  "respostas_corretas": {
+   "Q": true
+  },
+  "motivo_ponto_chave_aberto": false,
+  "criterio": "cena final 'fim' e respostas confirmadas == gabaritos.json"
+ }
+]

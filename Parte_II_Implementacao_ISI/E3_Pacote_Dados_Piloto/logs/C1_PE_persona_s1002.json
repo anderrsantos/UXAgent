@@ -1,0 +1,457 @@
+{
+ "meta": {
+  "execucao_id": "C1_PE_persona_s1002",
+  "persona_id": "P01002",
+  "agente": "persona",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.760+00:00",
+  "semente": 1002,
+  "backend": "offline-heuristico",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01002",
+   "p_lapso": 0.1261,
+   "fator_novato": 2.2259,
+   "sigma_hesitacao": 0.35,
+   "limite_acoes_K": 11,
+   "p_nao_notar": 0.4735,
+   "janela_memoria": 1,
+   "fracao_leitura_texto": 0.7105,
+   "neutra": false
+  },
+  "fim": "2026-12-04T21:30:26.760+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01002",
+    "p_lapso": 0.1261,
+    "fator_novato": 2.2259,
+    "sigma_hesitacao": 0.35,
+    "limite_acoes_K": 11,
+    "p_nao_notar": 0.4735,
+    "janela_memoria": 1,
+    "fracao_leitura_texto": 0.7105,
+    "neutra": false
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Vitrine Fácil (loja on-line)",
+    "politica": "politica_C1"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 1,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.\n\nTELA ATUAL:\nVocê está no site Vitrine Fácil (loja on-line). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar política\".\n  Texto no painel vazio: \"Clique em verificar para ver o resumo desta política.\"\n\nAÇÕES DISPONÍVEIS AGORA:\n- Verificar política\n- Pedir ajuda\n- Encerrar tarefa\n- Desistir da tarefa\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Verificar política\"}",
+    "fala_interpretada": "Verificar política",
+    "valida": true
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 3.976,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 1,
+    "s": 2.676
+   }
+  },
+  {
+   "seq": 5,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 3.976,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "vf",
+   "fala": "u: Verificar política",
+   "resposta": "d: Analisando a política...",
+   "dados": {
+    "n_verificacao": 1
+   }
+  },
+  {
+   "seq": 6,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 3.976,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "analisar_politica",
+   "tipo": "sis_analise",
+   "fala": null,
+   "resposta": "ok",
+   "dados": {
+    "latencia_s": 2.023
+   }
+  },
+  {
+   "seq": 7,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 3.976,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "resumo_apresentado",
+   "tipo": "pv",
+   "fala": null,
+   "resposta": "d: Resumo da política apresentado",
+   "dados": {
+    "estados": {
+     "Dados coletados": "verde",
+     "Finalidade do uso": "amarelo",
+     "Compartilhamento com terceiros": "vermelho",
+     "Prazo de guarda dos dados": "amarelo",
+     "Direitos do titular": "verde",
+     "Segurança dos dados": "verde",
+     "Mudanças na política": "amarelo"
+    }
+   }
+  },
+  {
+   "seq": 8,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 3.976,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "resumo_apresentado",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "filtro_affordance",
+    "passo": 2,
+    "nao_percebidas": [
+     "Ver motivo: Finalidade do uso",
+     "Ver motivo: Compartilhamento com terceiros",
+     "Ver motivo: Prazo de guarda dos dados",
+     "Ver motivo: Segurança dos dados",
+     "Ver motivo: Mudanças na política"
+    ]
+   }
+  },
+  {
+   "seq": 9,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 3.976,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "resumo_apresentado",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 2,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Vitrine Fácil (loja on-line). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar política\".\n  Texto no painel vazio: \"Clique em verificar para ver o resumo desta política.\"\nAção feita: Verificar política\nResultado: d: Resumo da política apresentado\n\nTELA ATUAL:\nVocê está no site Vitrine Fácil (loja on-line). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar novamente\".\n  Título do painel: \"Resumo da política (gerado por IA)\"\n  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).\n  Pontos avaliados:\n    1. \"Dados coletados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    2. \"Finalidade do uso\": amarelo (ícone de exclamação).\n    3. \"Compartilhamento com terceiros\": vermelho (ícone de X).\n    4. \"Prazo de guarda dos dados\": amarelo (ícone de exclamação).\n    5. \"Direitos do titular\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    6. \"Segurança dos dados\": verde (ícone de confirmação).\n    7. \"Mudanças na política\": amarelo (ícone de exclamação).\n\nAÇÕES DISPONÍVEIS AGORA:\n- Ver motivo: Dados coletados\n- Ver motivo: Direitos do titular\n- Verificar novamente\n- Pedir ajuda\n- Encerrar tarefa\n- Desistir da tarefa\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Encerrar tarefa\"}",
+    "fala_interpretada": "Encerrar tarefa",
+    "valida": true
+   }
+  },
+  {
+   "seq": 10,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 10.179,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "resumo_apresentado",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 2,
+    "s": 4.903
+   }
+  },
+  {
+   "seq": 11,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 10.179,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "et",
+   "fala": "u: Encerrar tarefa",
+   "resposta": "d: Questionário da tarefa apresentado",
+   "dados": {
+    "cena_origem": "resumo_apresentado",
+    "verificado": true
+   }
+  },
+  {
+   "seq": 12,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 10.179,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "janela_memoria",
+    "passo": 3,
+    "passos_esquecidos": 1
+   }
+  },
+  {
+   "seq": 13,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 10.179,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 3,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 2] Tela:\nVocê está no site Vitrine Fácil (loja on-line). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar novamente\".\n  Título do painel: \"Resumo da política (gerado por IA)\"\n  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).\n  Pontos avaliados:\n    1. \"Dados coletados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    2. \"Finalidade do uso\": amarelo (ícone de exclamação).\n    3. \"Compartilhamento com terceiros\": vermelho (ícone de X).\n    4. \"Prazo de guarda dos dados\": amarelo (ícone de exclamação).\n    5. \"Direitos do titular\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    6. \"Segurança dos dados\": verde (ícone de confirmação).\n    7. \"Mudanças na política\": amarelo (ícone de exclamação).\nAção feita: Encerrar tarefa\nResultado: d: Questionário da tarefa apresentado\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nOpções de resposta (marque uma): ( ) Aceitaria; ( ) Não aceitaria.\nBotão \"Voltar ao site\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Responder: Aceitaria\n- Responder: Não aceitaria\n- Voltar ao site\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Responder: Não aceitaria\"}",
+    "fala_interpretada": "Responder: Não aceitaria",
+    "valida": true
+   }
+  },
+  {
+   "seq": 14,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 13.414,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 3,
+    "s": 1.936
+   }
+  },
+  {
+   "seq": 15,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 13.414,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Não aceitaria",
+   "resposta": "d: Você selecionou 'Não aceitaria'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Não aceitaria",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 16,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 13.414,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "janela_memoria",
+    "passo": 4,
+    "passos_esquecidos": 2
+   }
+  },
+  {
+   "seq": 17,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 13.414,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 4,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 3] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nOpções de resposta (marque uma): ( ) Aceitaria; ( ) Não aceitaria.\nBotão \"Voltar ao site\".\nAção feita: Responder: Não aceitaria\nResultado: d: Você selecionou 'Não aceitaria'. Confirma?\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nCaixa de confirmação: \"Você selecionou 'Não aceitaria'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Confirmar resposta\n- Alterar resposta\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Confirmar resposta\"}",
+    "fala_interpretada": "Confirmar resposta",
+    "valida": true
+   }
+  },
+  {
+   "seq": 18,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 21.016,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 4,
+    "s": 6.301
+   }
+  },
+  {
+   "seq": 19,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 21.016,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an",
+   "fala": "u: Confirmar resposta",
+   "resposta": "d: Resposta registrada",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Não aceitaria"
+   }
+  },
+  {
+   "seq": 20,
+   "timestamp": "2026-12-04T21:30:26.760+00:00",
+   "t_sim_s": 21.016,
+   "execucao_id": "C1_PE_persona_s1002",
+   "persona_id": "P01002",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "fim",
+   "tipo": "fim",
+   "fala": null,
+   "resposta": "d: Obrigado. Tarefa encerrada.",
+   "dados": {}
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "execucao_id": "C2_PE_neutro_s1002",
+ "tarefa": "C2",
+ "condicao": "PE",
+ "versao_interface": "1.0",
+ "cena_final": "fim",
+ "concluida": true,
+ "abandonada": false,
+ "motivo_abandono": null,
+ "respostas": {
+  "Q": "Sim, repassa"
+ },
+ "verificado": true,
+ "n_verificacoes": 1,
+ "motivos_abertos": [
+  "Compartilhamento com terceiros"
+ ],
+ "telas_texto_lidas": [],
+ "n_ajuda": 0,
+ "acoes": 5
+}

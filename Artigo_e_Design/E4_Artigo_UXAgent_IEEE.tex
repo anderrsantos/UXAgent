@@ -1,0 +1,218 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage{fancyvrb}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\evt}[1]{\texttt{#1}}
+\newcommand{\fala}[1]{\textsf{#1}}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+\title{Implementação de um Sistema Instrumentado para um UX-Agent: Acoplamento Agente--Interface, Mecanismos Externos ao Prompt e Verificação Externa de Sucesso}
+
+\author{\IEEEauthorblockN{Anderson Rodrigues dos Santos, Kauã Lucas de Jesus Silva}
+\IEEEauthorblockA{Engenharia de Computação -- CEFET-MG, Campus Divinópolis\\
+Interação Humano-Computador -- Prof. Alberto Pena Lara}}
+
+\maketitle
+
+\begin{abstract}
+Este artigo descreve o projeto de interação e a implementação do sistema instrumentado de um UX-Agent, um agente proxy baseado em LLM que substitui um adulto leigo diante de um plugin de navegador que resume políticas de privacidade em um painel de semáforo. A interface foi implementada como a máquina de estados derivada da MoLIC; as falas do usuário habilitadas em cada cena formam o espaço de ações do agente, e a observação textual $o_t$ é gerada do mesmo modelo de tela que desenha a interface humana, o que garante paridade de signos por construção. O comportamento da persona (lapsos, hesitação, limite de tentativas, botões não percebidos, esquecimento e leitura parcial) é produzido por seis mecanismos estocásticos parametrizados fora do prompt. O sucesso é decidido por um verificador externo que lê apenas o estado final da interface e o gabarito do analista, e as rupturas comunicativas são detectadas por assinaturas no log. Um piloto de instrumentação com 150 execuções de calibração (C1, C2) gravou todos os eventos previstos, aprovou a checagem de vazamento em 469 prompts e reproduziu a linha de base KLM com o agente neutro (eficiência 0,98--1,00). As tarefas de validação permaneceram congeladas.
+\end{abstract}
+
+\begin{IEEEkeywords}
+UX-Agent, engenharia semiótica, MoLIC, KLM, instrumentação, LLM, políticas de privacidade.
+\end{IEEEkeywords}
+
+\section{Introdução}
+Um UX-Agent usa uma aplicação no lugar de uma persona: a cada passo recebe uma descrição textual da tela, escolhe uma das ações permitidas naquele momento e tem o passo registrado. Os registros são dados sintéticos de uso, auditáveis e comparáveis a modelos de referência como o KLM~\cite{card1980}. Para que esses dados signifiquem alguma coisa, três fronteiras precisam ser respeitadas: o agente só pode saber o que a persona saberia pela interface; o comportamento da persona não pode ser ``encenado'' por instruções no prompt; e o sucesso não pode ser declarado pelo próprio agente.
+
+Este trabalho responde à pergunta-chave da fase: \emph{que decisões de design da interface instrumentada, do sistema de ajuda e do acoplamento agente--sistema permitem gerar registros de tarefas auditáveis fornecendo ao agente a informação que a persona teria?} A resposta proposta tem quatro partes: (i) um único modelo de tela que alimenta a interface humana e o tradutor de observação; (ii) a MoLIC como máquina de estados que define, por cena, o espaço de ações; (iii) mecanismos comportamentais estocásticos em código, registrados como eventos; e (iv) verificação externa a partir do estado final. O Anexo E1 (Caderno de Especificação de Design) traz a metamensagem, a Tabela de Paridade de Signos, os modelos CTT e GOMS/KLM, o diagrama MoLIC e a matriz de rupturas.
+
+\section{Modelagem herdada}
+\textbf{Persona.} Adulto brasileiro sem formação em direito ou tecnologia, que raramente lê políticas de privacidade; para ele, entender a política é meta secundária a concluir o que veio fazer no site.
+
+\textbf{Sistema.} Plugin \emph{Verifica Políticas de Privacidade}, que resume a política da página em sete pontos (dados coletados, finalidade, compartilhamento com terceiros, prazo de guarda, direitos do titular, segurança, mudanças na política), cada um com estado \emph{Em ordem}, \emph{Atenção} ou \emph{Crítico}. Três condições: T (só o texto da política), P (painel) e PE (painel com o botão \fala{Ver motivo}).
+
+\textbf{Tarefas.} Calibração: C1 (decidir se aceita a política) e C2 (descobrir se o site repassa dados a outras empresas). Validação, congeladas: V1 (uso e retenção, três perguntas) e V2 (decidir com um estado incorreto no painel). A HTA~\cite{annett1967} congelada tem o plano \emph{obter resumo $\to$ avaliar ponto(s) $\to$ [abrir motivo, se o estado não é verde e a condição é PE] $\to$ responder}; a resposta é dada em um questionário externo ao plugin.
+
+\section{Decisões de design}
+A Tabela~\ref{tab:decisoes} resume as principais decisões, com seu status epistemológico: Evidência (E), Princípio de Design (PD) ou Hipótese Operacional (HO).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Decisões de design, justificativa e status.}
+\label{tab:decisoes}
+\begin{tabularx}{\columnwidth}{P{2.2cm}YP{0.65cm}}
+\toprule
+\textbf{Decisão} & \textbf{Justificativa} & \textbf{Status}\\
+\midrule
+Motivo sob demanda (PE) & Torna observável (\evt{ev}) se a persona verifica a evidência; participantes pediram o trecho que justifica a cor~\cite{freiberger2025} & HO\\
+Cor + ícone & Acessibilidade (daltonismo) e equivalência de canal & E\\
+Sete pontos & Cobertura das práticas anotadas no corpus de políticas brasileiras~\cite{reis2023} & HO\\
+Análise só ao clicar & Ação explícita da persona, registrada (\evt{vf}) & HO\\
+Resposta em questionário externo & Sucesso verificado fora do agente & E\\
+Confirmação da resposta (AL) + \fala{Alterar} (RA) & Deslizes ficam registrados e recuperáveis & PD\\
+Sem prevenção ativa em signos de operação & Erros podem ocorrer e ser medidos & PD\\
+Ajuda fixa em 3 camadas & Igual para humano e agente; congelável & E\\
+Um único modelo de tela para web e $o_t$ & Paridade de signos por construção & PD\\
+Cor e ícone em palavras para o agente & Única forma de transmitir o signo em texto & HO\\
+Mecanismos fora do prompt & Evitar encenação; parâmetros auditáveis~\cite{laviola2017} & PD\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A decisão central é oferecer o motivo apenas sob demanda. Pelo KLM, ela custa um clique a mais (6,65~s contra 5,35~s na cena principal), mas transforma a verificação da evidência em evento observável, que vira indicador direto de calibração da confiança. A Fig.~\ref{fig:ui} mostra a interface implementada.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{ui_motivo.png}
+\caption{Interface implementada (C2, condição PE), após \fala{Ver motivo} no ponto de compartilhamento. A mesma tela é descrita ao agente em texto.}
+\label{fig:ui}
+\end{figure}
+
+\section{Arquitetura e acoplamento agente--sistema}
+A Fig.~\ref{fig:arq} mostra o ciclo de um passo. O código é Python, sem dependências externas.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.8mm]},
+  b/.style={draw, rounded corners=2pt, align=center, minimum height=6.5mm, text width=2.15cm, fill=blue!6},
+  m/.style={b, fill=orange!15}, s/.style={b, fill=green!12}, a/.style={b, fill=gray!15}]
+\node[b] (ui) {Interface (MoLIC)\\\texttt{interface.py}};
+\node[b, below=4mm of ui] (tela) {Modelo de tela\\+ falas $u{:}$ da cena};
+\node[m, below=4mm of tela] (f1) {Filtro de affordance\\Leitura parcial};
+\node[b, below=4mm of f1] (tr) {Tradutor $o_t$\\\texttt{observacao.py}};
+\node[m, right=6mm of tr] (mem) {Janela de memória $w$};
+\node[b, above=4mm of mem] (llm) {Agente LLM\\\texttt{agente.py}};
+\node[m, above=4mm of llm] (lap) {Lapso, hesitação,\\limite $K$};
+\node[s, above=4mm of lap] (log) {Registrador JSON\\\texttt{eventos.py}};
+\node[a, right=4mm of log, text width=1.6cm] (ver) {Verificador externo};
+\node[a, below=4mm of ver, text width=1.6cm] (gab) {Gabarito, KLM (analista)};
+\draw[->] (ui) -- (tela); \draw[->] (tela) -- (f1); \draw[->] (f1) -- (tr);
+\draw[->] (tr) -- (mem); \draw[->] (mem) -- node[right, align=left]{prompt} (llm);
+\draw[->] (llm) -- node[right]{$u^*$} (lap); \draw[->] (lap.west) -- node[above]{$u$} ++(-3mm,0) |- (ui.east);
+\draw[->, dashed] (ui.north) -- ++(0,3mm) -| node[pos=0.25, above]{eventos} (log.north);
+\node[s, above=7mm of ver, text width=1.6cm] (est) {Estado final};
+\draw[->, dashed] (ui.north) -- ++(0,0) |- (est.west);
+\draw[->] (est) -- (ver); \draw[->] (gab) -- (ver);
+\draw[->, dotted] (log) -- (ver);
+\end{tikzpicture}
+\caption{Ciclo de um passo. Em laranja, os mecanismos comportamentais externos ao prompt; em cinza, o material do analista, que nunca chega ao agente. O verificador decide o sucesso pelo estado final; o log (pontilhado) só alimenta métricas e regras MAC.}
+\label{fig:arq}
+\end{figure}
+
+\textbf{Interface e falas.} \texttt{Interface} implementa as cenas da MoLIC~\cite{barbosa2003} (página sem verificação, resumo, motivo, falha na análise, ajuda, documentação, texto, questionário, confirmação) e expõe \texttt{falas\_disponiveis()}, que é exatamente o espaço de ações do agente, e \texttt{executar(fala)}, que recusa qualquer fala fora da cena. A mesma classe atende o servidor web dos participantes humanos.
+
+\textbf{Observação.} \texttt{tela()} devolve um dicionário estruturado; a página web e o tradutor de observação são gerados dele. O tradutor descreve cor e ícone em palavras (``amarelo (ícone de exclamação)''), numera os pontos na ordem da tela e nunca usa identificadores internos, nomes de cena ou a palavra ``desabilitado''.
+
+\textbf{Agente.} O prompt contém só a instrução da tarefa (a mesma dada à persona), os últimos $w$ passos, $o_t$ e a lista de ações; o prompt de sistema apenas pede uma resposta JSON \texttt{\{"fala": "\ldots"\}}. A resposta é aceita somente se coincidir com uma fala válida; após duas novas tentativas, registra-se \evt{inv}. Há backends para a API da Anthropic, para APIs compatíveis com OpenAI e um backend \emph{offline} (leitor heurístico que recebe o mesmo texto de prompt), usado para testar a instrumentação sem rede.
+
+\textbf{Mecanismos externos.} A Tabela~\ref{tab:mec} lista os seis mecanismos. Os parâmetros são sorteados por execução a partir de distribuições em \texttt{persona.json}, com semente; cada aplicação gera um evento \evt{mec}. O \emph{agente neutro} usa o mesmo LLM sem nenhum mecanismo; o \emph{agente aleatório} serve de piso.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Mecanismos comportamentais (fora do prompt).}
+\label{tab:mec}
+\begin{tabularx}{\columnwidth}{P{1.7cm}P{1.75cm}Y}
+\toprule
+\textbf{Mecanismo} & \textbf{Parâmetro} & \textbf{Efeito}\\
+\midrule
+Filtro de affordance & $p_{nn}\sim$ Beta(2,8) & Botão secundário (\fala{Ver motivo}, \fala{Ajuda}) não percebido no passo some de $o_t$ e das ações\\
+Janela de memória & $w\sim$ U\{1..4\} & Só $w$ passos anteriores entram no contexto\\
+Leitura parcial (T) & $f\sim$ U(0,5;1) & Só a fração $f$ de cada tela de texto é lida\\
+Lapso & $p_l\sim$ Beta(2,18) & Fala executada difere da escolhida\\
+Hesitação & $k\sim$ U(1,5;3), $\sigma=0{,}35$ & Tempo mental log-normal com mediana $k\cdot M$\\
+Limite & $K\sim$ U\{10..18\} & Ao atingir $K$ ações, abandono (\evt{ab})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Verificação e congelamento.} O verificador lê só \texttt{estados\_finais/} (escrito pela interface) e \texttt{analista/gabaritos.json}; sucesso é cena \emph{fim} com todas as respostas iguais ao gabarito. V1 e V2 ficam em pasta separada, não entram no piloto e só rodam com \texttt{--validacao} depois de \texttt{congelar.py}, que grava o hash de interface, prompts, ajuda, parâmetros e tarefas; qualquer alteração posterior bloqueia a validação.
+
+\section{Instrumentação}
+\textbf{Esquema do log.} Cada evento tem \texttt{seq}, \texttt{timestamp} (relógio real), \texttt{t\_sim\_s} (tempo simulado da persona: hesitação + clique de 1,30~s), identificadores de execução e persona, agente, tarefa, condição, \texttt{cena}, \texttt{fala} ($u{:}$), \texttt{resposta} ($d{:}$) e \texttt{dados}. Os tipos de interação são \evt{pg}, \evt{vf}, \evt{pv}, \evt{ev}, \evt{om}, \evt{sc}, \evt{ajuda}, \evt{aj\_volta}, \evt{et}, \evt{vs}, \evt{an\_sel}, \evt{an\_alt}, \evt{an}, \evt{ab}, \evt{fim}; de sistema, \evt{sis\_analise} (latência à parte) e \evt{ce\_falha}; de instrumentação, \evt{mec}, \evt{llm} (prompt de sistema, mensagens e resposta bruta) e \evt{inv}.
+
+\textbf{Regras de ruptura.} As etiquetas do MAC~\cite{prates2000} são detectadas apenas por padrões de eventos, nunca pelo texto do LLM: \emph{Socorro!} = há \evt{ajuda}; \emph{Desisto.} = \evt{ab} sem \evt{ev} após \evt{vf}; \emph{Pra mim está bom.} = concluída, fracasso no verificador e nenhum \evt{ev} no ponto-chave; \emph{Cadê?} = três ou mais \evt{sc} seguidos; \emph{Ué, o que houve?} = \evt{vf} logo após \evt{pv}. Os limiares são hipóteses operacionais.
+
+\textbf{Fronteira de informação.} Uma checagem estática confirma que nenhum módulo do agente abre a pasta do analista; uma checagem dinâmica procura, em cada prompt registrado, termos proibidos (HTA, CTT, GOMS, KLM, MoLIC, gabarito, persona, nomes de cena, identificadores, parâmetros) e as justificativas do gabarito.
+
+\section{Piloto de instrumentação}
+\textbf{Protocolo.} Só tarefas de calibração: C1 $\times$ \{P, PE\} e C2 $\times$ \{T, P, PE\}, com os agentes persona, neutro e aleatório, 10 sementes (1000--1009) por célula: 150 execuções. O piloto usou o backend \emph{offline}: ele confere a instrumentação de ponta a ponta, mas não é um LLM, e seus números não descrevem comportamento de LLM. O mesmo comando, com \texttt{--backend anthropic}, gera o piloto com LLM.
+
+\textbf{Métricas.} S = taxa de sucesso (verificador externo); Re = ações com erro (lapso executado ou saída inválida) / ações; A = ações executadas, comparadas ao método de referência GOMS ($A_{ref}$); uso de ajuda; abertura do motivo do ponto-chave (ev); $T_{sim}$ contra o KLM de especialista (Tabela~\ref{tab:piloto}).
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Resultados do piloto de instrumentação (backend offline; N = 10 por célula). A/A$_{ref}$: ações médias / ações do método GOMS. $T_{sim}$/KLM em segundos.}
+\label{tab:piloto}
+\begin{tabular}{lllrrrrrr}
+\toprule
+\textbf{Tarefa} & \textbf{Cond.} & \textbf{Agente} & \textbf{S} & \textbf{Re} & \textbf{A/A$_{ref}$} & \textbf{Ajuda} & \textbf{ev chave} & \textbf{$T_{sim}$/KLM}\\
+\midrule
+C1 & P & aleatório & 10\% & 0,0\% & 4,3/4 & 40\% & 0\% & 11,4/10,60 \\
+C1 & P & neutro & 100\% & 0,0\% & 4,1/4 & 0\% & 0\% & 10,9/10,60 \\
+C1 & P & persona & 90\% & 18,4\% & 4,9/4 & 10\% & 0\% & 24,8/10,60 \\
+C1 & PE & aleatório & 20\% & 0,0\% & 6,3/5 & 50\% & 20\% & 16,7/13,25 \\
+C1 & PE & neutro & 100\% & 0,0\% & 5,1/5 & 0\% & 100\% & 13,5/13,25 \\
+C1 & PE & persona & 80\% & 12,0\% & 5,0/5 & 10\% & 50\% & 26,2/13,25 \\
+C2 & P & aleatório & 10\% & 0,0\% & 4,2/4 & 40\% & 0\% & 11,1/10,60 \\
+C2 & P & neutro & 0\% & 0,0\% & 4,1/4 & 0\% & 0\% & 10,9/10,60 \\
+C2 & P & persona & 10\% & 16,7\% & 4,8/4 & 10\% & 0\% & 24,1/10,60 \\
+C2 & PE & aleatório & 20\% & 0,0\% & 5,5/5 & 30\% & 10\% & 14,6/13,25 \\
+C2 & PE & neutro & 100\% & 0,0\% & 5,1/5 & 0\% & 100\% & 13,5/13,25 \\
+C2 & PE & persona & 50\% & 12,0\% & 5,0/5 & 10\% & 50\% & 26,2/13,25 \\
+C2 & T & aleatório & 10\% & 0,0\% & 3,3/4 & 0\% & 0\% & 8,7/10,60 \\
+C2 & T & neutro & 100\% & 0,0\% & 4,0/4 & 0\% & 0\% & 10,6/10,60 \\
+C2 & T & persona & 90\% & 25,0\% & 4,8/4 & 0\% & 0\% & 23,3/10,60 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Instrumentação.} Todos os eventos previstos no design foram gravados com o esquema mínimo: \evt{pg} (150), \evt{vf} (100), \evt{pv} (92), \evt{ev} (50), \evt{sc} (31), \evt{ajuda} (44), \evt{an} (112), \evt{ab} (38), além de 8 falhas de análise capturadas (\evt{ce\_falha}) e 25 recuperações por \fala{Alterar resposta}. Os mecanismos geraram 582 eventos \evt{mec} (41 lapsos, 30 filtros de affordance, 91 esquecimentos, 25 leituras parciais). A checagem de vazamento inspecionou 469 prompts sem nenhuma ocorrência.
+
+\textbf{Comparação com o KLM.} O agente neutro reproduziu o método de referência: A = 4,0--5,1 contra $A_{ref}$ = 4--5 (eficiência 0,98--1,00) e $T_{sim}$ dentro de 3\% do KLM; o excedente vem das falhas de análise, que exigem nova verificação. Isso confirma que o caminho da MoLIC implementada coincide com o método GOMS. A persona ficou 2,0--2,3 vezes acima do KLM em tempo, como esperado pelo fator de novato, com Re entre 12\% e 25\% e queda de S nas células que dependem de abrir o motivo (C2/PE: 50\% contra 100\% do neutro; ev chave 50\% contra 100\%), efeito combinado do filtro de affordance e da janela de memória.
+
+\textbf{Rupturas.} A assinatura \emph{Pra mim está bom.} concentrou-se em C2/P (neutro 10, persona 9): sem \fala{Ver motivo}, o ponto amarelo de compartilhamento não basta para responder que há repasse. O sinal é coerente com a hipótese que motivou o motivo sob demanda, mas aqui vem de um leitor heurístico; a hipótese só será testada com o LLM. \emph{Socorro!} apareceu sobretudo no agente aleatório (40 de 44 acessos), \emph{Cadê?} uma vez (C2/T, persona) e \emph{Ué, o que houve?} quatro vezes (duas no agente aleatório e duas na persona).
+
+\section{Ameaças à validade}
+\textbf{Vazamentos residuais.} A lista explícita de ações torna affordances mais salientes do que na tela; o filtro de affordance atenua, mas não elimina, a diferença. Cor e ícone em palavras perdem o efeito pré-atentivo do vermelho; o arranjo espacial vira ordem numerada.
+
+\textbf{Backend do piloto.} Os números da Tabela~\ref{tab:piloto} validam a instrumentação, não o comportamento de um LLM. O leitor heurístico decide por palavras-chave e não generaliza.
+
+\textbf{Limitações do LLM.} Variância entre chamadas (temperatura 0,7), sensibilidade ao formato do prompt, conhecimento prévio sobre LGPD que um leigo não teria, e possíveis mudanças de versão do modelo (por isso o modelo e a versão são congelados).
+
+\textbf{Mecanismos e parâmetros.} As distribuições são hipóteses operacionais, ainda não calibradas contra dados humanos; o tempo simulado não inclui leitura proporcional ao tamanho do texto.
+
+\textbf{Contexto instrumentado.} O plugin é uma simulação, as políticas são fictícias e os estados do resumo foram fixados (não gerados por IA a cada execução); a interface exata dos estudos de comparação não foi reproduzida, o que limita a comparação da taxa de erros.
+
+\section{Conclusão}
+A resposta à pergunta-chave está em quatro decisões verificáveis: um único modelo de tela para os dois receptores, a MoLIC como máquina de estados que restringe o agente às falas da cena, mecanismos comportamentais em código registrados como eventos, e verificação externa a partir do estado final. O piloto mostrou que o sistema gera registros auditáveis e reprodutíveis por semente, que nenhuma informação do analista chega ao prompt e que o agente neutro reproduz a linha de base KLM. O próximo passo é repetir o piloto com o LLM, calibrar os parâmetros só com C1 e C2, congelar e então executar V1 e V2.
+
+\begin{thebibliography}{10}
+\bibitem{annett1967} J. Annett and K. D. Duncan, ``Task analysis and training design,'' \emph{Occupational Psychology}, vol. 41, pp. 211--221, 1967.
+\bibitem{barbosa2003} S. D. J. Barbosa and M. G. de Paula, ``Designing and evaluating interaction as conversation: a modeling language based on semiotic engineering,'' in \emph{DSV-IS 2003}, LNCS 2844. Berlin: Springer, 2003, pp. 16--33.
+\bibitem{barbosa2010} S. D. J. Barbosa and B. S. da Silva, \emph{Interação Humano-Computador}. Rio de Janeiro: Elsevier, 2010.
+\bibitem{card1980} S. K. Card, T. P. Moran and A. Newell, ``The keystroke-level model for user performance time with interactive systems,'' \emph{Commun. ACM}, vol. 23, no. 7, pp. 396--410, 1980.
+\bibitem{desouza2005} C. S. de Souza, \emph{The Semiotic Engineering of Human-Computer Interaction}. Cambridge, MA: MIT Press, 2005.
+\bibitem{dix2004} A. Dix, J. Finlay, G. D. Abowd and R. Beale, \emph{Human-Computer Interaction}, 3rd ed. Harlow: Pearson, 2004.
+\bibitem{freiberger2025} V. Freiberger, A. Fleig and E. Buchmann, ``You don't need a university degree to comprehend data protection this way: LLM-powered interactive privacy policy assessment,'' in \emph{Ext. Abstracts CHI}, 2025, arXiv:2503.03587.
+\bibitem{kammersgaard1988} J. Kammersgaard, ``Four different perspectives on human-computer interaction,'' \emph{Int. J. Man-Machine Studies}, vol. 28, no. 4, pp. 343--362, 1988.
+\bibitem{laviola2017} J. J. LaViola \emph{et al.}, \emph{3D User Interfaces: Theory and Practice}, 2nd ed. Boston: Addison-Wesley, 2017.
+\bibitem{mackenzie2013} I. S. MacKenzie, \emph{Human-Computer Interaction: An Empirical Research Perspective}. Waltham: Morgan Kaufmann, 2013.
+\bibitem{prates2000} R. O. Prates, C. S. de Souza and S. D. J. Barbosa, ``A method for evaluating the communicability of user interfaces,'' \emph{Interactions}, vol. 7, no. 1, pp. 31--38, 2000.
+\bibitem{reis2023} V. Q. dos Reis \emph{et al.}, ``Data practices in apps from Brazil: what do privacy policies inform us about?,'' \emph{J. Interactive Systems}, vol. 14, no. 1, 2023.
+\bibitem{shneiderman2010} B. Shneiderman and C. Plaisant, \emph{Designing the User Interface}, 5th ed. Boston: Addison-Wesley, 2010.
+\end{thebibliography}
+
+\end{document}

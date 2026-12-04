@@ -1,0 +1,22 @@
+{
+ "execucao_id": "C2_T_persona_s1004",
+ "tarefa": "C2",
+ "condicao": "T",
+ "versao_interface": "1.0",
+ "cena_final": "fim",
+ "concluida": true,
+ "abandonada": false,
+ "motivo_abandono": null,
+ "respostas": {
+  "Q": "Sim, repassa"
+ },
+ "verificado": false,
+ "n_verificacoes": 0,
+ "motivos_abertos": [],
+ "telas_texto_lidas": [
+  1,
+  2
+ ],
+ "n_ajuda": 0,
+ "acoes": 4
+}

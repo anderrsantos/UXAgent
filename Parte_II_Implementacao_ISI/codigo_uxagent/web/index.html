@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>UX-Agent - Verifica Políticas de Privacidade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --azul:#0d47a1; --verde:#43a047; --amarelo:#f9a825; --vermelho:#e53935; --cinza:#f3f4f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:#e8ebf0; color:#1f2933; }
+  header { background:#263238; color:#fff; padding:10px 18px; font-size:14px; }
+  header b { font-size:15px; }
+  #inicio { max-width:520px; margin:40px auto; background:#fff; padding:24px; border-radius:10px; }
+  #inicio label { display:block; margin:12px 0 4px; font-weight:600; }
+  select, input { width:100%; padding:8px; font-size:15px; }
+  .btn { cursor:pointer; border:1px solid var(--azul); background:#fff; color:var(--azul); padding:8px 14px; border-radius:8px; font-size:15px; }
+  .btn.primario { background:var(--azul); color:#fff; }
+  #app { display:none; padding:16px; gap:16px; }
+  #instrucao { background:#fff8e1; border:1px solid #ffe082; padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+  .grade { display:flex; gap:16px; align-items:flex-start; }
+  .site { flex:1; background:#fff; border-radius:10px; padding:20px; min-height:520px; }
+  .site h2 { margin-top:0; }
+  .banner { background:var(--cinza); padding:14px; border-radius:8px; }
+  .plugin { width:380px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 10px #0002; }
+  .plugin .cab { background:var(--azul); color:#fff; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+  .plugin .cab .btn { background:transparent; color:#fff; border-color:#fff; padding:4px 12px; }
+  .plugin .corpo { padding:12px; }
+  .verificar { width:100%; margin-bottom:10px; }
+  .legenda { font-size:13px; display:flex; gap:12px; justify-content:center; margin:6px 0 10px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; }
+  .ponto { border:1px solid #dde1e6; border-radius:8px; padding:8px 10px; margin-bottom:6px; }
+  .ponto .linha { display:flex; align-items:center; gap:8px; font-weight:600; }
+  .ic { width:22px; height:22px; border-radius:50%; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+  .ponto .btn { margin-left:auto; font-size:12px; padding:3px 8px; }
+  .motivo { font-size:13px; background:#f7f9fc; padding:8px; border-radius:6px; margin-top:6px; }
+  .aviso { font-size:12px; color:#555; text-align:center; }
+  .titulo-resumo { color:var(--azul); font-weight:700; margin:4px 0; }
+  .modal { position:fixed; inset:0; background:#0006; display:flex; align-items:center; justify-content:center; }
+  .cartao { background:#fff; border-radius:12px; padding:20px; width:min(560px,92vw); }
+  .cartao .btn { display:block; width:100%; margin:6px 0; text-align:left; }
+  .texto p { line-height:1.5; }
+  .rodape { display:flex; gap:8px; margin-top:12px; }
+  .fim { text-align:center; padding:60px; font-size:18px; }
+</style>
+</head>
+<body>
+<header><b>UX-Agent</b> · Interface instrumentada v1.0 · cada clique é registrado como evento</header>
+
+<div id="inicio">
+  <h3>Iniciar sessão (participante humano)</h3>
+  <label>Identificador do participante</label><input id="pid" placeholder="ex.: H01">
+  <label>Tarefa</label>
+  <select id="tarefa"><option>C1</option><option selected>C2</option><option>V1</option><option>V2</option></select>
+  <label>Condição</label>
+  <select id="cond"><option value="PE" selected>PE - painel com motivo</option><option value="P">P - painel</option><option value="T">T - texto</option></select>
+  <p><button class="btn primario" onclick="iniciar()">Começar</button></p>
+</div>
+
+<div id="app">
+  <div id="instrucao"></div>
+  <div id="conteudo"></div>
+</div>
+
+<script>
+let S = null;
+const COR = {verde:'var(--verde)', amarelo:'var(--amarelo)', vermelho:'var(--vermelho)'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function post(url, body) {
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) { alert(j.erro || 'erro'); throw new Error(j.erro); }
+  return j;
+}
+async function iniciar() {
+  S = await post('/api/iniciar', {tarefa: tarefa.value, condicao: cond.value, participante: pid.value || undefined});
+  document.getElementById('inicio').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  desenhar();
+}
+async function fala(f) { S = await post('/api/fala', {sessao: S.sessao, fala: f}); desenhar(); }
+function B(f, rotulo, cls='btn') {
+  if (!S.falas.includes(f)) return '';
+  return `<button class="${cls}" data-fala="${esc(f)}">${esc(rotulo || f)}</button>`;
+}
+
+function desenhar() {
+  const t = S.tela;
+  document.getElementById('instrucao').innerHTML = `<b>Sua tarefa:</b> ${esc(t.instrucao)}`;
+  const C = document.getElementById('conteudo');
+  if (S.terminada) { C.innerHTML = `<div class="fim">Obrigado! Sessão encerrada e registrada.</div>`; return; }
+  let site = `<div class="site"><h2>${esc(t.site)}</h2>
+    <div class="banner">Para continuar, aceite a nossa política de privacidade.</div>`;
+  if (t.texto) {
+    site += `<div class="texto"><h3>${esc(t.texto.titulo)} <small>(tela ${t.texto.tela} de ${t.texto.total})</small></h3>` +
+      t.texto.paragrafos.map(p => `<p>${esc(p)}</p>`).join('') + `</div>
+      <div class="rodape">${B('Rolar para cima','▲ Rolar para cima')}${B('Rolar para baixo','▼ Rolar para baixo')}</div>`;
+  }
+  site += `<div class="rodape">${B('Encerrar tarefa','Encerrar tarefa e responder')}${B('Desistir da tarefa')}</div></div>`;
+
+  let plug = '';
+  if (t.plugin) {
+    const p = t.plugin;
+    plug = `<div class="plugin"><div class="cab"><span>🛡 ${esc(p.titulo)}</span>${B('Pedir ajuda','Ajuda')}</div><div class="corpo">
+      ${B(p.botao_verificar, (p.dica_vazia ? '🔍 ' : '') + p.botao_verificar, 'btn primario verificar')}`;
+    if (p.dica_vazia) plug += `<p>${esc(p.dica_vazia)}</p>`;
+    if (p.mensagem) plug += `<p style="color:var(--vermelho)">${esc(p.mensagem)}</p>`;
+    if (p.resumo) {
+      const r = p.resumo;
+      plug += `<div class="titulo-resumo">${esc(r.titulo)}</div>
+        <div class="legenda">${r.legenda.map(([c,n,d]) => `<span title="${esc(d)}"><span class="dot" style="background:${COR[c]}"></span>${esc(n)}</span>`).join('')}</div>
+        <div class="aviso">${r.legenda.map(([c,n,d]) => `${esc(n)}: ${esc(d)}`).join(' · ')}</div><br>`;
+      for (const pt of r.pontos) {
+        plug += `<div class="ponto"><div class="linha"><span class="ic" style="background:${COR[pt.cor]}">${esc(pt.icone)}</span>${esc(pt.nome)}
+          ${pt.botao_motivo ? B('Ver motivo: ' + pt.nome, 'Ver motivo') : ''}</div>
+          ${pt.motivo ? `<div class="motivo">${esc(pt.motivo)} ${B('Ocultar motivo','Ocultar')}</div>` : ''}</div>`;
+      }
+      plug += `<p class="aviso">${esc(r.aviso)}</p>`;
+    }
+    plug += `</div></div>`;
+  }
+  let modal = '';
+  if (t.ajuda) {
+    modal = `<div class="modal"><div class="cartao"><h3>${esc(t.ajuda.titulo)}</h3><ul>${t.ajuda.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+      ${B('Abrir documentação','Abrir documentação')}${B('Voltar')}</div></div>`;
+  }
+  if (t.questionario) {
+    const q = t.questionario;
+    modal = `<div class="modal"><div class="cartao"><small>Questionário da tarefa · pergunta ${q.numero} de ${q.total}</small><h3>${esc(q.pergunta)}</h3>`;
+    if (q.confirmando) {
+      modal += `<p>Você selecionou <b>${esc(q.selecao)}</b>. Confirma?</p>${B('Confirmar resposta','Confirmar resposta','btn primario')}${B('Alterar resposta')}`;
+    } else {
+      modal += q.opcoes.map(o => B('Responder: ' + o, '◯ ' + o)).join('') + B('Voltar ao site');
+    }
+    modal += `</div></div>`;
+  }
+  C.innerHTML = `<div class="grade">${site}${plug}</div>${modal}`;
+  C.querySelectorAll('[data-fala]').forEach(b => b.onclick = () => fala(b.dataset.fala));
+}
+</script>
+</body>
+</html>

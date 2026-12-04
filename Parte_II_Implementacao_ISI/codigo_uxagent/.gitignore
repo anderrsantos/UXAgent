@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+resultados/
+congelamento.json
+.env

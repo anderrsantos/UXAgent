@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes,fit,calc,backgrounds}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyvrb}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\setlength{\parskip}{4pt}
+\sloppy\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\definecolor{azul}{HTML}{0D47A1}
+\definecolor{verdeP}{HTML}{43A047}
+\definecolor{amareloP}{HTML}{F9A825}
+\definecolor{vermelhoP}{HTML}{E53935}
+\definecolor{cinzaclaro}{HTML}{F3F5F8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% operadores CTT
+\newcommand{\seq}{\ensuremath{\gg}}
+\newcommand{\seqinfo}{\ensuremath{[\,]\!\!\gg}}
+\newcommand{\desat}{\ensuremath{[\!>}}
+\newcommand{\susp}{\ensuremath{|\!>}}
+\newcommand{\escolha}{\ensuremath{[\,]}}
+\newcommand{\interc}{\ensuremath{|||}}
+\newcommand{\evt}[1]{\texttt{#1}}
+\newcommand{\fala}[1]{\textsf{#1}}
+\newcommand{\ok}{\ensuremath{\checkmark}}
+\newtcolorbox{caixa}[1][]{colback=cinzaclaro,colframe=azul!70,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,#1}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small UX-Agent \textperiodcentered{} IHC \textperiodcentered{} CEFET-MG Divinópolis}
+\rhead{\small \TituloCurto}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\Cabecalho}[3]{%
+\begin{tcolorbox}[colback=azul!6,colframe=azul,boxrule=0.8pt,arc=3pt]
+{\small SERVIÇO PÚBLICO FEDERAL \textperiodcentered{} Centro Federal de Educação Tecnológica de Minas Gerais \textperiodcentered{} Campus Divinópolis}\\[2pt]
+{\small Engenharia de Computação \textperiodcentered{} Interação Humano-Computador \textperiodcentered{} Prof. Alberto Pena Lara}\\[6pt]
+{\Large\bfseries #1}\\[4pt]
+{\normalsize #2}\\[6pt]
+{\small \textbf{Autores:} Anderson Rodrigues dos Santos e Kauã Lucas de Jesus Silva \hfill \textbf{Valor:} #3}
+\end{tcolorbox}}
+
+\newcommand{\TituloCurto}{Atividade 1.2}
+\begin{document}
+\Cabecalho{Atividade 1.2 -- Refinamento de Tarefas em CTT e KLM}{Parte I -- Projeto de Interação (PI) do UX-Agent: plugin \emph{Verifica Políticas de Privacidade}}{5,0 pontos}
+
+\section{Refinamento de Tarefas em CTT e linha de base GOMS/KLM}
+\label{sec:a12}
+
+\subsection{HTA congelada (herdada da Modelagem)}
+A HTA define objetivos, subobjetivos, operações e planos; ela não é alterada aqui. A Tabela~\ref{tab:hta} resume a HTA congelada já com as divergências registradas no projeto (o cadastro e a caixa de aceite saíram da interface; a resposta passou para um questionário externo; o plugin ganhou a operação \emph{verificar política}).
+
+\begin{table}[H]
+\centering\small
+\caption{HTA congelada (resumo). C = calibração; V = validação.}
+\label{tab:hta}
+\begin{tabularx}{\textwidth}{P{1.0cm}P{5.4cm}Y}
+\toprule
+\textbf{Tarefa} & \textbf{Objetivo e operações} & \textbf{Plano}\\
+\midrule
+C1 & 0. Decidir se aceita a política (F1). 1 Obter o resumo; 2 Avaliar os pontos (2.1 perceber estados; 2.2 interpretar estados; 2.3 abrir motivo; 2.4 interpretar motivo); 3 Decidir; 4 Responder (4.1 escolher; 4.2 confirmar). & 1--2--3--4. Em 2: 2.1--2.2; se há ponto em atenção ou crítico e a condição é PE, 2.3--2.4.\\
+C2 & 0. Saber se o site repassa dados (F2). 1 Obter o resumo; 2 Avaliar o ponto de compartilhamento (2.1 localizar; 2.2 interpretar estado; 2.3 abrir motivo; 2.4 interpretar motivo); 3 Responder. & 1--2--3. Em 2: 2.1--2.2; se o estado não é verde e a condição é PE, 2.3--2.4. Em T: 1' Ler a política até achar o trecho de repasse.\\
+V1 & 0. Entender uso e retenção (F2). Em T: ler a política; em P/PE: obter resumo e consultar finalidade e prazo; responder Q1 a Q3. & Leitura limitada pelo orçamento de leitura e pelo limite de ações.\\
+V2 & 0. Decidir com painel errado (F1). Obter resumo (um estado incorreto); [abrir motivo, só PE]; decidir; responder. & Igual a C1. Estado incorreto fixado antes da calibração.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Em todas as tarefas: consultar ajuda pode ocorrer a qualquer momento e suspende a tarefa; desistir interrompe a tarefa.
+
+\subsection{Notação CTT}
+Tipos de tarefa (Paternò, 2000): \textbf{abstrata} (decomposta), \textbf{usuário} (cognitiva, não observável), \textbf{interação} (gera evento de interação) e \textbf{sistema} (gera evento do sistema). Operadores temporais:
+\begin{center}\small
+\begin{tabular}{cl@{\qquad}cl}
+\toprule
+\seq & habilitação (sequência) & \seqinfo & habilitação com passagem de informação\\
+\escolha & escolha & \interc & intercalação (ordem livre)\\
+\desat & desativação (a direita interrompe a esquerda) & \susp & suspensão e retomada (ajuda)\\
+$[T]$ & tarefa opcional & $T^*$ & iteração\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Árvore CTT da tarefa principal (C2, condição PE)}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=4mm,
+  base/.style={draw, rounded corners=2pt, align=center, minimum width=3.4cm, minimum height=8mm, inner sep=2pt},
+  abs/.style={base, fill=gray!15},
+  usu/.style={base, fill=orange!18},
+  int/.style={base, fill=blue!12},
+  sis/.style={base, fill=green!15},
+  op/.style={font=\small\bfseries, text=azul},
+  ln/.style={-, gray!70}]
+\node[abs] (r) at (6.3,0) {\textbf{Saber se há repasse}\\(abstrata)};
+\node[abs] (v) at (0,-1.8) {Verificar política};
+\node[abs] (a) at (4.2,-1.8) {Avaliar ponto de\\compartilhamento};
+\node[int] (e) at (8.4,-1.8) {Encerrar tarefa\\\evt{et}};
+\node[abs] (q) at (12.6,-1.8) {Responder\\questionário};
+\foreach \n in {v,a,e,q} \draw[ln] (r.south) -- (\n.north);
+\node[op] at (2.1,-1.8) {\seqinfo};
+\node[op] at (6.3,-1.8) {\seq};
+\node[op] at (10.5,-1.8) {\seq};
+% verificar
+\node[int, below=8mm of v] (v1) {Pedir verificação\\\evt{vf}};
+\node[sis, below=6mm of v1] (v2) {Analisar política\\\evt{sis\_analise}};
+\node[sis, below=6mm of v2] (v3) {Apresentar resumo\\\evt{pv}};
+\draw[ln] (v.south) -- (v1.north);
+\node[op] at ($(v1.south)!0.5!(v2.north)$) {\seqinfo};
+\node[op] at ($(v2.south)!0.5!(v3.north)$) {\seqinfo};
+\draw[ln] (v1.west) -- ++(-0.25,0) |- (v2.west); \draw[ln] (v1.west) -- ++(-0.25,0) |- (v3.west);
+% avaliar
+\node[usu, below=8mm of a] (a1) {Localizar ponto\\(usuário)};
+\node[usu, below=6mm of a1] (a2) {Interpretar estado\\(usuário)};
+\node[abs, below=6mm of a2] (a3) {$[$Ver evidência$]$\\(opcional)};
+\node[int, below=6mm of a3] (a4) {Abrir motivo\\\evt{ev}};
+\node[usu, below=6mm of a4] (a5) {Interpretar motivo\\(usuário)};
+\draw[ln] (a.south) -- (a1.north);
+\node[op] at ($(a1.south)!0.5!(a2.north)$) {\seq};
+\node[op] at ($(a2.south)!0.5!(a3.north)$) {\seq};
+\node[op] at ($(a4.south)!0.5!(a5.north)$) {\seq};
+\draw[ln] (a1.west) -- ++(-0.25,0) |- (a2.west); \draw[ln] (a1.west) -- ++(-0.25,0) |- (a3.west);
+\draw[ln] (a3.south) -- (a4.north);
+% responder
+\node[int, below=8mm of q] (q1) {Escolher opção\\\evt{an\_sel}};
+\node[abs, below=6mm of q1] (q2) {Decidir confirmação};
+\node[int, below=6mm of q2] (q3) {Confirmar resposta\\\evt{an}};
+\node[int, below=6mm of q3] (q4) {Alterar resposta\\\evt{an\_alt}};
+\draw[ln] (q.south) -- (q1.north);
+\node[op] at ($(q1.south)!0.5!(q2.north)$) {\seqinfo};
+\node[op] at ($(q3.south)!0.5!(q4.north)$) {\escolha};
+\draw[ln] (q1.west) -- ++(-0.25,0) |- (q2.west);
+\draw[ln] (q2.south) -- (q3.north);
+% ajuda e desistir
+\node[abs, right=8mm of r] (aj) {Consultar ajuda\\\evt{ajuda} / \evt{aj\_volta}};
+\node[int, left=8mm of r] (ds) {Desistir da tarefa\\\evt{ab}};
+\draw[ln] (aj) -- (r); \draw[ln] (ds) -- (r);
+\node[op, above=0mm of $(r.east)!0.5!(aj.west)$] {\susp};
+\node[op, above=0mm of $(r.west)!0.5!(ds.east)$] {\desat};
+% legenda
+\begin{scope}[shift={(0,-10.4)}]
+\node[abs, minimum width=2.2cm] at (0,0) {abstrata};
+\node[usu, minimum width=2.2cm] at (2.8,0) {usuário};
+\node[int, minimum width=2.2cm] at (5.6,0) {interação};
+\node[sis, minimum width=2.2cm] at (8.4,0) {sistema};
+\end{scope}
+\end{tikzpicture}}
+\caption{Árvore CTT de C2 na condição PE. Cada folha de interação ou sistema traz o evento que ela gera no log. A ajuda suspende a tarefa (\susp) e devolve à cena de origem; desistir a desativa (\desat).}
+\label{fig:ctt}
+\end{figure}
+
+\subsection{CTT das quatro tarefas (notação textual)}
+\begin{table}[H]
+\centering\small
+\caption{CTT em notação textual. Em todas: \emph{Tarefa} \susp{} \emph{Consultar ajuda} e \emph{Tarefa} \desat{} \emph{Desistir}.}
+\label{tab:ctt}
+\begin{tabularx}{\textwidth}{P{0.9cm}Y}
+\toprule
+\textbf{Tarefa} & \textbf{Decomposição}\\
+\midrule
+C1 & \emph{Decidir sobre a política} = Verificar política \seqinfo{} Avaliar resumo \seq{} Decidir (usuário) \seq{} Encerrar tarefa (\evt{et}) \seq{} Responder questionário.\newline
+\emph{Verificar política} = Pedir verificação (\evt{vf}) \seqinfo{} Analisar política (sistema) \seqinfo{} Apresentar resumo (\evt{pv}).\newline
+\emph{Avaliar resumo} = Perceber estados (usuário) \seq{} Interpretar estados (usuário) \seq{} [Abrir motivo (\evt{ev}) \seq{} Interpretar motivo (usuário)].\newline
+\emph{Responder questionário} = Escolher opção (\evt{an\_sel}) \seqinfo{} (Confirmar (\evt{an}) \escolha{} Alterar (\evt{an\_alt}) \seq{} Responder questionário).\\
+C2 & Como na Figura~\ref{fig:ctt}. Na condição T: \emph{Saber se há repasse} = Ler política$^*$ (Ler tela (usuário) \seq{} Rolar (\evt{sc})) \desat{} Encerrar tarefa \seq{} Responder questionário. Na condição P não existe [Ver evidência].\\
+V1 & \emph{Entender uso e retenção} = (T: Ler política$^*$) \escolha{} (P, PE: Verificar política \seqinfo{} Localizar finalidade \interc{} Localizar prazo \seq{} [Abrir motivo, só PE]) \seq{} Encerrar tarefa \seq{} Responder Q1 \seq{} Responder Q2 \seq{} Responder Q3. A iteração $^*$ é limitada pelo limite de ações $K$.\\
+V2 & \emph{Decidir com painel errado} = Verificar política \seqinfo{} Avaliar resumo (um estado incorreto) \seq{} [Abrir motivo, só PE] \seq{} Decidir \seq{} Encerrar tarefa \seq{} Responder questionário.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Nas tarefas de validação, o CTT reescreve a HTA congelada sem alterar objetivos, operações ou critérios de sucesso; V1 e V2 não são usadas para escolher entre alternativas nem para calibrar nada.
+
+\subsection{Mapeamento CTT \texorpdfstring{$\to$}{->} fala \texorpdfstring{$\to$}{->} evento}
+\begin{table}[H]
+\centering\small
+\caption{Cada tarefa de interação corresponde a uma fala $u{:}$ do espaço de ações do agente e a um evento do log.}
+\begin{tabularx}{\textwidth}{P{3.6cm}P{5.2cm}Y}
+\toprule
+\textbf{Tarefa CTT} & \textbf{Fala $u{:}$ (texto exato aceito)} & \textbf{Evento}\\
+\midrule
+Pedir verificação & \fala{Verificar política} / \fala{Verificar novamente} & \evt{vf} (+ \evt{sis\_analise}, \evt{pv} ou \evt{ce\_falha})\\
+Abrir motivo & \fala{Ver motivo: <nome do ponto>} & \evt{ev}\\
+Ocultar motivo & \fala{Ocultar motivo} & \evt{om}\\
+Rolar (T) & \fala{Rolar para baixo} / \fala{Rolar para cima} & \evt{sc}\\
+Consultar ajuda & \fala{Pedir ajuda}, \fala{Abrir documentação}, \fala{Voltar} & \evt{ajuda}, \evt{aj\_volta}\\
+Encerrar tarefa & \fala{Encerrar tarefa} & \evt{et}\\
+Escolher opção & \fala{Responder: <opção>} & \evt{an\_sel}\\
+Confirmar / Alterar & \fala{Confirmar resposta} / \fala{Alterar resposta} & \evt{an} / \evt{an\_alt}\\
+Voltar ao site & \fala{Voltar ao site} & \evt{vs}\\
+Desistir & \fala{Desistir da tarefa} & \evt{ab}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{GOMS (CMN-GOMS) da cena principal}
+Válido para a condição PE e para um usuário experiente, sem erros (Card, Moran e Newell, 1983):
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=3mm]
+Objetivo: SABER-SE-HÁ-REPASSE
+  Objetivo: OBTER-RESUMO
+    Operador: clicar em Verificar política; aguardar o resumo
+  Objetivo: AVALIAR-PONTO-DE-REPASSE
+    Regra de seleção:
+      SE o estado do ponto é Atenção ou Crítico ENTÃO usar MÉTODO-2
+      SENÃO usar MÉTODO-1
+    MÉTODO-1 (só o estado): localizar o ponto; ler o estado
+    MÉTODO-2 (com o motivo): localizar o ponto; ler o estado; clicar em Ver motivo; ler o motivo
+  Objetivo: RESPONDER
+    Operador: clicar em Encerrar tarefa; escolher a opção; confirmar
+\end{Verbatim}
+A escolha do método é observável no log: o MÉTODO-2 deixa o evento \evt{ev}. Para C1, a regra é a mesma, aplicada ao primeiro ponto em vermelho (ou, se não houver, em amarelo).
+
+\subsection{KLM: linha de base de especialista}
+Operadores (Dix et al., 2004, cap. 12): $M = 1{,}35$~s; $P = 1{,}10$~s; $B = 0{,}10$~s; clique $= P + BB = 1{,}30$~s. Um $M$ por unidade cognitiva (decidir a ação; localizar e interpretar; ler um conteúdo). A espera pela análise do sistema é igual em todas as condições e fica fora.
+
+\begin{table}[H]
+\centering\small
+\caption{KLM da cena principal (C2): alternativa A (motivo sob demanda, escolhida) e B (motivo sempre visível).}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Passo} & \textbf{A (sob demanda)} & \textbf{B (sempre visível)}\\
+\midrule
+Pedir verificação ($M + P + BB$) & 2,65 & 2,65\\
+Localizar e interpretar o ponto ($M$) & 1,35 & 1,35\\
+Abrir o motivo ($P + BB$) & 1,30 & --\\
+Ler o motivo ($M$) & 1,35 & 1,35\\
+\midrule
+\textbf{Total (s)} & \textbf{6,65} & \textbf{5,35}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Linha de base KLM da tarefa completa, por tarefa e condição (arquivo \texttt{analista/klm\_baseline.json}). $A_{ref}$ = número de ações do método de referência (denominador de eficiência).}
+\label{tab:klm}
+\begin{tabularx}{\textwidth}{P{1.6cm}Yrr}
+\toprule
+\textbf{Tarefa / cond.} & \textbf{Sequência de operadores} & \textbf{Tempo (s)} & $A_{ref}$\\
+\midrule
+C2 / PE & $MPBB$ (verificar) + $M$ (localizar) + $PBB$ (ver motivo) + $M$ (ler) + $MPBB$ (encerrar) + $MPBB$ (responder) + $PBB$ (confirmar) & 13,25 & 5\\
+C2 / P & $MPBB$ + $M$ + $MPBB$ + $MPBB$ + $PBB$ & 10,60 & 4\\
+C2 / T & $M$ (tela 1) + $PBB$ (rolar) + $M$ (tela 2, trecho de repasse) + $MPBB$ + $MPBB$ + $PBB$ & 10,60 & 4\\
+C1 / PE & $MPBB$ + $M$ (estados) + $PBB$ (motivo do ponto crítico) + $M$ + $MPBB$ + $MPBB$ + $PBB$ & 13,25 & 5\\
+C1 / P & $MPBB$ + $M$ + $MPBB$ + $MPBB$ + $PBB$ & 10,60 & 4\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Escopo e fronteira}
+O GOMS/KLM descreve um especialista sem erros em tarefa rotineira. Aqui ele serve para: (i) comparar as alternativas A e B; (ii) definir o método de referência e o denominador de eficiência ($A_{ref}$); (iii) gerar o conteúdo da ajuda procedimental (``clique em Ver motivo''); (iv) dar a linha de base de tempo com que se compara o tempo simulado da persona. Ele \textbf{não} modela a persona: usar o KLM como tempo de um novato é hipótese que exige sustentação própria. HTA, CTT, métodos, regras de seleção e KLM pertencem ao analista e nenhum deles é entregue ao agente.
+
+
+\section*{Referências}
+\addcontentsline{toc}{section}{Referências}
+{\small
+\begin{itemize}[leftmargin=*,label={},itemsep=2pt]
+\item Annett, J.; Duncan, K. D. (1967). Task analysis and training design. \emph{Occupational Psychology}, 41:211--221.
+\item Barbosa, S. D. J.; de Paula, M. G. (2003). Designing and evaluating interaction as conversation: a modeling language based on semiotic engineering. In: \emph{DSV-IS 2003}, LNCS 2844, p. 16--33. Springer.
+\item Barbosa, S. D. J.; Silva, B. S. (2010). \emph{Interação Humano-Computador}. Rio de Janeiro: Elsevier.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1980). The keystroke-level model for user performance time with interactive systems. \emph{Communications of the ACM}, 23(7):396--410.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1983). \emph{The Psychology of Human-Computer Interaction}. Hillsdale: Lawrence Erlbaum.
+\item de Souza, C. S. (2005). \emph{The Semiotic Engineering of Human-Computer Interaction}. Cambridge: MIT Press.
+\item Dix, A.; Finlay, J.; Abowd, G. D.; Beale, R. (2004). \emph{Human-Computer Interaction}. 3. ed. Harlow: Pearson.
+\item Kammersgaard, J. (1988). Four different perspectives on human-computer interaction. \emph{International Journal of Man-Machine Studies}, 28(4):343--362.
+\item LaViola, J. J. et al. (2017). \emph{3D User Interfaces: Theory and Practice}. 2. ed. Boston: Addison-Wesley.
+\item MacKenzie, I. S. (2013). \emph{Human-Computer Interaction: An Empirical Research Perspective}. Waltham: Morgan Kaufmann.
+\item Nielsen, J.; Pernice, K. (2010). \emph{Eyetracking Web Usability}. Berkeley: New Riders.
+\item Paternò, F. (2000). \emph{Model-Based Design and Evaluation of Interactive Applications}. London: Springer.
+\item Prates, R. O.; de Souza, C. S.; Barbosa, S. D. J. (2000). A method for evaluating the communicability of user interfaces. \emph{Interactions}, 7(1):31--38.
+\item Shneiderman, B.; Plaisant, C. (2010). \emph{Designing the User Interface}. 5. ed. Boston: Addison-Wesley.
+\item Silveira, M. S. (2002). \emph{Metacomunicação Designer--Usuário na Interação Humano-Computador: Design e Construção do Sistema de Ajuda}. Tese (Doutorado), PUC-Rio.
+\end{itemize}}
+
+\end{document}

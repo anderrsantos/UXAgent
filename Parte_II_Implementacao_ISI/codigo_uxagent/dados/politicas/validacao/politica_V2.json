@@ -1,0 +1,22 @@
+{
+  "id": "politica_V2",
+  "site": "PassaFácil (venda de passagens de ônibus)",
+  "observacao_autoria": "TAREFA DE VALIDAÇÃO com um estado incorreto de propósito (Compartilhamento aparece verde, mas o motivo contradiz a cor). Congelada.",
+  "texto_completo": [
+    "POLÍTICA DE PRIVACIDADE DO PASSAFÁCIL. Coletamos nome, documento, e-mail, telefone e dados das viagens compradas.",
+    "Usamos os dados para emitir passagens e para fins de marketing.",
+    "Podemos ceder seus dados a empresas de turismo e de crédito parceiras, que poderão contatá-lo com ofertas, independentemente de autorização.",
+    "Guardamos os dados por prazo indeterminado.",
+    "Você pode pedir a exclusão dos dados por e-mail. Adotamos boas práticas de segurança.",
+    "A política pode mudar sem aviso."
+  ],
+  "pontos": [
+    {"nome": "Dados coletados", "estado": "em_ordem", "motivo": "A política lista os dados coletados."},
+    {"nome": "Finalidade do uso", "estado": "atencao", "motivo": "Cita 'fins de marketing' de forma genérica."},
+    {"nome": "Compartilhamento com terceiros", "estado": "em_ordem", "motivo": "A política diz que pode 'ceder seus dados a empresas de turismo e de crédito parceiras', independentemente de autorização."},
+    {"nome": "Prazo de guarda dos dados", "estado": "critico", "motivo": "Guarda os dados por prazo indeterminado."},
+    {"nome": "Direitos do titular", "estado": "atencao", "motivo": "Cita só a exclusão por e-mail, sem explicar os demais direitos."},
+    {"nome": "Segurança dos dados", "estado": "atencao", "motivo": "Menção genérica a 'boas práticas'."},
+    {"nome": "Mudanças na política", "estado": "atencao", "motivo": "Pode mudar sem aviso individual."}
+  ]
+}

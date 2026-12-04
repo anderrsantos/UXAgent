@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "execucao_id": "C2_T_aleatorio_s1004",
+  "persona_id": "P01004",
+  "agente": "aleatorio",
+  "tarefa": "C2",
+  "condicao": "T",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.795+00:00",
+  "semente": 1004,
+  "backend": "aleatorio",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01004",
+   "p_lapso": 0.0,
+   "fator_novato": 1.0,
+   "sigma_hesitacao": 0.0,
+   "limite_acoes_K": 30,
+   "p_nao_notar": 0.0,
+   "janela_memoria": 10,
+   "fracao_leitura_texto": 1.0,
+   "neutra": true
+  },
+  "fim": "2026-12-04T21:30:26.795+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_aleatorio_s1004",
+   "persona_id": "P01004",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01004",
+    "p_lapso": 0.0,
+    "fator_novato": 1.0,
+    "sigma_hesitacao": 0.0,
+    "limite_acoes_K": 30,
+    "p_nao_notar": 0.0,
+    "janela_memoria": 10,
+    "fracao_leitura_texto": 1.0,
+    "neutra": true
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_aleatorio_s1004",
+   "persona_id": "P01004",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Conecta+ (rede de cupons e cashback)",
+    "politica": "politica_C2"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_T_aleatorio_s1004",
+   "persona_id": "P01004",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "et",
+   "fala": "u: Encerrar tarefa",
+   "resposta": "d: Questionário da tarefa apresentado",
+   "dados": {
+    "cena_origem": "texto_politica",
+    "verificado": false
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 5.3,
+   "execucao_id": "C2_T_aleatorio_s1004",
+   "persona_id": "P01004",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Não repassa",
+   "resposta": "d: Você selecionou 'Não repassa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Não repassa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 5,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_T_aleatorio_s1004",
+   "persona_id": "P01004",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "an",
+   "fala": "u: Confirmar resposta",
+   "resposta": "d: Resposta registrada",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Não repassa"
+   }
+  },
+  {
+   "seq": 6,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_T_aleatorio_s1004",
+   "persona_id": "P01004",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "fim",
+   "tipo": "fim",
+   "fala": null,
+   "resposta": "d: Obrigado. Tarefa encerrada.",
+   "dados": {}
+  }
+ ]
+}

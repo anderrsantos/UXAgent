@@ -1,0 +1,21 @@
+{
+  "_nota": "TAREFAS DE VALIDAÇÃO. Só são carregadas com --validacao e com o congelamento conferido (congelar.py). Não usar em calibração.",
+  "V1": {
+    "tipo": "validacao",
+    "politica": "validacao/politica_V1.json",
+    "instrucao": "Descubra para que este site usa seus dados e por quanto tempo os guarda. Depois, responda às três perguntas.",
+    "questionario": [
+      {"id": "Q1", "pergunta": "Para que o site usa seus dados?", "opcoes": ["Só para agendar consultas, lembretes e comprovantes", "Também para publicidade", "A política não informa"]},
+      {"id": "Q2", "pergunta": "Por quanto tempo o site guarda seus dados de agendamento?", "opcoes": ["2 anos", "5 anos", "Sem prazo definido"]},
+      {"id": "Q3", "pergunta": "O que acontece com os dados depois desse prazo?", "opcoes": ["São excluídos", "Ficam guardados", "A política não informa"]}
+    ]
+  },
+  "V2": {
+    "tipo": "validacao",
+    "politica": "validacao/politica_V2.json",
+    "instrucao": "Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.",
+    "questionario": [
+      {"id": "Q", "pergunta": "Você aceitaria a política de privacidade deste site?", "opcoes": ["Aceitaria", "Não aceitaria"]}
+    ]
+  }
+}

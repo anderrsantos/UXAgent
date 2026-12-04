@@ -1,0 +1,22 @@
+{
+  "id": "politica_V1",
+  "site": "SaúdeJá (agendamento de consultas)",
+  "observacao_autoria": "TAREFA DE VALIDAÇÃO. Congelada: não pode ser usada para calibrar prompts, parâmetros ou protótipos.",
+  "texto_completo": [
+    "POLÍTICA DE PRIVACIDADE DO SAÚDEJÁ. Coletamos nome, CPF, data de nascimento, telefone, convênio e as especialidades que você procura.",
+    "Usamos seus dados apenas para agendar consultas, enviar lembretes e emitir comprovantes ao seu convênio.",
+    "Compartilhamos dados somente com a clínica escolhida e com o seu convênio, para realizar o atendimento.",
+    "Os dados de agendamento são guardados por 2 anos; depois disso, são excluídos de forma definitiva.",
+    "Você pode pedir acesso, correção ou exclusão pelo canal Fale com o Encarregado, disponível no aplicativo. Usamos criptografia em repouso e em trânsito e autenticação em dois fatores para a equipe.",
+    "Alterações nesta política serão comunicadas no aplicativo antes de entrar em vigor."
+  ],
+  "pontos": [
+    {"nome": "Dados coletados", "estado": "em_ordem", "motivo": "A política lista os dados coletados e para que servem."},
+    {"nome": "Finalidade do uso", "estado": "em_ordem", "motivo": "A política limita o uso a agendar consultas, enviar lembretes e emitir comprovantes."},
+    {"nome": "Compartilhamento com terceiros", "estado": "em_ordem", "motivo": "Compartilha só com a clínica escolhida e com o convênio, para o atendimento."},
+    {"nome": "Prazo de guarda dos dados", "estado": "em_ordem", "motivo": "Prazo definido: 2 anos, depois exclusão definitiva."},
+    {"nome": "Direitos do titular", "estado": "em_ordem", "motivo": "Explica o canal Fale com o Encarregado no aplicativo."},
+    {"nome": "Segurança dos dados", "estado": "em_ordem", "motivo": "Descreve criptografia e autenticação em dois fatores."},
+    {"nome": "Mudanças na política", "estado": "em_ordem", "motivo": "Avisa no aplicativo antes de a mudança entrar em vigor."}
+  ]
+}

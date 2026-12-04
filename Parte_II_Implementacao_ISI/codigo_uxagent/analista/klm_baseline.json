@@ -1,0 +1,13 @@
+{
+  "_nota": "Linha de base GOMS/KLM de especialista (analista). Nunca entregue ao agente. M = 1,35 s; P = 1,10 s; B = 0,10 s (clique = P + BB = 1,30 s). Espera da análise do LLM fica fora.",
+  "operadores_s": {"M": 1.35, "P": 1.10, "B": 0.10, "clique": 1.30},
+  "C1": {
+    "PE": {"passos": ["M+P+BB Verificar política", "M localizar e interpretar estados", "P+BB Ver motivo (ponto crítico)", "M ler motivo", "M+P+BB Encerrar tarefa", "M+P+BB Responder", "P+BB Confirmar resposta"], "tempo_s": 13.25, "acoes": 5},
+    "P":  {"passos": ["M+P+BB Verificar política", "M localizar e interpretar estados", "M+P+BB Encerrar tarefa", "M+P+BB Responder", "P+BB Confirmar resposta"], "tempo_s": 10.60, "acoes": 4}
+  },
+  "C2": {
+    "PE": {"passos": ["M+P+BB Verificar política", "M localizar ponto de compartilhamento", "P+BB Ver motivo", "M ler motivo", "M+P+BB Encerrar tarefa", "M+P+BB Responder", "P+BB Confirmar resposta"], "tempo_s": 13.25, "acoes": 5},
+    "P":  {"passos": ["M+P+BB Verificar política", "M localizar ponto", "M+P+BB Encerrar tarefa", "M+P+BB Responder", "P+BB Confirmar resposta"], "tempo_s": 10.60, "acoes": 4},
+    "T":  {"passos": ["M ler tela 1", "P+BB rolar", "M ler tela 2 (trecho de repasse)", "M+P+BB Encerrar tarefa", "M+P+BB Responder", "P+BB Confirmar resposta"], "tempo_s": 10.60, "acoes": 4}
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "execucao_id": "C1_PE_aleatorio_s1007",
+ "tarefa": "C1",
+ "condicao": "PE",
+ "versao_interface": "1.0",
+ "cena_final": "abandonada",
+ "concluida": false,
+ "abandonada": true,
+ "motivo_abandono": "desistencia_declarada",
+ "respostas": {},
+ "verificado": true,
+ "n_verificacoes": 2,
+ "motivos_abertos": [
+  "Dados coletados",
+  "Finalidade do uso",
+  "Compartilhamento com terceiros"
+ ],
+ "telas_texto_lidas": [],
+ "n_ajuda": 2,
+ "acoes": 17
+}

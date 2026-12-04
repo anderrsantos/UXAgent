@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes,fit,calc,backgrounds}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyvrb}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\setlength{\parskip}{4pt}
+\sloppy\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\definecolor{azul}{HTML}{0D47A1}
+\definecolor{verdeP}{HTML}{43A047}
+\definecolor{amareloP}{HTML}{F9A825}
+\definecolor{vermelhoP}{HTML}{E53935}
+\definecolor{cinzaclaro}{HTML}{F3F5F8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% operadores CTT
+\newcommand{\seq}{\ensuremath{\gg}}
+\newcommand{\seqinfo}{\ensuremath{[\,]\!\!\gg}}
+\newcommand{\desat}{\ensuremath{[\!>}}
+\newcommand{\susp}{\ensuremath{|\!>}}
+\newcommand{\escolha}{\ensuremath{[\,]}}
+\newcommand{\interc}{\ensuremath{|||}}
+\newcommand{\evt}[1]{\texttt{#1}}
+\newcommand{\fala}[1]{\textsf{#1}}
+\newcommand{\ok}{\ensuremath{\checkmark}}
+\newtcolorbox{caixa}[1][]{colback=cinzaclaro,colframe=azul!70,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,#1}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small UX-Agent \textperiodcentered{} IHC \textperiodcentered{} CEFET-MG Divinópolis}
+\rhead{\small \TituloCurto}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\Cabecalho}[3]{%
+\begin{tcolorbox}[colback=azul!6,colframe=azul,boxrule=0.8pt,arc=3pt]
+{\small SERVIÇO PÚBLICO FEDERAL \textperiodcentered{} Centro Federal de Educação Tecnológica de Minas Gerais \textperiodcentered{} Campus Divinópolis}\\[2pt]
+{\small Engenharia de Computação \textperiodcentered{} Interação Humano-Computador \textperiodcentered{} Prof. Alberto Pena Lara}\\[6pt]
+{\Large\bfseries #1}\\[4pt]
+{\normalsize #2}\\[6pt]
+{\small \textbf{Autores:} Anderson Rodrigues dos Santos e Kauã Lucas de Jesus Silva \hfill \textbf{Valor:} #3}
+\end{tcolorbox}}
+
+\newcommand{\TituloCurto}{Atividade 1.4}
+\begin{document}
+\Cabecalho{Atividade 1.4 -- Matriz de Rupturas, Ajuda e Mapeamento MAC}{Parte I -- Projeto de Interação (PI) do UX-Agent: plugin \emph{Verifica Políticas de Privacidade}}{5,0 pontos}
+
+\section{Matriz de Rupturas, Ajuda e Mapeamento MAC}
+\label{sec:a14}
+
+\subsection{Mecanismos de prevenção e recuperação}
+Seguindo Barbosa e Silva (2010), os mecanismos de tratamento de rupturas usados na matriz são:
+\begin{description}[nosep,leftmargin=1.1cm,style=sameline]
+\item[PP] \emph{Prevenção passiva}: o signo orienta, mas não impede (dica, legenda, rótulo explicativo).
+\item[PA] \emph{Prevenção ativa}: o sistema impede a fala (botão ausente, opção bloqueada).
+\item[AL] \emph{Alerta / prevenção apoiada}: o sistema avisa e pede confirmação antes de efetivar.
+\item[RA] \emph{Recuperação apoiada}: depois do erro, há uma fala para desfazer ou corrigir.
+\item[CE] \emph{Captura de erro}: o sistema detecta a falha e a comunica, com caminho de recuperação.
+\end{description}
+Duas regras de projeto: (1) toda PP tem uma RA equivalente; (2) \textbf{não há PA sobre signo de operação} do plugin, para que o erro possa acontecer e ser registrado, tornando a taxa de erros mensurável. A única restrição estrutural é de cena: botões de cenas posteriores (por exemplo, \fala{Ver motivo} antes de \fala{Verificar}) não existem ainda, o que é o próprio diálogo da MoLIC, e não um bloqueio.
+
+\subsection{Matriz por operação da HTA}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{2.2cm}P{2.3cm}P{1.25cm}P{1.8cm}P{1.6cm}P{2.3cm}P{1.65cm}P{1.45cm}}
+\caption{Matriz de prevenção e recuperação (PP, PA, AL, RA, CE) por operação da HTA.}\label{tab:matriz}\\
+\toprule
+\textbf{Operação} & \textbf{PP} & \textbf{PA} & \textbf{AL} & \textbf{CE} & \textbf{RA} & \textbf{Evento} & \textbf{Métrica}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Operação} & \textbf{PP} & \textbf{PA} & \textbf{AL} & \textbf{CE} & \textbf{RA} & \textbf{Evento} & \textbf{Métrica}\\
+\midrule\endhead
+\bottomrule\endfoot
+1 Pedir verificação (lapso: não verificar) & Dica ``Clique em verificar\ldots'' no painel vazio; botão em destaque & -- (decisão: erro observável) & -- & -- & \fala{Voltar ao site} no questionário; botão sempre visível & \evt{et} sem \evt{vf}; \evt{vs} & S, Re\\
+Analisar política (sistema) & Aviso ``gerado por IA'' & -- & -- & Mensagem de falha (\evt{ce\_falha}) & \fala{Verificar novamente} & \evt{ce\_falha}, \evt{vf} & S\\
+2.1 Perceber / localizar ponto & Sete nomes fixos, sempre na mesma ordem; ícone além da cor & -- & -- & -- & \fala{Pedir ajuda} (o que é cada ponto) & \evt{pv}, \evt{ajuda} & A, ajuda\\
+2.2 Interpretar estado (engano: verde = seguro) & Legenda com descrição; aviso de IA & -- & -- & -- & \fala{Ver motivo} (só PE); ajuda interpretativa & \evt{ev} & Adesão ao erro (V2)\\
+2.3 Abrir motivo (ruptura: aceitar sem checar) & Botão \fala{Ver motivo} visível em cada ponto & -- & -- & -- & Motivo de outro ponto; \fala{Ocultar motivo} & \evt{ev}, \evt{om} & ev, gap de calibração\\
+2.4 Interpretar motivo & Texto curto com trecho citado & -- & -- & -- & Documentação (camada 3) & \evt{ajuda} & ajuda\\
+1' Ler texto (T) & Indicador ``tela $i$ de $n$'' e ``há mais texto abaixo'' & -- & -- & -- & \fala{Rolar para cima} & \evt{sc} & A, Cadê?\\
+Encerrar tarefa (prematuro) & Rótulo ``Encerrar tarefa e responder'' & -- & -- & -- & \fala{Voltar ao site} & \evt{et}, \evt{vs} & Re\\
+3 Responder (deslize: opção errada) & Pergunta e opções em linguagem simples & -- & Caixa ``Você selecionou X. Confirma?'' & -- & \fala{Alterar resposta} & \evt{an\_sel}, \evt{an\_alt} & S, Re\\
+Confirmar resposta & -- & -- & (é a própria confirmação) & -- & -- (resposta final) & \evt{an} & S\\
+Consultar ajuda & Botão \fala{Ajuda} sempre visível & -- & -- & -- & \fala{Voltar} à cena de origem & \evt{ajuda}, \evt{aj\_volta} & uso de suporte\\
+Desistir & -- & -- & -- & -- & -- (desistência é dado, não erro) & \evt{ab} & ab, Desisto.\\
+\end{longtable}}
+Cobertura das regras: as PP das operações 1, 2.2, 2.3, 1' e 3 têm RA correspondente (\fala{Voltar ao site}, \fala{Ver motivo}, \fala{Ocultar motivo}, \fala{Rolar para cima}, \fala{Alterar resposta}); nenhuma PA foi aplicada a signo de operação.
+
+\subsection{Sistema de ajuda sob demanda}
+A ajuda é a metacomunicação explícita do designer (Silveira, 2002) e, neste estudo, também variável de protocolo. Ela é \textbf{igual para humanos e agente}, \textbf{não adaptativa} e \textbf{congelada} antes da calibração. O conteúdo das camadas 2 e 3 só chega ao agente depois de uma ação registrada (\fala{Pedir ajuda} $\to$ \evt{ajuda}, camada 2; \fala{Abrir documentação} $\to$ \evt{ajuda}, camada 3); nunca é injetado no prompt.
+
+\begin{table}[H]
+\centering\small
+\caption{Ajuda estratificada por tipo de dúvida.}
+\begin{tabularx}{\textwidth}{P{2.2cm}P{3.6cm}YP{2.1cm}P{1.4cm}}
+\toprule
+\textbf{Tipo de dúvida} & \textbf{Pergunta típica} & \textbf{Conteúdo (modelo de origem)} & \textbf{Camada} & \textbf{Evento}\\
+\midrule
+Descritiva & O que significa cada cor? & Legenda: Em ordem / Atenção / Crítico, com descrição (esquema de signos) & 1 (sempre visível) & --\\
+Informativa & O que é cada ponto? & Definição curta dos sete pontos (esquema de signos) & 2 & \evt{ajuda}\\
+Procedimental & Como vejo o motivo? & ``Clique em Ver motivo no cartão do ponto'' (CMN-GOMS) & 2 & \evt{ajuda}\\
+Navegacional & Como analiso de novo? Como volto? & ``Clique em Verificar novamente''; \fala{Voltar} leva à cena de origem (MoLIC) & 2 & \evt{ajuda}\\
+Interpretativa & Posso confiar no resumo? & ``Resumo gerado por IA; pode errar'' + limites (metamensagem) & 1 e 3 & \evt{ajuda}\\
+Explicativa & De onde vem o resumo? O que é o ícone? & Ícones, legenda, origem do resumo (modelo de linguagem) & 3 & \evt{ajuda}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Requisitos de ajuda (Dix et al., 2004, cap. 11) e decisões.}
+\begin{tabularx}{\textwidth}{P{3.0cm}Y}
+\toprule
+\textbf{Requisito} & \textbf{Decisão}\\
+\midrule
+Disponibilidade & Atendido: botão \fala{Ajuda} em todas as cenas do plugin (acesso ubíquo da MoLIC).\\
+Precisão e completude & Atendido para as dúvidas acima; não cobre aconselhamento jurídico, por decisão.\\
+Consistência & Atendido: mesmos termos da interface (Verificar, Ver motivo, Em ordem\ldots).\\
+Robustez & Atendido: a ajuda não altera o estado e devolve à cena de origem.\\
+Flexibilidade & Ausente por decisão: sem busca nem adaptação, para manter a ajuda idêntica para humanos e agente.\\
+Discrição & Atendido: camadas 2 e 3 só aparecem sob demanda.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Cada acesso gera um evento com \emph{camada}, \emph{tópico}, \emph{cena de origem}; o retorno gera \evt{aj\_volta}. O uso de suporte é calculado por camada, com denominador (execuções).
+
+\subsection{Mapeamento MAC por assinaturas de log}
+A identificação de rupturas usa \textbf{somente} padrões de eventos; é vedado inferir ruptura pelo texto emocional que o LLM produza. Cada etiqueta do Método de Avaliação de Comunicabilidade (Prates et al., 2000) é uma hipótese operacional implementada em \texttt{verificador/mac.py}; a mesma regra se aplica a registros humanos compatíveis.
+
+\begin{table}[H]
+\centering\small
+\caption{Etiquetas MAC, assinatura no log e mecanismo relacionado.}
+\label{tab:mac}
+\begin{tabularx}{\textwidth}{P{2.4cm}YP{3.2cm}}
+\toprule
+\textbf{Etiqueta} & \textbf{Assinatura (eventos)} & \textbf{Mecanismo / métrica}\\
+\midrule
+Socorro! & existe \evt{ajuda} (conta cada acesso) & Ajuda; uso de suporte\\
+Desisto. & existe \evt{ab} e não há \evt{ev} depois do primeiro \evt{vf} & Limite $K$ ou \fala{Desistir}; ab\\
+Pra mim está bom. & execução concluída, verificador = fracasso e nenhum \evt{ev} no ponto-chave & PP de \fala{Ver motivo}; S\\
+Cadê? & 3 ou mais \evt{sc} seguidos (T) (limiar 3: HO) & PP de rolagem; A\\
+Ué, o que houve? & \evt{vf} imediatamente após \evt{pv} (nova verificação sem agir sobre os pontos) & Legenda/aviso; Re\\
+Epa! (complementar) & \evt{an\_alt} ou \evt{vs} (o usuário percebe e desfaz) & AL + RA\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Eventos de instrumentação (\evt{mec}, \evt{llm}, \evt{sis\_analise}, \evt{inv}) são ignorados ao formar a sequência. A etiqueta ``Epa!'' é contada nas métricas como recuperações (\evt{an\_alt}).
+
+
+\section*{Referências}
+\addcontentsline{toc}{section}{Referências}
+{\small
+\begin{itemize}[leftmargin=*,label={},itemsep=2pt]
+\item Annett, J.; Duncan, K. D. (1967). Task analysis and training design. \emph{Occupational Psychology}, 41:211--221.
+\item Barbosa, S. D. J.; de Paula, M. G. (2003). Designing and evaluating interaction as conversation: a modeling language based on semiotic engineering. In: \emph{DSV-IS 2003}, LNCS 2844, p. 16--33. Springer.
+\item Barbosa, S. D. J.; Silva, B. S. (2010). \emph{Interação Humano-Computador}. Rio de Janeiro: Elsevier.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1980). The keystroke-level model for user performance time with interactive systems. \emph{Communications of the ACM}, 23(7):396--410.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1983). \emph{The Psychology of Human-Computer Interaction}. Hillsdale: Lawrence Erlbaum.
+\item de Souza, C. S. (2005). \emph{The Semiotic Engineering of Human-Computer Interaction}. Cambridge: MIT Press.
+\item Dix, A.; Finlay, J.; Abowd, G. D.; Beale, R. (2004). \emph{Human-Computer Interaction}. 3. ed. Harlow: Pearson.
+\item Kammersgaard, J. (1988). Four different perspectives on human-computer interaction. \emph{International Journal of Man-Machine Studies}, 28(4):343--362.
+\item LaViola, J. J. et al. (2017). \emph{3D User Interfaces: Theory and Practice}. 2. ed. Boston: Addison-Wesley.
+\item MacKenzie, I. S. (2013). \emph{Human-Computer Interaction: An Empirical Research Perspective}. Waltham: Morgan Kaufmann.
+\item Nielsen, J.; Pernice, K. (2010). \emph{Eyetracking Web Usability}. Berkeley: New Riders.
+\item Paternò, F. (2000). \emph{Model-Based Design and Evaluation of Interactive Applications}. London: Springer.
+\item Prates, R. O.; de Souza, C. S.; Barbosa, S. D. J. (2000). A method for evaluating the communicability of user interfaces. \emph{Interactions}, 7(1):31--38.
+\item Shneiderman, B.; Plaisant, C. (2010). \emph{Designing the User Interface}. 5. ed. Boston: Addison-Wesley.
+\item Silveira, M. S. (2002). \emph{Metacomunicação Designer--Usuário na Interação Humano-Computador: Design e Construção do Sistema de Ajuda}. Tese (Doutorado), PUC-Rio.
+\end{itemize}}
+
+\end{document}

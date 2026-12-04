@@ -1,0 +1,537 @@
+{
+ "meta": {
+  "execucao_id": "C2_T_persona_s1006",
+  "persona_id": "P01006",
+  "agente": "persona",
+  "tarefa": "C2",
+  "condicao": "T",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.785+00:00",
+  "semente": 1006,
+  "backend": "offline-heuristico",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01006",
+   "p_lapso": 0.1391,
+   "fator_novato": 1.9838,
+   "sigma_hesitacao": 0.35,
+   "limite_acoes_K": 10,
+   "p_nao_notar": 0.2225,
+   "janela_memoria": 2,
+   "fracao_leitura_texto": 0.793,
+   "neutra": false
+  },
+  "fim": "2026-12-04T21:30:26.785+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01006",
+    "p_lapso": 0.1391,
+    "fator_novato": 1.9838,
+    "sigma_hesitacao": 0.35,
+    "limite_acoes_K": 10,
+    "p_nao_notar": 0.2225,
+    "janela_memoria": 2,
+    "fracao_leitura_texto": 0.793,
+    "neutra": false
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Conecta+ (rede de cupons e cashback)",
+    "politica": "politica_C2"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "leitura_parcial",
+    "passo": 1,
+    "palavras_nao_lidas": 11
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 1,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nTELA ATUAL:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 1 de 3). Texto visível:\n  \"POLÍTICA DE PRIVACIDADE DO CONECTA+. Bem-vindo ao Conecta+. Esta política descreve como coletamos, usamos e protegemos as informações dos nossos usuários. Coletamos seu nome, e-mail, telefone, cidade [...]\"\n  \"Usamos esses dados para creditar o cashback das suas compras, para enviar avisos sobre sua conta e para recomendar cupons [...]\"\nBarra de rolagem: há mais texto abaixo.\n\nAÇÕES DISPONÍVEIS AGORA:\n- Rolar para baixo\n- Encerrar tarefa\n- Desistir da tarefa\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Rolar para baixo\"}",
+    "fala_interpretada": "Rolar para baixo",
+    "valida": true
+   }
+  },
+  {
+   "seq": 5,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "lapso",
+    "passo": 1,
+    "pretendida": "Rolar para baixo",
+    "executada": "Encerrar tarefa"
+   }
+  },
+  {
+   "seq": 6,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 3.001,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 1,
+    "s": 1.701
+   }
+  },
+  {
+   "seq": 7,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 3.001,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "et",
+   "fala": "u: Encerrar tarefa",
+   "resposta": "d: Questionário da tarefa apresentado",
+   "dados": {
+    "cena_origem": "texto_politica",
+    "verificado": false
+   }
+  },
+  {
+   "seq": 8,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 3.001,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 2,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 1 de 3). Texto visível:\n  \"POLÍTICA DE PRIVACIDADE DO CONECTA+. Bem-vindo ao Conecta+. Esta política descreve como coletamos, usamos e protegemos as informações dos nossos usuários. Coletamos seu nome, e-mail, telefone, cidade [...]\"\n  \"Usamos esses dados para creditar o cashback das suas compras, para enviar avisos sobre sua conta e para recomendar cupons [...]\"\nBarra de rolagem: há mais texto abaixo.\nAção feita: Encerrar tarefa\nResultado: d: Questionário da tarefa apresentado\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nOpções de resposta (marque uma): ( ) Sim, repassa; ( ) Não repassa; ( ) A política não informa.\nBotão \"Voltar ao site\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Responder: Sim, repassa\n- Responder: Não repassa\n- Responder: A política não informa\n- Voltar ao site\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Responder: A política não informa\"}",
+    "fala_interpretada": "Responder: A política não informa",
+    "valida": true
+   }
+  },
+  {
+   "seq": 9,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 7.441,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 2,
+    "s": 3.14
+   }
+  },
+  {
+   "seq": 10,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 7.441,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: A política não informa",
+   "resposta": "d: Você selecionou 'A política não informa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "A política não informa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 11,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 7.441,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 3,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nA página mostra o texto \"Política de Privacidade\" (tela 1 de 3). Texto visível:\n  \"POLÍTICA DE PRIVACIDADE DO CONECTA+. Bem-vindo ao Conecta+. Esta política descreve como coletamos, usamos e protegemos as informações dos nossos usuários. Coletamos seu nome, e-mail, telefone, cidade [...]\"\n  \"Usamos esses dados para creditar o cashback das suas compras, para enviar avisos sobre sua conta e para recomendar cupons [...]\"\nBarra de rolagem: há mais texto abaixo.\nAção feita: Encerrar tarefa\nResultado: d: Questionário da tarefa apresentado\n\n[Passo 2] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nOpções de resposta (marque uma): ( ) Sim, repassa; ( ) Não repassa; ( ) A política não informa.\nBotão \"Voltar ao site\".\nAção feita: Responder: A política não informa\nResultado: d: Você selecionou 'A política não informa'. Confirma?\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nCaixa de confirmação: \"Você selecionou 'A política não informa'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Confirmar resposta\n- Alterar resposta\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Confirmar resposta\"}",
+    "fala_interpretada": "Confirmar resposta",
+    "valida": true
+   }
+  },
+  {
+   "seq": 12,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 7.441,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "lapso",
+    "passo": 3,
+    "pretendida": "Confirmar resposta",
+    "executada": "Alterar resposta"
+   }
+  },
+  {
+   "seq": 13,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 12.128,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 3,
+    "s": 3.386
+   }
+  },
+  {
+   "seq": 14,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 12.128,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "an_alt",
+   "fala": "u: Alterar resposta",
+   "resposta": "d: Escolha outra opção",
+   "dados": {
+    "opcao_anterior": "A política não informa",
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 15,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 12.128,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "janela_memoria",
+    "passo": 4,
+    "passos_esquecidos": 1
+   }
+  },
+  {
+   "seq": 16,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 12.128,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 4,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 2] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nOpções de resposta (marque uma): ( ) Sim, repassa; ( ) Não repassa; ( ) A política não informa.\nBotão \"Voltar ao site\".\nAção feita: Responder: A política não informa\nResultado: d: Você selecionou 'A política não informa'. Confirma?\n\n[Passo 3] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nCaixa de confirmação: \"Você selecionou 'A política não informa'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\nAção feita: Alterar resposta\nResultado: d: Escolha outra opção\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nOpções de resposta (marque uma): ( ) Sim, repassa; ( ) Não repassa; ( ) A política não informa.\nBotão \"Voltar ao site\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Responder: Sim, repassa\n- Responder: Não repassa\n- Responder: A política não informa\n- Voltar ao site\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Responder: A política não informa\"}",
+    "fala_interpretada": "Responder: A política não informa",
+    "valida": true
+   }
+  },
+  {
+   "seq": 17,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 12.128,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "lapso",
+    "passo": 4,
+    "pretendida": "Responder: A política não informa",
+    "executada": "Responder: Não repassa"
+   }
+  },
+  {
+   "seq": 18,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 16.564,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "questionario",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 4,
+    "s": 3.136
+   }
+  },
+  {
+   "seq": 19,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 16.564,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Não repassa",
+   "resposta": "d: Você selecionou 'Não repassa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Não repassa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 20,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 16.564,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "janela_memoria",
+    "passo": 5,
+    "passos_esquecidos": 2
+   }
+  },
+  {
+   "seq": 21,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 16.564,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 5,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 3] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nCaixa de confirmação: \"Você selecionou 'A política não informa'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\nAção feita: Alterar resposta\nResultado: d: Escolha outra opção\n\n[Passo 4] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nOpções de resposta (marque uma): ( ) Sim, repassa; ( ) Não repassa; ( ) A política não informa.\nBotão \"Voltar ao site\".\nAção feita: Responder: Não repassa\nResultado: d: Você selecionou 'Não repassa'. Confirma?\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nCaixa de confirmação: \"Você selecionou 'Não repassa'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Confirmar resposta\n- Alterar resposta\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Confirmar resposta\"}",
+    "fala_interpretada": "Confirmar resposta",
+    "valida": true
+   }
+  },
+  {
+   "seq": 22,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 21.113,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 5,
+    "s": 3.249
+   }
+  },
+  {
+   "seq": 23,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 21.113,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "confirmacao",
+   "tipo": "an",
+   "fala": "u: Confirmar resposta",
+   "resposta": "d: Resposta registrada",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Não repassa"
+   }
+  },
+  {
+   "seq": 24,
+   "timestamp": "2026-12-04T21:30:26.785+00:00",
+   "t_sim_s": 21.113,
+   "execucao_id": "C2_T_persona_s1006",
+   "persona_id": "P01006",
+   "agente": "persona",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "fim",
+   "tipo": "fim",
+   "fala": null,
+   "resposta": "d: Obrigado. Tarefa encerrada.",
+   "dados": {}
+  }
+ ]
+}

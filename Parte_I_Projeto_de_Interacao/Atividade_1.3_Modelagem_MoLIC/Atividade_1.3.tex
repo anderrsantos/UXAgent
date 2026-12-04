@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes,fit,calc,backgrounds}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyvrb}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\setlength{\parskip}{4pt}
+\sloppy\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\definecolor{azul}{HTML}{0D47A1}
+\definecolor{verdeP}{HTML}{43A047}
+\definecolor{amareloP}{HTML}{F9A825}
+\definecolor{vermelhoP}{HTML}{E53935}
+\definecolor{cinzaclaro}{HTML}{F3F5F8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% operadores CTT
+\newcommand{\seq}{\ensuremath{\gg}}
+\newcommand{\seqinfo}{\ensuremath{[\,]\!\!\gg}}
+\newcommand{\desat}{\ensuremath{[\!>}}
+\newcommand{\susp}{\ensuremath{|\!>}}
+\newcommand{\escolha}{\ensuremath{[\,]}}
+\newcommand{\interc}{\ensuremath{|||}}
+\newcommand{\evt}[1]{\texttt{#1}}
+\newcommand{\fala}[1]{\textsf{#1}}
+\newcommand{\ok}{\ensuremath{\checkmark}}
+\newtcolorbox{caixa}[1][]{colback=cinzaclaro,colframe=azul!70,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,#1}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small UX-Agent \textperiodcentered{} IHC \textperiodcentered{} CEFET-MG Divinópolis}
+\rhead{\small \TituloCurto}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\Cabecalho}[3]{%
+\begin{tcolorbox}[colback=azul!6,colframe=azul,boxrule=0.8pt,arc=3pt]
+{\small SERVIÇO PÚBLICO FEDERAL \textperiodcentered{} Centro Federal de Educação Tecnológica de Minas Gerais \textperiodcentered{} Campus Divinópolis}\\[2pt]
+{\small Engenharia de Computação \textperiodcentered{} Interação Humano-Computador \textperiodcentered{} Prof. Alberto Pena Lara}\\[6pt]
+{\Large\bfseries #1}\\[4pt]
+{\normalsize #2}\\[6pt]
+{\small \textbf{Autores:} Anderson Rodrigues dos Santos e Kauã Lucas de Jesus Silva \hfill \textbf{Valor:} #3}
+\end{tcolorbox}}
+
+\newcommand{\TituloCurto}{Atividade 1.3}
+\begin{document}
+\Cabecalho{Atividade 1.3 -- Modelagem da Conversa em MoLIC}{Parte I -- Projeto de Interação (PI) do UX-Agent: plugin \emph{Verifica Políticas de Privacidade}}{5,0 pontos}
+
+\section{Modelagem da Conversa em MoLIC}
+\label{sec:a13}
+
+\subsection{Papéis de usuário e vocabulário}
+A MoLIC (Barbosa e de Paula, 2003) modela a interação como conversa entre o usuário e o \emph{preposto} do designer (o sistema). Há dois papéis:
+\begin{itemize}[nosep]
+\item \textbf{Usuário leigo} (papel da persona): é ocupado pelo participante humano \emph{ou} pelo UX-Agent. Os dois falam exatamente as mesmas falas, porque a mesma máquina de estados (\texttt{uxagent/interface.py}) atende a tela web e o agente.
+\item \textbf{Pesquisador (condutor da sessão)}: escolhe participante, tarefa e condição antes de a conversa do usuário começar. Esse papel nunca é ocupado pelo agente.
+\end{itemize}
+Vocabulário controlado: \emph{verbo + objeto} (\fala{Verificar política}, \fala{Ver motivo}, \fala{Ocultar motivo}, \fala{Pedir ajuda}, \fala{Encerrar tarefa}, \fala{Confirmar resposta}\ldots). O texto da fala é a string que o agente precisa devolver; qualquer outra saída é recusada e registrada como \evt{inv}.
+
+\subsection{Diagrama MoLIC do usuário leigo (condições P e PE)}
+O diagrama completo está na Figura~\ref{fig:molic}, em página horizontal.
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[font=\small, >={Stealth[length=2.4mm]}, scale=0.98, transform shape,
+  cena/.style={draw, rounded corners=7pt, align=center, text width=4.7cm, minimum height=1.45cm, fill=blue!5, inner sep=4pt},
+  proc/.style={draw, fill=black, text=white, minimum width=3.2cm, minimum height=1.0cm, align=center},
+  ub/.style={draw, rounded corners=7pt, dashed, fill=gray!10, align=center, text width=3.6cm, minimum height=1.1cm},
+  fala/.style={font=\footnotesize, align=center, fill=white, inner sep=1.5pt},
+  rec/.style={->, dashed, thick, red!65!black},
+  tr/.style={->, thick}]
+\node[circle, fill=black, inner sep=3.5pt] (ini) at (-1.6,0) {};
+\node[cena] (pg) at (2.6,0) {\textbf{1. Página sem verificação}\\ site + plugin vazio; dica ``Clique em verificar\ldots''};
+\node[proc] (an) at (9.6,0) {Analisar política};
+\node[cena] (rs) at (17.4,0) {\textbf{2. Resumo apresentado}\\ 7 pontos (cor + ícone), legenda, aviso de IA};
+\node[cena] (mt) at (17.4,-5.2) {\textbf{3. Motivo apresentado}\\ resumo + texto do motivo de um ponto (só PE)};
+\node[cena, fill=red!6] (fa) at (9.6,-4.0) {\textbf{4. Falha na análise}\\ ``Não foi possível analisar a política\ldots''};
+\node[cena, fill=yellow!12] (qs) at (2.6,-9.4) {\textbf{5. Questionário da tarefa}\\ pergunta + opções (fora do plugin)};
+\node[cena, fill=yellow!12] (cf) at (11.2,-9.4) {\textbf{6. Confirmação}\\ ``Você selecionou X. Confirma?''};
+\node[circle, draw, double, double distance=1.2pt, fill=black, inner sep=3pt] (fim) at (16.0,-9.4) {};
+\node[right=2mm of fim, font=\footnotesize, align=left] {fim\\(\evt{an}, \evt{fim})};
+\node[ub] (ubq) at (2.6,4.6) {Acesso ubíquo\\(cenas 1 a 4)};
+\node[cena, fill=green!7] (aj) at (9.6,4.6) {\textbf{7. Ajuda (camada 2)}\\ sete pontos, como ver o motivo, limites};
+\node[cena, fill=green!7] (dc) at (17.4,4.6) {\textbf{8. Documentação (camada 3)}\\ signos de aplicação e limites da IA};
+\node[draw, circle, inner sep=2.5pt, fill=white] (ab) at (-1.6,-5.2) {$\times$};
+\node[below=1mm of ab, font=\footnotesize, align=center] {abandono\\(\evt{ab})};
+\draw[tr] (ini) -- node[fala, above]{\evt{pg}} (pg);
+\draw[tr] (pg) -- node[fala, above=1mm]{u: Verificar política\\\evt{vf}} (an);
+\draw[tr] (an) -- node[fala, below=1mm]{d: Resumo apresentado\\\evt{pv}} (rs);
+\draw[tr] (rs.north west) to[bend right=16] node[fala, above]{u: Verificar novamente (\evt{vf}), das cenas 2 e 3} (an.north east);
+\draw[rec] ([xshift=6mm]an.south) -- node[fala, right]{d: Falha na análise\\\evt{ce\_falha}} ([xshift=6mm]fa.north);
+\draw[tr] ([xshift=-6mm]fa.north) -- node[fala, left]{u: Verificar\\novamente (\evt{vf})} ([xshift=-6mm]an.south);
+\draw[tr] ([xshift=-8mm]rs.south) -- node[fala, left]{u: Ver motivo\\\evt{ev}} ([xshift=-8mm]mt.north);
+\draw[tr] ([xshift=8mm]mt.north) -- node[fala, right]{u: Ocultar motivo\\\evt{om}} ([xshift=8mm]rs.south);
+\draw[tr] (mt.south) to[out=-90,in=-30,looseness=1.2] node[fala, below right]{u: Ver motivo (outro ponto) \evt{ev}} ++(2.5,-0.3) to[out=150,in=-50] (mt.south east);
+\draw[tr] (pg.south) -- node[fala, right, pos=0.45]{u: Encerrar tarefa (\evt{et})\\também das cenas 2, 3 e 4} (qs.north);
+\draw[tr] ([yshift=3mm]qs.east) -- node[fala, above=1mm, pos=0.6]{u: Responder:\\opção (\evt{an\_sel})} ([yshift=3mm]cf.west);
+\draw[rec] ([yshift=-3mm]cf.west) -- node[fala, below=1mm, pos=0.4]{u: Alterar\\resposta (\evt{an\_alt})} ([yshift=-3mm]qs.east);
+\draw[tr] (cf) -- node[fala, above]{u: Confirmar\\resposta} (fim);
+\draw[rec] (qs.west) -| node[fala, pos=0.7, right]{u: Voltar ao site (\evt{vs})\\à cena 1 ou 2} ([xshift=6mm]pg.south west);
+\draw[tr] (pg.west) -| node[fala, pos=0.75, left]{u: Desistir\\da tarefa} (ab.north);
+\draw[dashed, thick] (ubq) -- node[fala, above=1mm]{u: Pedir ajuda\\\evt{ajuda} (camada 2)} (aj);
+\draw[tr] (aj) -- node[fala, above=1mm]{u: Abrir documentação\\\evt{ajuda} (camada 3)} (dc);
+\draw[rec] (aj.south west) to[bend left=12] node[fala, below]{u: Voltar (\evt{aj\_volta}) à cena de origem} (ubq.south east);
+\draw[rec] (dc.north) to[bend right=14] node[fala, above]{u: Voltar à cena de origem (\evt{aj\_volta})} (ubq.north);
+\end{tikzpicture}
+\caption{MoLIC do papel \emph{usuário leigo} (P e PE). Retângulos arredondados: cenas; retângulo preto: processo do sistema; setas tracejadas vermelhas: falas de recuperação de ruptura; caixa tracejada: acesso ubíquo à ajuda. Na condição P a cena 3 não existe (não há \fala{Ver motivo}). Em qualquer cena do site, atingir o limite de $K$ ações também leva ao abandono.}
+\label{fig:molic}
+\end{figure}
+\end{landscape}
+
+\subsection{Diagrama MoLIC da condição T e do papel Pesquisador}
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=2.2mm]},
+  cena/.style={draw, rounded corners=6pt, align=center, minimum width=3.4cm, minimum height=1.1cm, fill=blue!5, inner sep=3pt},
+  fala/.style={font=\scriptsize, align=center, fill=white, inner sep=1pt}, tr/.style={->, thick}]
+\node[circle, fill=black, inner sep=3pt] (i) at (0,0) {};
+\node[cena] (tx) at (3.6,0) {\textbf{T1. Texto da política}\\ tela $i$ de $n$\\ barra de rolagem};
+\node[cena, fill=yellow!10] (q) at (10.4,0) {\textbf{5. Questionário}\\ (igual à Fig.~\ref{fig:molic})};
+\draw[tr] (i) -- node[fala,above]{\evt{pg}} (tx);
+\draw[tr] (tx) -- node[fala,above]{u: Encerrar tarefa\\\evt{et}} (q);
+\draw[tr] (tx.north) to[out=110,in=70,looseness=4] node[fala,above]{u: Rolar para baixo / para cima \evt{sc}} (tx.north east);
+\node[circle, fill=black, inner sep=3pt] (i2) at (0,-2.6) {};
+\node[cena, fill=gray!10] (cs) at (3.6,-2.6) {\textbf{P1. Configurar sessão}\\ participante, tarefa,\\ condição};
+\node[cena] (u) at (10.4,-2.6) {Cena inicial do\\ usuário leigo (1 ou T1)};
+\draw[tr] (i2) -- (cs);
+\draw[tr] (cs) -- node[fala,above]{u: Começar}  node[fala,below]{d: sessão criada (\evt{pg})} (u);
+\draw[->, dashed, thick, red!60!black] (cs.south) to[out=-70,in=-110,looseness=4] node[fala,below]{d: tarefa de validação bloqueada até o congelamento} (cs.south east);
+\end{tikzpicture}}
+\caption{Acima: condição T (sem plugin). Abaixo: papel Pesquisador, que só configura a sessão e entrega a conversa ao usuário leigo.}
+\end{figure}
+
+\subsection{Falas do usuário \texorpdfstring{$\to$}{->} espaço de ações do agente}
+Em cada cena, a lista de falas $u{:}$ habilitadas é exatamente o conjunto de ações que o agente pode escolher (Tabela~\ref{tab:falas}). Uma fala fora da cena é recusada pela interface (\texttt{FalaInvalida}) e, do lado do agente, nem chega a ser oferecida.
+
+\begin{table}[H]
+\centering\small
+\caption{Espaço de ações por cena (condição PE). Em P, remover \fala{Ver motivo} e \fala{Ocultar motivo}.}
+\label{tab:falas}
+\begin{tabularx}{\textwidth}{P{3.3cm}YP{2.6cm}}
+\toprule
+\textbf{Cena} & \textbf{Falas $u{:}$ habilitadas (= ações do agente)} & \textbf{Eventos}\\
+\midrule
+1. Página sem verificação & \fala{Verificar política}; \fala{Pedir ajuda}; \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{vf}, \evt{ajuda}, \evt{et}, \evt{ab}\\
+2. Resumo apresentado & \fala{Ver motivo: <ponto>} (7); \fala{Verificar novamente}; \fala{Pedir ajuda}; \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{ev}, \evt{vf}, \evt{ajuda}, \evt{et}, \evt{ab}\\
+3. Motivo apresentado & \fala{Ver motivo: <outro ponto>} (6); \fala{Ocultar motivo}; \fala{Verificar novamente}; \fala{Pedir ajuda}; \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{ev}, \evt{om}, \evt{vf}, \ldots\\
+4. Falha na análise & \fala{Verificar novamente}; \fala{Pedir ajuda}; \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{vf}, \ldots\\
+7. Ajuda (camada 2) & \fala{Abrir documentação}; \fala{Voltar} & \evt{ajuda}, \evt{aj\_volta}\\
+8. Documentação & \fala{Voltar} & \evt{aj\_volta}\\
+T1. Texto da política & \fala{Rolar para baixo} (se há mais texto); \fala{Rolar para cima} (se não está no topo); \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{sc}, \evt{et}, \evt{ab}\\
+5. Questionário & \fala{Responder: <opção>} (uma por opção); \fala{Voltar ao site} (só na 1ª pergunta) & \evt{an\_sel}, \evt{vs}\\
+6. Confirmação & \fala{Confirmar resposta}; \fala{Alterar resposta} & \evt{an}, \evt{an\_alt}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Falas do preposto \texorpdfstring{$\to$}{->} mudança de estado}
+\begin{table}[H]
+\centering\small
+\caption{Cada fala $d{:}$ muda a imagem observável do sistema; a próxima $o_t$ já reflete a mudança.}
+\begin{tabularx}{\textwidth}{P{4.4cm}P{3.0cm}YP{1.8cm}}
+\toprule
+\textbf{Fala $d{:}$} & \textbf{Cena seguinte} & \textbf{Mudança na imagem} & \textbf{Evento}\\
+\midrule
+d: Página do site carregada & 1 ou T1 & Site + plugin vazio (ou texto) & \evt{pg}\\
+d: Analisando a política\ldots & processo & Nenhuma tela própria; latência registrada à parte & \evt{sis\_analise}\\
+d: Resumo da política apresentado & 2 & Sete pontos com cor e ícone, legenda, aviso & \evt{pv}\\
+d: Não foi possível analisar\ldots & 4 & Mensagem de falha + \fala{Verificar novamente} & \evt{ce\_falha}\\
+d: Motivo de `X' apresentado & 3 & Texto do motivo sob o ponto X & \evt{ev}\\
+d: Motivo ocultado & 2 & Motivo some & \evt{om}\\
+d: Ajuda expandida aberta / Documentação aberta & 7 / 8 & Janela de ajuda sobre o plugin & \evt{ajuda}\\
+d: De volta à tela anterior & origem & Janela fecha & \evt{aj\_volta}\\
+d: Tela $i$ de $n$ do texto & T1 & Novo trecho da política & \evt{sc}\\
+d: Questionário da tarefa apresentado & 5 & Pergunta e opções & \evt{et}\\
+d: Você selecionou `X'. Confirma? & 6 & Caixa de confirmação & \evt{an\_sel}\\
+d: Escolha outra opção & 5 & Opções de novo & \evt{an\_alt}\\
+d: Resposta registrada / Obrigado & 5 ou fim & Próxima pergunta ou fim & \evt{an}, \evt{fim}\\
+d: Tarefa abandonada & abandono & Fim sem resposta & \evt{ab}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Da MoLIC à máquina de estados executável}
+A MoLIC é uma ferramenta epistêmica, não um modelo formal processável. Para o executor, ela foi traduzida na máquina de estados finitos da Tabela~\ref{tab:fsm}, implementada nos métodos \texttt{falas\_disponiveis()} e \texttt{executar()}. A ajuda é um subdiálogo: guarda a cena de origem e devolve a ela.
+
+\begin{table}[H]
+\centering\small
+\caption{Tabela de transição (estado $\times$ fala $\to$ próximo estado).}
+\label{tab:fsm}
+\begin{tabularx}{\textwidth}{P{3.9cm}P{4.6cm}Y}
+\toprule
+\textbf{Estado} & \textbf{Fala} & \textbf{Próximo estado}\\
+\midrule
+página sem verificação & Verificar política & resumo ($1-p_{falha}$) ou falha ($p_{falha}=0{,}10$)\\
+resumo / motivo / falha & Verificar novamente & resumo ou falha\\
+resumo / motivo & Ver motivo: X & motivo (X)\\
+motivo & Ocultar motivo & resumo\\
+cenas 1--4 & Pedir ajuda & ajuda (origem salva)\\
+ajuda & Abrir documentação / Voltar & documentação / origem\\
+texto (T) & Rolar para baixo / cima & texto ($i\pm1$)\\
+cenas do site & Encerrar tarefa & questionário\\
+questionário & Responder: X / Voltar ao site & confirmação / site\\
+confirmação & Confirmar / Alterar & próxima pergunta ou fim / questionário\\
+qualquer cena do site & Desistir da tarefa; ou $K$ ações atingido & abandonada\\
+\bottomrule
+\end{tabularx}
+\end{table}
+A conclusão de um objetivo é uma condição de estado (cena \emph{fim} com as respostas registradas), avaliada pelo verificador externo, nunca pela declaração do agente.
+
+
+\section*{Referências}
+\addcontentsline{toc}{section}{Referências}
+{\small
+\begin{itemize}[leftmargin=*,label={},itemsep=2pt]
+\item Annett, J.; Duncan, K. D. (1967). Task analysis and training design. \emph{Occupational Psychology}, 41:211--221.
+\item Barbosa, S. D. J.; de Paula, M. G. (2003). Designing and evaluating interaction as conversation: a modeling language based on semiotic engineering. In: \emph{DSV-IS 2003}, LNCS 2844, p. 16--33. Springer.
+\item Barbosa, S. D. J.; Silva, B. S. (2010). \emph{Interação Humano-Computador}. Rio de Janeiro: Elsevier.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1980). The keystroke-level model for user performance time with interactive systems. \emph{Communications of the ACM}, 23(7):396--410.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1983). \emph{The Psychology of Human-Computer Interaction}. Hillsdale: Lawrence Erlbaum.
+\item de Souza, C. S. (2005). \emph{The Semiotic Engineering of Human-Computer Interaction}. Cambridge: MIT Press.
+\item Dix, A.; Finlay, J.; Abowd, G. D.; Beale, R. (2004). \emph{Human-Computer Interaction}. 3. ed. Harlow: Pearson.
+\item Kammersgaard, J. (1988). Four different perspectives on human-computer interaction. \emph{International Journal of Man-Machine Studies}, 28(4):343--362.
+\item LaViola, J. J. et al. (2017). \emph{3D User Interfaces: Theory and Practice}. 2. ed. Boston: Addison-Wesley.
+\item MacKenzie, I. S. (2013). \emph{Human-Computer Interaction: An Empirical Research Perspective}. Waltham: Morgan Kaufmann.
+\item Nielsen, J.; Pernice, K. (2010). \emph{Eyetracking Web Usability}. Berkeley: New Riders.
+\item Paternò, F. (2000). \emph{Model-Based Design and Evaluation of Interactive Applications}. London: Springer.
+\item Prates, R. O.; de Souza, C. S.; Barbosa, S. D. J. (2000). A method for evaluating the communicability of user interfaces. \emph{Interactions}, 7(1):31--38.
+\item Shneiderman, B.; Plaisant, C. (2010). \emph{Designing the User Interface}. 5. ed. Boston: Addison-Wesley.
+\item Silveira, M. S. (2002). \emph{Metacomunicação Designer--Usuário na Interação Humano-Computador: Design e Construção do Sistema de Ajuda}. Tese (Doutorado), PUC-Rio.
+\end{itemize}}
+
+\end{document}

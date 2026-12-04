@@ -1,0 +1,22 @@
+{
+ "execucao_id": "C1_PE_aleatorio_s1005",
+ "tarefa": "C1",
+ "condicao": "PE",
+ "versao_interface": "1.0",
+ "cena_final": "abandonada",
+ "concluida": false,
+ "abandonada": true,
+ "motivo_abandono": "desistencia_declarada",
+ "respostas": {},
+ "verificado": true,
+ "n_verificacoes": 1,
+ "motivos_abertos": [
+  "Segurança dos dados",
+  "Compartilhamento com terceiros",
+  "Mudanças na política",
+  "Prazo de guarda dos dados"
+ ],
+ "telas_texto_lidas": [],
+ "n_ajuda": 2,
+ "acoes": 12
+}

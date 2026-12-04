@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "execucao_id": "C2_T_aleatorio_s1005",
+  "persona_id": "P01005",
+  "agente": "aleatorio",
+  "tarefa": "C2",
+  "condicao": "T",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.795+00:00",
+  "semente": 1005,
+  "backend": "aleatorio",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01005",
+   "p_lapso": 0.0,
+   "fator_novato": 1.0,
+   "sigma_hesitacao": 0.0,
+   "limite_acoes_K": 30,
+   "p_nao_notar": 0.0,
+   "janela_memoria": 10,
+   "fracao_leitura_texto": 1.0,
+   "neutra": true
+  },
+  "fim": "2026-12-04T21:30:26.795+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01005",
+    "p_lapso": 0.0,
+    "fator_novato": 1.0,
+    "sigma_hesitacao": 0.0,
+    "limite_acoes_K": 30,
+    "p_nao_notar": 0.0,
+    "janela_memoria": 10,
+    "fracao_leitura_texto": 1.0,
+    "neutra": true
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_T_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Conecta+ (rede de cupons e cashback)",
+    "politica": "politica_C2"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_T_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "sc",
+   "fala": "u: Rolar para baixo",
+   "resposta": "d: Tela 2 de 3 do texto",
+   "dados": {
+    "direcao": "baixo",
+    "tela": 2
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.795+00:00",
+   "t_sim_s": 5.3,
+   "execucao_id": "C2_T_aleatorio_s1005",
+   "persona_id": "P01005",
+   "agente": "aleatorio",
+   "tarefa": "C2",
+   "condicao": "T",
+   "cena": "texto_politica",
+   "tipo": "ab",
+   "fala": "u: Desistir da tarefa",
+   "resposta": "d: Tarefa abandonada",
+   "dados": {
+    "motivo": "desistencia_declarada"
+   }
+  }
+ ]
+}

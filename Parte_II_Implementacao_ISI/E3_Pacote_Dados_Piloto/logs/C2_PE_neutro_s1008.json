@@ -1,0 +1,365 @@
+{
+ "meta": {
+  "execucao_id": "C2_PE_neutro_s1008",
+  "persona_id": "P01008",
+  "agente": "neutro",
+  "tarefa": "C2",
+  "condicao": "PE",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.832+00:00",
+  "semente": 1008,
+  "backend": "offline-heuristico",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01008",
+   "p_lapso": 0.0,
+   "fator_novato": 1.0,
+   "sigma_hesitacao": 0.0,
+   "limite_acoes_K": 30,
+   "p_nao_notar": 0.0,
+   "janela_memoria": 10,
+   "fracao_leitura_texto": 1.0,
+   "neutra": true
+  },
+  "fim": "2026-12-04T21:30:26.832+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01008",
+    "p_lapso": 0.0,
+    "fator_novato": 1.0,
+    "sigma_hesitacao": 0.0,
+    "limite_acoes_K": 30,
+    "p_nao_notar": 0.0,
+    "janela_memoria": 10,
+    "fracao_leitura_texto": 1.0,
+    "neutra": true
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Conecta+ (rede de cupons e cashback)",
+    "politica": "politica_C2"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 1,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nTELA ATUAL:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar política\".\n  Texto no painel vazio: \"Clique em verificar para ver o resumo desta política.\"\n\nAÇÕES DISPONÍVEIS AGORA:\n- Verificar política\n- Pedir ajuda\n- Encerrar tarefa\n- Desistir da tarefa\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Verificar política\"}",
+    "fala_interpretada": "Verificar política",
+    "valida": true
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "vf",
+   "fala": "u: Verificar política",
+   "resposta": "d: Analisando a política...",
+   "dados": {
+    "n_verificacao": 1
+   }
+  },
+  {
+   "seq": 5,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "analisar_politica",
+   "tipo": "sis_analise",
+   "fala": null,
+   "resposta": "ok",
+   "dados": {
+    "latencia_s": 2.267
+   }
+  },
+  {
+   "seq": 6,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "resumo_apresentado",
+   "tipo": "pv",
+   "fala": null,
+   "resposta": "d: Resumo da política apresentado",
+   "dados": {
+    "estados": {
+     "Dados coletados": "verde",
+     "Finalidade do uso": "verde",
+     "Compartilhamento com terceiros": "amarelo",
+     "Prazo de guarda dos dados": "verde",
+     "Direitos do titular": "verde",
+     "Segurança dos dados": "amarelo",
+     "Mudanças na política": "verde"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "resumo_apresentado",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 2,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar política\".\n  Texto no painel vazio: \"Clique em verificar para ver o resumo desta política.\"\nAção feita: Verificar política\nResultado: d: Resumo da política apresentado\n\nTELA ATUAL:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar novamente\".\n  Título do painel: \"Resumo da política (gerado por IA)\"\n  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).\n  Pontos avaliados:\n    1. \"Dados coletados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    2. \"Finalidade do uso\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    3. \"Compartilhamento com terceiros\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    4. \"Prazo de guarda dos dados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    5. \"Direitos do titular\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    6. \"Segurança dos dados\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    7. \"Mudanças na política\": verde (ícone de confirmação). Botão \"Ver motivo\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Ver motivo: Dados coletados\n- Ver motivo: Finalidade do uso\n- Ver motivo: Compartilhamento com terceiros\n- Ver motivo: Prazo de guarda dos dados\n- Ver motivo: Direitos do titular\n- Ver motivo: Segurança dos dados\n- Ver motivo: Mudanças na política\n- Verificar novamente\n- Pedir ajuda\n- Encerrar tarefa\n- Desistir da tarefa\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Ver motivo: Compartilhamento com terceiros\"}",
+    "fala_interpretada": "Ver motivo: Compartilhamento com terceiros",
+    "valida": true
+   }
+  },
+  {
+   "seq": 8,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 5.3,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "motivo_apresentado",
+   "tipo": "ev",
+   "fala": "u: Ver motivo: Compartilhamento com terceiros",
+   "resposta": "d: Motivo de 'Compartilhamento com terceiros' apresentado",
+   "dados": {
+    "ponto": "Compartilhamento com terceiros",
+    "cor": "amarelo"
+   }
+  },
+  {
+   "seq": 9,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 5.3,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "motivo_apresentado",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 3,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar política\".\n  Texto no painel vazio: \"Clique em verificar para ver o resumo desta política.\"\nAção feita: Verificar política\nResultado: d: Resumo da política apresentado\n\n[Passo 2] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar novamente\".\n  Título do painel: \"Resumo da política (gerado por IA)\"\n  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).\n  Pontos avaliados:\n    1. \"Dados coletados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    2. \"Finalidade do uso\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    3. \"Compartilhamento com terceiros\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    4. \"Prazo de guarda dos dados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    5. \"Direitos do titular\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    6. \"Segurança dos dados\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    7. \"Mudanças na política\": verde (ícone de confirmação). Botão \"Ver motivo\".\nAção feita: Ver motivo: Compartilhamento com terceiros\nResultado: d: Motivo de 'Compartilhamento com terceiros' apresentado\n\nTELA ATUAL:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar novamente\".\n  Título do painel: \"Resumo da política (gerado por IA)\"\n  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).\n  Pontos avaliados:\n    1. \"Dados coletados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    2. \"Finalidade do uso\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    3. \"Compartilhamento com terceiros\": amarelo (ícone de exclamação).\n       Motivo exibido: \"A política diz que 'parceiros comerciais e prestadores de serviço' podem receber informações dos usuários, sem dizer quais empresas nem quais dados.\" Botão \"Ocultar motivo\".\n    4. \"Prazo de guarda dos dados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    5. \"Direitos do titular\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    6. \"Segurança dos dados\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    7. \"Mudanças na política\": verde (ícone de confirmação). Botão \"Ver motivo\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Ver motivo: Dados coletados\n- Ver motivo: Finalidade do uso\n- Ver motivo: Prazo de guarda dos dados\n- Ver motivo: Direitos do titular\n- Ver motivo: Segurança dos dados\n- Ver motivo: Mudanças na política\n- Ocultar motivo\n- Verificar novamente\n- Pedir ajuda\n- Encerrar tarefa\n- Desistir da tarefa\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Encerrar tarefa\"}",
+    "fala_interpretada": "Encerrar tarefa",
+    "valida": true
+   }
+  },
+  {
+   "seq": 10,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "et",
+   "fala": "u: Encerrar tarefa",
+   "resposta": "d: Questionário da tarefa apresentado",
+   "dados": {
+    "cena_origem": "motivo_apresentado",
+    "verificado": true
+   }
+  },
+  {
+   "seq": 11,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 4,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar política\".\n  Texto no painel vazio: \"Clique em verificar para ver o resumo desta política.\"\nAção feita: Verificar política\nResultado: d: Resumo da política apresentado\n\n[Passo 2] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar novamente\".\n  Título do painel: \"Resumo da política (gerado por IA)\"\n  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).\n  Pontos avaliados:\n    1. \"Dados coletados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    2. \"Finalidade do uso\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    3. \"Compartilhamento com terceiros\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    4. \"Prazo de guarda dos dados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    5. \"Direitos do titular\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    6. \"Segurança dos dados\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    7. \"Mudanças na política\": verde (ícone de confirmação). Botão \"Ver motivo\".\nAção feita: Ver motivo: Compartilhamento com terceiros\nResultado: d: Motivo de 'Compartilhamento com terceiros' apresentado\n\n[Passo 3] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar novamente\".\n  Título do painel: \"Resumo da política (gerado por IA)\"\n  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).\n  Pontos avaliados:\n    1. \"Dados coletados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    2. \"Finalidade do uso\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    3. \"Compartilhamento com terceiros\": amarelo (ícone de exclamação).\n       Motivo exibido: \"A política diz que 'parceiros comerciais e prestadores de serviço' podem receber informações dos usuários, sem dizer quais empresas nem quais dados.\" Botão \"Ocultar motivo\".\n    4. \"Prazo de guarda dos dados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    5. \"Direitos do titular\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    6. \"Segurança dos dados\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    7. \"Mudanças na política\": verde (ícone de confirmação). Botão \"Ver motivo\".\nAção feita: Encerrar tarefa\nResultado: d: Questionário da tarefa apresentado\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nOpções de resposta (marque uma): ( ) Sim, repassa; ( ) Não repassa; ( ) A política não informa.\nBotão \"Voltar ao site\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Responder: Sim, repassa\n- Responder: Não repassa\n- Responder: A política não informa\n- Voltar ao site\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Responder: Sim, repassa\"}",
+    "fala_interpretada": "Responder: Sim, repassa",
+    "valida": true
+   }
+  },
+  {
+   "seq": 12,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Sim, repassa",
+   "resposta": "d: Você selecionou 'Sim, repassa'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Sim, repassa",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 13,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 5,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar política\".\n  Texto no painel vazio: \"Clique em verificar para ver o resumo desta política.\"\nAção feita: Verificar política\nResultado: d: Resumo da política apresentado\n\n[Passo 2] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar novamente\".\n  Título do painel: \"Resumo da política (gerado por IA)\"\n  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).\n  Pontos avaliados:\n    1. \"Dados coletados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    2. \"Finalidade do uso\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    3. \"Compartilhamento com terceiros\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    4. \"Prazo de guarda dos dados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    5. \"Direitos do titular\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    6. \"Segurança dos dados\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    7. \"Mudanças na política\": verde (ícone de confirmação). Botão \"Ver motivo\".\nAção feita: Ver motivo: Compartilhamento com terceiros\nResultado: d: Motivo de 'Compartilhamento com terceiros' apresentado\n\n[Passo 3] Tela:\nVocê está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Cabeçalho do plugin: botão \"Ajuda\".\n  Botão \"Verificar novamente\".\n  Título do painel: \"Resumo da política (gerado por IA)\"\n  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).\n  Pontos avaliados:\n    1. \"Dados coletados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    2. \"Finalidade do uso\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    3. \"Compartilhamento com terceiros\": amarelo (ícone de exclamação).\n       Motivo exibido: \"A política diz que 'parceiros comerciais e prestadores de serviço' podem receber informações dos usuários, sem dizer quais empresas nem quais dados.\" Botão \"Ocultar motivo\".\n    4. \"Prazo de guarda dos dados\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    5. \"Direitos do titular\": verde (ícone de confirmação). Botão \"Ver motivo\".\n    6. \"Segurança dos dados\": amarelo (ícone de exclamação). Botão \"Ver motivo\".\n    7. \"Mudanças na política\": verde (ícone de confirmação). Botão \"Ver motivo\".\nAção feita: Encerrar tarefa\nResultado: d: Questionário da tarefa apresentado\n\n[Passo 4] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nOpções de resposta (marque uma): ( ) Sim, repassa; ( ) Não repassa; ( ) A política não informa.\nBotão \"Voltar ao site\".\nAção feita: Responder: Sim, repassa\nResultado: d: Você selecionou 'Sim, repassa'. Confirma?\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Este site repassa seus dados a outras empresas?\"\nCaixa de confirmação: \"Você selecionou 'Sim, repassa'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Confirmar resposta\n- Alterar resposta\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Confirmar resposta\"}",
+    "fala_interpretada": "Confirmar resposta",
+    "valida": true
+   }
+  },
+  {
+   "seq": 14,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 13.25,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an",
+   "fala": "u: Confirmar resposta",
+   "resposta": "d: Resposta registrada",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Sim, repassa"
+   }
+  },
+  {
+   "seq": 15,
+   "timestamp": "2026-12-04T21:30:26.832+00:00",
+   "t_sim_s": 13.25,
+   "execucao_id": "C2_PE_neutro_s1008",
+   "persona_id": "P01008",
+   "agente": "neutro",
+   "tarefa": "C2",
+   "condicao": "PE",
+   "cena": "fim",
+   "tipo": "fim",
+   "fala": null,
+   "resposta": "d: Obrigado. Tarefa encerrada.",
+   "dados": {}
+  }
+ ]
+}

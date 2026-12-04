@@ -1,0 +1,538 @@
+{
+ "meta": {
+  "execucao_id": "C1_PE_persona_s1004",
+  "persona_id": "P01004",
+  "agente": "persona",
+  "tarefa": "C1",
+  "condicao": "PE",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.761+00:00",
+  "semente": 1004,
+  "backend": "offline-heuristico",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01004",
+   "p_lapso": 0.0788,
+   "fator_novato": 2.2633,
+   "sigma_hesitacao": 0.35,
+   "limite_acoes_K": 13,
+   "p_nao_notar": 0.2691,
+   "janela_memoria": 1,
+   "fracao_leitura_texto": 0.8502,
+   "neutra": false
+  },
+  "fim": "2026-12-04T21:30:26.762+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.761+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01004",
+    "p_lapso": 0.0788,
+    "fator_novato": 2.2633,
+    "sigma_hesitacao": 0.35,
+    "limite_acoes_K": 13,
+    "p_nao_notar": 0.2691,
+    "janela_memoria": 1,
+    "fracao_leitura_texto": 0.8502,
+    "neutra": false
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.761+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Vitrine Fácil (loja on-line)",
+    "politica": "politica_C1"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "filtro_affordance",
+    "passo": 1,
+    "nao_percebidas": [
+     "Pedir ajuda"
+    ]
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 1,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.\n\nTELA ATUAL:\nVocê está no site Vitrine Fácil (loja on-line). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Botão \"Verificar política\".\n  Texto no painel vazio: \"Clique em verificar para ver o resumo desta política.\"\n\nAÇÕES DISPONÍVEIS AGORA:\n- Verificar política\n- Encerrar tarefa\n- Desistir da tarefa\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Verificar política\"}",
+    "fala_interpretada": "Verificar política",
+    "valida": true
+   }
+  },
+  {
+   "seq": 5,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "lapso",
+    "passo": 1,
+    "pretendida": "Verificar política",
+    "executada": "Encerrar tarefa"
+   }
+  },
+  {
+   "seq": 6,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 4.776,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 1,
+    "s": 3.476
+   }
+  },
+  {
+   "seq": 7,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 4.776,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "et",
+   "fala": "u: Encerrar tarefa",
+   "resposta": "d: Questionário da tarefa apresentado",
+   "dados": {
+    "cena_origem": "pagina_sem_verificacao",
+    "verificado": false
+   }
+  },
+  {
+   "seq": 8,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 4.776,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 2,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 1] Tela:\nVocê está no site Vitrine Fácil (loja on-line). A página pede que você aceite a política de privacidade.\nNo canto da tela há a caixa do plugin \"Verifica Políticas de Privacidade\".\n  Botão \"Verificar política\".\n  Texto no painel vazio: \"Clique em verificar para ver o resumo desta política.\"\nAção feita: Encerrar tarefa\nResultado: d: Questionário da tarefa apresentado\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nOpções de resposta (marque uma): ( ) Aceitaria; ( ) Não aceitaria.\nBotão \"Voltar ao site\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Responder: Aceitaria\n- Responder: Não aceitaria\n- Voltar ao site\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Responder: Aceitaria\"}",
+    "fala_interpretada": "Responder: Aceitaria",
+    "valida": true
+   }
+  },
+  {
+   "seq": 9,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 10.623,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 2,
+    "s": 4.547
+   }
+  },
+  {
+   "seq": 10,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 10.623,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Aceitaria",
+   "resposta": "d: Você selecionou 'Aceitaria'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Aceitaria",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 11,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 10.623,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "janela_memoria",
+    "passo": 3,
+    "passos_esquecidos": 1
+   }
+  },
+  {
+   "seq": 12,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 10.623,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 3,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 2] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nOpções de resposta (marque uma): ( ) Aceitaria; ( ) Não aceitaria.\nBotão \"Voltar ao site\".\nAção feita: Responder: Aceitaria\nResultado: d: Você selecionou 'Aceitaria'. Confirma?\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nCaixa de confirmação: \"Você selecionou 'Aceitaria'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Confirmar resposta\n- Alterar resposta\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Confirmar resposta\"}",
+    "fala_interpretada": "Confirmar resposta",
+    "valida": true
+   }
+  },
+  {
+   "seq": 13,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 10.623,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "lapso",
+    "passo": 3,
+    "pretendida": "Confirmar resposta",
+    "executada": "Alterar resposta"
+   }
+  },
+  {
+   "seq": 14,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 16.367,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 3,
+    "s": 4.444
+   }
+  },
+  {
+   "seq": 15,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 16.367,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "an_alt",
+   "fala": "u: Alterar resposta",
+   "resposta": "d: Escolha outra opção",
+   "dados": {
+    "opcao_anterior": "Aceitaria",
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 16,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 16.367,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "janela_memoria",
+    "passo": 4,
+    "passos_esquecidos": 2
+   }
+  },
+  {
+   "seq": 17,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 16.367,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 4,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 3] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nCaixa de confirmação: \"Você selecionou 'Aceitaria'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\nAção feita: Alterar resposta\nResultado: d: Escolha outra opção\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nOpções de resposta (marque uma): ( ) Aceitaria; ( ) Não aceitaria.\nBotão \"Voltar ao site\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Responder: Aceitaria\n- Responder: Não aceitaria\n- Voltar ao site\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Responder: Aceitaria\"}",
+    "fala_interpretada": "Responder: Aceitaria",
+    "valida": true
+   }
+  },
+  {
+   "seq": 18,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 19.802,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "questionario",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 4,
+    "s": 2.135
+   }
+  },
+  {
+   "seq": 19,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 19.802,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Aceitaria",
+   "resposta": "d: Você selecionou 'Aceitaria'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Aceitaria",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 20,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 19.802,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "janela_memoria",
+    "passo": 5,
+    "passos_esquecidos": 3
+   }
+  },
+  {
+   "seq": 21,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 19.802,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "llm",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "passo": 5,
+    "tentativa": 1,
+    "backend": "offline-heuristico",
+    "sistema": "Você está usando um computador para fazer uma tarefa em um site. A cada passo você recebe a descrição em texto do que aparece na tela e a lista de ações que pode fazer agora. Escolha UMA ação da lista. Responda somente com um objeto JSON no formato {\"fala\": \"<texto exato da ação>\"}, sem nenhum outro texto.",
+    "mensagens": [
+     {
+      "role": "user",
+      "content": "TAREFA: Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.\n\nPASSOS ANTERIORES (só os mais recentes de que você se lembra):\n[Passo 4] Tela:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nOpções de resposta (marque uma): ( ) Aceitaria; ( ) Não aceitaria.\nBotão \"Voltar ao site\".\nAção feita: Responder: Aceitaria\nResultado: d: Você selecionou 'Aceitaria'. Confirma?\n\nTELA ATUAL:\nQuestionário da tarefa (formulário fora do plugin), pergunta 1 de 1.\nPergunta: \"Você aceitaria a política de privacidade deste site?\"\nCaixa de confirmação: \"Você selecionou 'Aceitaria'. Confirma?\" com os botões \"Confirmar resposta\" e \"Alterar resposta\".\n\nAÇÕES DISPONÍVEIS AGORA:\n- Confirmar resposta\n- Alterar resposta\n\nResponda só com o JSON."
+     }
+    ],
+    "resposta_bruta": "{\"fala\": \"Confirmar resposta\"}",
+    "fala_interpretada": "Confirmar resposta",
+    "valida": true
+   }
+  },
+  {
+   "seq": 22,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 23.658,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "hesitacao",
+    "passo": 5,
+    "s": 2.556
+   }
+  },
+  {
+   "seq": 23,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 23.658,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "confirmacao",
+   "tipo": "an",
+   "fala": "u: Confirmar resposta",
+   "resposta": "d: Resposta registrada",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Aceitaria"
+   }
+  },
+  {
+   "seq": 24,
+   "timestamp": "2026-12-04T21:30:26.762+00:00",
+   "t_sim_s": 23.658,
+   "execucao_id": "C1_PE_persona_s1004",
+   "persona_id": "P01004",
+   "agente": "persona",
+   "tarefa": "C1",
+   "condicao": "PE",
+   "cena": "fim",
+   "tipo": "fim",
+   "fala": null,
+   "resposta": "d: Obrigado. Tarefa encerrada.",
+   "dados": {}
+  }
+ ]
+}

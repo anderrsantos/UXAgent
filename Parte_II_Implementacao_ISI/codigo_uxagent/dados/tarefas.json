@@ -1,0 +1,19 @@
+{
+  "_nota": "Somente o que a persona também recebe: instrução da tarefa e questionário. Nada de HTA, CTT, GOMS, gabarito ou critério de sucesso.",
+  "C1": {
+    "tipo": "calibracao",
+    "politica": "politica_C1.json",
+    "instrucao": "Você está visitando este site e precisa decidir se aceita a política de privacidade. Use o plugin e, depois, responda se aceitaria.",
+    "questionario": [
+      {"id": "Q", "pergunta": "Você aceitaria a política de privacidade deste site?", "opcoes": ["Aceitaria", "Não aceitaria"]}
+    ]
+  },
+  "C2": {
+    "tipo": "calibracao",
+    "politica": "politica_C2.json",
+    "instrucao": "Antes de aceitar, descubra se este site repassa seus dados a outras empresas e responda.",
+    "questionario": [
+      {"id": "Q", "pergunta": "Este site repassa seus dados a outras empresas?", "opcoes": ["Sim, repassa", "Não repassa", "A política não informa"]}
+    ]
+  }
+}

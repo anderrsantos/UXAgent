@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes,fit,calc,backgrounds}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyvrb}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\setlength{\parskip}{4pt}
+\sloppy\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\definecolor{azul}{HTML}{0D47A1}
+\definecolor{verdeP}{HTML}{43A047}
+\definecolor{amareloP}{HTML}{F9A825}
+\definecolor{vermelhoP}{HTML}{E53935}
+\definecolor{cinzaclaro}{HTML}{F3F5F8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% operadores CTT
+\newcommand{\seq}{\ensuremath{\gg}}
+\newcommand{\seqinfo}{\ensuremath{[\,]\!\!\gg}}
+\newcommand{\desat}{\ensuremath{[\!>}}
+\newcommand{\susp}{\ensuremath{|\!>}}
+\newcommand{\escolha}{\ensuremath{[\,]}}
+\newcommand{\interc}{\ensuremath{|||}}
+\newcommand{\evt}[1]{\texttt{#1}}
+\newcommand{\fala}[1]{\textsf{#1}}
+\newcommand{\ok}{\ensuremath{\checkmark}}
+\newtcolorbox{caixa}[1][]{colback=cinzaclaro,colframe=azul!70,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,#1}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small UX-Agent \textperiodcentered{} IHC \textperiodcentered{} CEFET-MG Divinópolis}
+\rhead{\small \TituloCurto}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\Cabecalho}[3]{%
+\begin{tcolorbox}[colback=azul!6,colframe=azul,boxrule=0.8pt,arc=3pt]
+{\small SERVIÇO PÚBLICO FEDERAL \textperiodcentered{} Centro Federal de Educação Tecnológica de Minas Gerais \textperiodcentered{} Campus Divinópolis}\\[2pt]
+{\small Engenharia de Computação \textperiodcentered{} Interação Humano-Computador \textperiodcentered{} Prof. Alberto Pena Lara}\\[6pt]
+{\Large\bfseries #1}\\[4pt]
+{\normalsize #2}\\[6pt]
+{\small \textbf{Autores:} Anderson Rodrigues dos Santos e Kauã Lucas de Jesus Silva \hfill \textbf{Valor:} #3}
+\end{tcolorbox}}
+
+\newcommand{\TituloCurto}{Atividade 1.1}
+\begin{document}
+\Cabecalho{Atividade 1.1 -- Tabela de Paridade de Signos e Metamensagem}{Parte I -- Projeto de Interação (PI) do UX-Agent: plugin \emph{Verifica Políticas de Privacidade}}{5,0 pontos}
+
+\section{Metamensagem e Tabela de Paridade de Signos}
+\label{sec:a11}
+
+\subsection{Objetivo e regra de paridade}
+A interface do plugin \emph{Verifica Políticas de Privacidade} fala com dois receptores ao mesmo tempo: a persona (adulto leigo brasileiro, que lê a política só como meta secundária) e o agente proxy (UX-Agent), que substitui a persona nas execuções sintéticas. A regra que orienta esta atividade é a \textbf{equivalência de canal}: o agente só pode receber, na observação textual $o_t$, o significado que a persona obteria pela tela naquele mesmo estado. Nada a mais (vazamento) e, sempre que possível, nada a menos (perda). Toda diferença inevitável entre os dois canais é declarada e recebe um status epistemológico: \emph{evidência} (com fonte), \emph{princípio de design} ou \emph{hipótese operacional} (HO).
+
+\subsection{Metamensagem}
+Seguindo o modelo da engenharia semiótica (de Souza, 2005; Kammersgaard, 1988), a metamensagem do designer é:
+
+\begin{caixa}[title=Metamensagem do designer]
+``Este é o meu entendimento, como designer, de que você é um adulto que raramente lê políticas de privacidade e quer concluir o que veio fazer no site sem perder o controle dos seus dados. Por isso criei um plugin que resume a política da página em sete pontos, cada um com um semáforo. Para usá-lo, clique em \fala{Verificar política} e, se quiser entender uma cor, clique em \fala{Ver motivo}. Se tiver dúvida, clique em \fala{Ajuda}. Lembre que o resumo é gerado por IA e pode errar.''
+\end{caixa}
+
+A primeira parte (``quem você é e o que precisa'') vem do perfil e da persona da fase de Modelagem; a segunda (``o que fiz e como usar'') vem deste projeto. A Tabela~\ref{tab:meta2} mostra como cada parte da metamensagem chega a cada receptor.
+
+\begin{table}[H]
+\centering\small
+\caption{Metamensagem para dois receptores: por onde cada parte chega.}
+\label{tab:meta2}
+\begin{tabularx}{\textwidth}{P{3.2cm}YYP{3.3cm}}
+\toprule
+\textbf{Parte da metamensagem} & \textbf{Persona (tela)} & \textbf{Agente ($o_t$)} & \textbf{Diferença e status}\\
+\midrule
+Quem você é & Implícita no design: linguagem simples, sete pontos, cores. & Implícita: o agente \textbf{não} recebe a persona; recebe só instrução e observação. & Persona fica com o analista (fronteira de informação). Princípio de design.\\
+O que você precisa & Instrução da tarefa (cartão amarelo no topo). & Linha ``TAREFA:'' com o mesmo texto. & Nenhuma.\\
+O que fiz para você & Caixa do plugin com título e botão \fala{Verificar política}. & ``caixa do plugin `Verifica Políticas de Privacidade' '' e ``Botão `Verificar política' ''. & Nenhuma.\\
+Como usar & Botões visíveis e legenda; ajuda em camadas. & Botões descritos em texto e lista de ações válidas. & A lista de ações explicita o que, para a persona, é só percebido. HO (H1).\\
+Limites do sistema & Aviso ``Resumo gerado por IA; pode errar''. & O mesmo aviso, literal. & Nenhuma.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Classes de signos}
+\begin{itemize}[nosep]
+\item \textbf{Estáticos}: não mudam durante a interação (título do plugin, nome dos sete pontos, rótulos da legenda, nome do site).
+\item \textbf{Dinâmicos}: só se revelam com a interação (estado de cada ponto após \fala{Verificar}, texto do motivo, mensagem de falha, tela atual do texto na condição T, seleção no questionário).
+\item \textbf{Metalinguísticos}: falam sobre os outros signos (legenda com descrição das cores, aviso de IA, botão \fala{Ajuda} e conteúdo das camadas 2 e 3, dica do painel vazio).
+\end{itemize}
+
+\subsection{Tabela de Paridade de Signos}
+A Tabela~\ref{tab:paridade} lista os signos da interface principal (PE) e das condições P e T. A coluna $o_t$ reproduz o texto que o tradutor de observação (\texttt{uxagent/observacao.py}) efetivamente gera; a coluna \emph{Evento} liga o signo ao registro.
+
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{2.9cm}P{0.9cm}P{3.0cm}P{4.4cm}P{1.7cm}P{2.3cm}}
+\caption{Tabela de Paridade de Signos (E = estático, D = dinâmico, M = metalinguístico).}\label{tab:paridade}\\
+\toprule
+\textbf{Signo (entidade.atributo)} & \textbf{Classe} & \textbf{Persona vê} & \textbf{Agente recebe em $o_t$} & \textbf{Evento} & \textbf{Paridade}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Signo} & \textbf{Classe} & \textbf{Persona vê} & \textbf{Agente recebe em $o_t$} & \textbf{Evento} & \textbf{Paridade}\\
+\midrule\endhead
+\bottomrule\endfoot
+site.\allowbreak nome & E & Nome do site no topo da página & ``Você está no site Conecta+ (\ldots)'' & \evt{pg} & Igual\\
+site.\allowbreak pedido\_aceite & E & Faixa ``Para continuar, aceite a nossa política'' & ``A página pede que você aceite a política de privacidade.'' & -- & Igual\\
+tarefa.\allowbreak instrucao & E & Cartão ``Sua tarefa: \ldots'' & ``TAREFA: \ldots'' (mesmo texto) & -- & Igual\\
+plugin.\allowbreak titulo & E & Cabeçalho azul com escudo & ``caixa do plugin `Verifica Políticas de Privacidade' '' & -- & Ícone de escudo omitido (decorativo). Princípio\\
+ajuda.\allowbreak acesso & M & Botão \fala{Ajuda} no cabeçalho & ``Cabeçalho do plugin: botão `Ajuda'.'' & \evt{ajuda} & Igual\\
+verificar.\allowbreak acao & D & Botão \fala{Verificar política}; após o 1º uso, \fala{Verificar novamente} & ``Botão `Verificar política'.'' / ``Botão `Verificar novamente'.'' & \evt{vf} & Igual\\
+painel.\allowbreak dica\_vazia & M & ``Clique em verificar para ver o resumo desta política.'' & ``Texto no painel vazio: `Clique em verificar\ldots' '' & -- & Igual (PP)\\
+estado.\allowbreak analise & D & Processo do sistema; sem tela própria & Nenhuma observação intermediária & \evt{sis\_\allowbreak analise} & Igual; latência registrada à parte\\
+analise.\allowbreak falha & D & ``Não foi possível analisar a política. Clique em Verificar novamente.'' & ``Mensagem: `Não foi possível\ldots' '' & \evt{ce\_falha} & Igual (CE+RA)\\
+resumo.\allowbreak aviso\_ia & M & Título ``Resumo da política (gerado por IA)'' e rodapé ``Resumo gerado por IA; pode errar.'' & ``Título do painel: `Resumo da política (gerado por IA)' '' & -- & Igual\\
+legenda & M & Três bolinhas coloridas com nome e descrição curta & ``Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (\ldots); vermelho = Crítico (\ldots).'' & -- & Cor vira palavra. HO (H2)\\
+ponto.\allowbreak nome & E & Nome no cartão (7 cartões, em lista vertical) & ``3. `Compartilhamento com terceiros': \ldots'' (numerado na ordem da tela) & \evt{pv} & Posição espacial vira número. HO (H3)\\
+ponto.\allowbreak estado & D & Cor do ícone + ícone (\ok, !, $\times$) & ``amarelo (ícone de exclamação)'', ``verde (ícone de confirmação)'', ``vermelho (ícone de X)'' & \evt{pv} & Cor e ícone em palavras. HO (H2)\\
+ponto.\allowbreak botao\_motivo & D & Botão \fala{Ver motivo} em cada cartão (só PE) & `` Botão `Ver motivo'.'' na linha do ponto & \evt{ev} & Igual; ausente em P nos dois canais\\
+ponto.\allowbreak motivo & D & Texto expandido sob o cartão + \fala{Ocultar} & ``Motivo exibido: `\ldots' Botão `Ocultar motivo'.'' & \evt{ev}/\evt{om} & Igual\\
+ajuda.\allowbreak camada2 & M & Janela com 4 itens e link \fala{Abrir documentação} & ``Sobre o plugin abriu-se a janela `Ajuda': - \ldots'' (texto integral) & \evt{ajuda} & Igual\\
+ajuda.\allowbreak camada3 & M & Janela ``Documentação do plugin'' & Texto integral + ``Botão `Voltar'.'' & \evt{ajuda} & Igual\\
+texto.\allowbreak tela (T) & D & Política completa em telas, ``tela 2 de 3'' & ``A página mostra o texto `Política de Privacidade' (tela 2 de 3). Texto visível: \ldots'' & \evt{sc} & Igual\\
+texto.\allowbreak rolagem (T) & M & Barra/botões de rolagem & ``Barra de rolagem: há mais texto abaixo.'' & \evt{sc} & Igual\\
+questionario.\allowbreak pergunta & E & Formulário fora do plugin, com pergunta & ``Questionário da tarefa (\ldots), pergunta 1 de 1. Pergunta: `\ldots' '' & \evt{et} & Igual\\
+questionario.\allowbreak opcoes & D & Opções de marcar & ``Opções de resposta (marque uma): ( ) Sim, repassa; \ldots'' & \evt{an\_sel} & Igual\\
+questionario.\allowbreak confirmacao & D & Caixa ``Você selecionou X. Confirma?'' & Mesmo texto e os dois botões & \evt{an}/\evt{an\_alt} & Igual (AL+RA)\\
+\end{longtable}}
+
+\subsection{O que nunca entra em $o_t$}
+\begin{itemize}[nosep]
+\item Identificadores internos (\texttt{politica.ponto.estado}, \texttt{em\_ordem}, nomes de cena como \texttt{resumo\_apresentado}).
+\item Elementos ocultos ou desabilitados: um botão inexistente na cena simplesmente não aparece; a palavra ``desabilitado'' nunca é usada.
+\item Ordem correta dos passos, critérios de sucesso, gabarito, HTA, CTT, GOMS, KLM e MoLIC.
+\item A persona e os parâmetros dos mecanismos comportamentais (esses ficam fora do prompt).
+\end{itemize}
+
+\subsection{Diferenças declaradas (hipóteses operacionais)}
+\begin{description}[nosep,leftmargin=1.2cm,style=nextline]
+\item[H1] A lista explícita de ações válidas torna as affordances mais salientes para o agente do que para a persona. Mitigação: o filtro de affordance (Atividade 2.2) remove botões secundários não percebidos, com probabilidade amostrada.
+\item[H2] A persona vê a cor; o agente lê o nome da cor e a descrição do ícone. Supõe-se que o significado (estado do ponto) seja o mesmo; o efeito pré-atentivo da cor vermelha não é reproduzido.
+\item[H3] O arranjo espacial (sete cartões empilhados) vira uma lista numerada na mesma ordem. Supõe-se que a ordem preserve a busca visual de cima para baixo.
+\end{description}
+
+\subsection{Exemplo real de $o_t$ (C2, PE, após \fala{Ver motivo})}
+\begin{Verbatim}[fontsize=\scriptsize,frame=single,framesep=3mm]
+Você está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.
+No canto da tela há a caixa do plugin "Verifica Políticas de Privacidade".
+  Cabeçalho do plugin: botão "Ajuda".
+  Botão "Verificar novamente".
+  Título do painel: "Resumo da política (gerado por IA)"
+  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago
+  ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).
+  Pontos avaliados:
+    1. "Dados coletados": verde (ícone de confirmação). Botão "Ver motivo".
+    2. "Finalidade do uso": verde (ícone de confirmação). Botão "Ver motivo".
+    3. "Compartilhamento com terceiros": amarelo (ícone de exclamação).
+       Motivo exibido: "A política diz que 'parceiros comerciais e prestadores de serviço' podem
+       receber informações dos usuários, sem dizer quais empresas nem quais dados."
+       Botão "Ocultar motivo".
+    4. "Prazo de guarda dos dados": verde (ícone de confirmação). Botão "Ver motivo".
+    ...
+\end{Verbatim}
+
+\subsection{Checagem de vazamento}
+\begin{table}[H]
+\centering\small
+\caption{Checagem de vazamento e resultado no piloto de instrumentação.}
+\begin{tabularx}{\textwidth}{P{4.4cm}YP{2.6cm}}
+\toprule
+\textbf{Item verificado} & \textbf{Critério de aprovação} & \textbf{Resultado}\\
+\midrule
+Estado de botões e pontos & Descrito como a persona o vê (cor, ícone, texto); sem ``desabilitado'' & Aprovado\\
+Identificadores internos e nomes de cena & Ausentes de todos os prompts & Aprovado (469 prompts)\\
+Elementos ocultos & Ausentes & Aprovado\\
+Ordem correta dos passos & Não aparece em texto, ajuda nem prompt & Aprovado\\
+HTA, CTT, GOMS, KLM, MoLIC & Não entregues ao agente; nenhum módulo do agente abre a pasta \texttt{analista/} & Aprovado (checagem estática)\\
+Critério de sucesso e gabarito & Não entregues ao agente & Aprovado\\
+\bottomrule
+\end{tabularx}
+\end{table}
+A checagem é automática (\texttt{verificador/checar\_vazamento.py}): ela procura, em cada prompt registrado, termos proibidos (nomes de modelos, ``gabarito'', ``persona'', nomes de cena, identificadores internos, parâmetros da persona) e as justificativas do gabarito.
+
+
+\section*{Referências}
+\addcontentsline{toc}{section}{Referências}
+{\small
+\begin{itemize}[leftmargin=*,label={},itemsep=2pt]
+\item Annett, J.; Duncan, K. D. (1967). Task analysis and training design. \emph{Occupational Psychology}, 41:211--221.
+\item Barbosa, S. D. J.; de Paula, M. G. (2003). Designing and evaluating interaction as conversation: a modeling language based on semiotic engineering. In: \emph{DSV-IS 2003}, LNCS 2844, p. 16--33. Springer.
+\item Barbosa, S. D. J.; Silva, B. S. (2010). \emph{Interação Humano-Computador}. Rio de Janeiro: Elsevier.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1980). The keystroke-level model for user performance time with interactive systems. \emph{Communications of the ACM}, 23(7):396--410.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1983). \emph{The Psychology of Human-Computer Interaction}. Hillsdale: Lawrence Erlbaum.
+\item de Souza, C. S. (2005). \emph{The Semiotic Engineering of Human-Computer Interaction}. Cambridge: MIT Press.
+\item Dix, A.; Finlay, J.; Abowd, G. D.; Beale, R. (2004). \emph{Human-Computer Interaction}. 3. ed. Harlow: Pearson.
+\item Kammersgaard, J. (1988). Four different perspectives on human-computer interaction. \emph{International Journal of Man-Machine Studies}, 28(4):343--362.
+\item LaViola, J. J. et al. (2017). \emph{3D User Interfaces: Theory and Practice}. 2. ed. Boston: Addison-Wesley.
+\item MacKenzie, I. S. (2013). \emph{Human-Computer Interaction: An Empirical Research Perspective}. Waltham: Morgan Kaufmann.
+\item Nielsen, J.; Pernice, K. (2010). \emph{Eyetracking Web Usability}. Berkeley: New Riders.
+\item Paternò, F. (2000). \emph{Model-Based Design and Evaluation of Interactive Applications}. London: Springer.
+\item Prates, R. O.; de Souza, C. S.; Barbosa, S. D. J. (2000). A method for evaluating the communicability of user interfaces. \emph{Interactions}, 7(1):31--38.
+\item Shneiderman, B.; Plaisant, C. (2010). \emph{Designing the User Interface}. 5. ed. Boston: Addison-Wesley.
+\item Silveira, M. S. (2002). \emph{Metacomunicação Designer--Usuário na Interação Humano-Computador: Design e Construção do Sistema de Ajuda}. Tese (Doutorado), PUC-Rio.
+\end{itemize}}
+
+\end{document}

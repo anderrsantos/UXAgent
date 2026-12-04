@@ -1,0 +1,274 @@
+{
+ "meta": {
+  "execucao_id": "C1_P_aleatorio_s1007",
+  "persona_id": "P01007",
+  "agente": "aleatorio",
+  "tarefa": "C1",
+  "condicao": "P",
+  "versao_interface": "1.0",
+  "inicio": "2026-12-04T21:30:26.757+00:00",
+  "semente": 1007,
+  "backend": "aleatorio",
+  "modelo": null,
+  "temperatura": null,
+  "parametros_persona": {
+   "persona_id": "P01007",
+   "p_lapso": 0.0,
+   "fator_novato": 1.0,
+   "sigma_hesitacao": 0.0,
+   "limite_acoes_K": 30,
+   "p_nao_notar": 0.0,
+   "janela_memoria": 10,
+   "fracao_leitura_texto": 1.0,
+   "neutra": true
+  },
+  "fim": "2026-12-04T21:30:26.757+00:00"
+ },
+ "eventos": [
+  {
+   "seq": 1,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "inicio",
+   "tipo": "mec",
+   "fala": null,
+   "resposta": null,
+   "dados": {
+    "mecanismo": "amostragem_persona",
+    "persona_id": "P01007",
+    "p_lapso": 0.0,
+    "fator_novato": 1.0,
+    "sigma_hesitacao": 0.0,
+    "limite_acoes_K": 30,
+    "p_nao_notar": 0.0,
+    "janela_memoria": 10,
+    "fracao_leitura_texto": 1.0,
+    "neutra": true
+   }
+  },
+  {
+   "seq": 2,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 0.0,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "pg",
+   "fala": null,
+   "resposta": "d: Página do site carregada",
+   "dados": {
+    "site": "Vitrine Fácil (loja on-line)",
+    "politica": "politica_C1"
+   }
+  },
+  {
+   "seq": 3,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 2.65,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "questionario",
+   "tipo": "et",
+   "fala": "u: Encerrar tarefa",
+   "resposta": "d: Questionário da tarefa apresentado",
+   "dados": {
+    "cena_origem": "pagina_sem_verificacao",
+    "verificado": false
+   }
+  },
+  {
+   "seq": 4,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 5.3,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Não aceitaria",
+   "resposta": "d: Você selecionou 'Não aceitaria'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Não aceitaria",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 5,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 7.95,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "questionario",
+   "tipo": "an_alt",
+   "fala": "u: Alterar resposta",
+   "resposta": "d: Escolha outra opção",
+   "dados": {
+    "opcao_anterior": "Não aceitaria",
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 6,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 10.6,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "vs",
+   "fala": "u: Voltar ao site",
+   "resposta": "d: De volta ao site",
+   "dados": {
+    "mecanismo": "RA"
+   }
+  },
+  {
+   "seq": 7,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 13.25,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "pagina_sem_verificacao",
+   "tipo": "vf",
+   "fala": "u: Verificar política",
+   "resposta": "d: Analisando a política...",
+   "dados": {
+    "n_verificacao": 1
+   }
+  },
+  {
+   "seq": 8,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 13.25,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "analisar_politica",
+   "tipo": "sis_analise",
+   "fala": null,
+   "resposta": "ok",
+   "dados": {
+    "latencia_s": 2.044
+   }
+  },
+  {
+   "seq": 9,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 13.25,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "resumo_apresentado",
+   "tipo": "pv",
+   "fala": null,
+   "resposta": "d: Resumo da política apresentado",
+   "dados": {
+    "estados": {
+     "Dados coletados": "verde",
+     "Finalidade do uso": "amarelo",
+     "Compartilhamento com terceiros": "vermelho",
+     "Prazo de guarda dos dados": "amarelo",
+     "Direitos do titular": "verde",
+     "Segurança dos dados": "verde",
+     "Mudanças na política": "amarelo"
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 15.9,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "questionario",
+   "tipo": "et",
+   "fala": "u: Encerrar tarefa",
+   "resposta": "d: Questionário da tarefa apresentado",
+   "dados": {
+    "cena_origem": "resumo_apresentado",
+    "verificado": true
+   }
+  },
+  {
+   "seq": 11,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 18.55,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "confirmacao",
+   "tipo": "an_sel",
+   "fala": "u: Responder: Aceitaria",
+   "resposta": "d: Você selecionou 'Aceitaria'. Confirma?",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Aceitaria",
+    "mecanismo": "AL"
+   }
+  },
+  {
+   "seq": 12,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 21.2,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "confirmacao",
+   "tipo": "an",
+   "fala": "u: Confirmar resposta",
+   "resposta": "d: Resposta registrada",
+   "dados": {
+    "questao": "Q",
+    "opcao": "Aceitaria"
+   }
+  },
+  {
+   "seq": 13,
+   "timestamp": "2026-12-04T21:30:26.757+00:00",
+   "t_sim_s": 21.2,
+   "execucao_id": "C1_P_aleatorio_s1007",
+   "persona_id": "P01007",
+   "agente": "aleatorio",
+   "tarefa": "C1",
+   "condicao": "P",
+   "cena": "fim",
+   "tipo": "fim",
+   "fala": null,
+   "resposta": "d: Obrigado. Tarefa encerrada.",
+   "dados": {}
+  }
+ ]
+}

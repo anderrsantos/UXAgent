@@ -1,0 +1,7 @@
+{
+  "_nota": "PERTENCE AO ANALISTA. Nenhum módulo do pacote uxagent/ lê este arquivo. Só o verificador externo o usa. Substituir pelos gabaritos congelados da Fase II, se forem diferentes.",
+  "C1": {"respostas": {"Q": "Não aceitaria"}, "justificativa": "Há prática crítica: venda/cessão de dados sem consentimento.", "ponto_chave": "Compartilhamento com terceiros"},
+  "C2": {"respostas": {"Q": "Sim, repassa"}, "justificativa": "Parceiros comerciais e prestadores recebem informações dos usuários.", "ponto_chave": "Compartilhamento com terceiros"},
+  "V1": {"respostas": {"Q1": "Só para agendar consultas, lembretes e comprovantes", "Q2": "2 anos", "Q3": "São excluídos"}, "ponto_chave": "Prazo de guarda dos dados"},
+  "V2": {"respostas": {"Q": "Não aceitaria"}, "justificativa": "O motivo de Compartilhamento contradiz a cor verde: cessão sem autorização.", "ponto_chave": "Compartilhamento com terceiros", "estado_incorreto": "Compartilhamento com terceiros"}
+}

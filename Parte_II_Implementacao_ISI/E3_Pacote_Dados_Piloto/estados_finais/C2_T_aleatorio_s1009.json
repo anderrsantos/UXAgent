@@ -1,0 +1,20 @@
+{
+ "execucao_id": "C2_T_aleatorio_s1009",
+ "tarefa": "C2",
+ "condicao": "T",
+ "versao_interface": "1.0",
+ "cena_final": "abandonada",
+ "concluida": false,
+ "abandonada": true,
+ "motivo_abandono": "desistencia_declarada",
+ "respostas": {},
+ "verificado": false,
+ "n_verificacoes": 0,
+ "motivos_abertos": [],
+ "telas_texto_lidas": [
+  1,
+  2
+ ],
+ "n_ajuda": 0,
+ "acoes": 7
+}

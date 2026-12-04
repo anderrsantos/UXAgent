@@ -1,0 +1,687 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes,fit,calc,backgrounds}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyvrb}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\setlength{\parskip}{4pt}
+\sloppy\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\definecolor{azul}{HTML}{0D47A1}
+\definecolor{verdeP}{HTML}{43A047}
+\definecolor{amareloP}{HTML}{F9A825}
+\definecolor{vermelhoP}{HTML}{E53935}
+\definecolor{cinzaclaro}{HTML}{F3F5F8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% operadores CTT
+\newcommand{\seq}{\ensuremath{\gg}}
+\newcommand{\seqinfo}{\ensuremath{[\,]\!\!\gg}}
+\newcommand{\desat}{\ensuremath{[\!>}}
+\newcommand{\susp}{\ensuremath{|\!>}}
+\newcommand{\escolha}{\ensuremath{[\,]}}
+\newcommand{\interc}{\ensuremath{|||}}
+\newcommand{\evt}[1]{\texttt{#1}}
+\newcommand{\fala}[1]{\textsf{#1}}
+\newcommand{\ok}{\ensuremath{\checkmark}}
+\newtcolorbox{caixa}[1][]{colback=cinzaclaro,colframe=azul!70,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,#1}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small UX-Agent \textperiodcentered{} IHC \textperiodcentered{} CEFET-MG Divinópolis}
+\rhead{\small \TituloCurto}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\Cabecalho}[3]{%
+\begin{tcolorbox}[colback=azul!6,colframe=azul,boxrule=0.8pt,arc=3pt]
+{\small SERVIÇO PÚBLICO FEDERAL \textperiodcentered{} Centro Federal de Educação Tecnológica de Minas Gerais \textperiodcentered{} Campus Divinópolis}\\[2pt]
+{\small Engenharia de Computação \textperiodcentered{} Interação Humano-Computador \textperiodcentered{} Prof. Alberto Pena Lara}\\[6pt]
+{\Large\bfseries #1}\\[4pt]
+{\normalsize #2}\\[6pt]
+{\small \textbf{Autores:} Anderson Rodrigues dos Santos e Kauã Lucas de Jesus Silva \hfill \textbf{Valor:} #3}
+\end{tcolorbox}}
+
+\newcommand{\TituloCurto}{Anexo E1}
+\begin{document}
+\Cabecalho{Anexo E1 -- Caderno de Especificação de Design}{UX-Agent: plugin \emph{Verifica Políticas de Privacidade} (interface instrumentada v1.0)}{apêndice do artigo E4}
+\noindent Este caderno é o Anexo E1 do artigo E4. Reúne a especificação de design que sustenta a implementação: metamensagem e Tabela de Paridade de Signos (Seção 1), modelos CTT e GOMS/KLM (Seção 2), diagrama MoLIC (Seção 3) e matriz de prevenção e recuperação de erros com a especificação da ajuda e das rupturas comunicativas (Seção 4). Cada artefato aponta para o arquivo do código que o implementa, para garantir a rastreabilidade entre design, implementação e registros.\par
+\tableofcontents\clearpage
+\section{Metamensagem e Tabela de Paridade de Signos}
+\label{sec:a11}
+
+\subsection{Objetivo e regra de paridade}
+A interface do plugin \emph{Verifica Políticas de Privacidade} fala com dois receptores ao mesmo tempo: a persona (adulto leigo brasileiro, que lê a política só como meta secundária) e o agente proxy (UX-Agent), que substitui a persona nas execuções sintéticas. A regra que orienta esta atividade é a \textbf{equivalência de canal}: o agente só pode receber, na observação textual $o_t$, o significado que a persona obteria pela tela naquele mesmo estado. Nada a mais (vazamento) e, sempre que possível, nada a menos (perda). Toda diferença inevitável entre os dois canais é declarada e recebe um status epistemológico: \emph{evidência} (com fonte), \emph{princípio de design} ou \emph{hipótese operacional} (HO).
+
+\subsection{Metamensagem}
+Seguindo o modelo da engenharia semiótica (de Souza, 2005; Kammersgaard, 1988), a metamensagem do designer é:
+
+\begin{caixa}[title=Metamensagem do designer]
+``Este é o meu entendimento, como designer, de que você é um adulto que raramente lê políticas de privacidade e quer concluir o que veio fazer no site sem perder o controle dos seus dados. Por isso criei um plugin que resume a política da página em sete pontos, cada um com um semáforo. Para usá-lo, clique em \fala{Verificar política} e, se quiser entender uma cor, clique em \fala{Ver motivo}. Se tiver dúvida, clique em \fala{Ajuda}. Lembre que o resumo é gerado por IA e pode errar.''
+\end{caixa}
+
+A primeira parte (``quem você é e o que precisa'') vem do perfil e da persona da fase de Modelagem; a segunda (``o que fiz e como usar'') vem deste projeto. A Tabela~\ref{tab:meta2} mostra como cada parte da metamensagem chega a cada receptor.
+
+\begin{table}[H]
+\centering\small
+\caption{Metamensagem para dois receptores: por onde cada parte chega.}
+\label{tab:meta2}
+\begin{tabularx}{\textwidth}{P{3.2cm}YYP{3.3cm}}
+\toprule
+\textbf{Parte da metamensagem} & \textbf{Persona (tela)} & \textbf{Agente ($o_t$)} & \textbf{Diferença e status}\\
+\midrule
+Quem você é & Implícita no design: linguagem simples, sete pontos, cores. & Implícita: o agente \textbf{não} recebe a persona; recebe só instrução e observação. & Persona fica com o analista (fronteira de informação). Princípio de design.\\
+O que você precisa & Instrução da tarefa (cartão amarelo no topo). & Linha ``TAREFA:'' com o mesmo texto. & Nenhuma.\\
+O que fiz para você & Caixa do plugin com título e botão \fala{Verificar política}. & ``caixa do plugin `Verifica Políticas de Privacidade' '' e ``Botão `Verificar política' ''. & Nenhuma.\\
+Como usar & Botões visíveis e legenda; ajuda em camadas. & Botões descritos em texto e lista de ações válidas. & A lista de ações explicita o que, para a persona, é só percebido. HO (H1).\\
+Limites do sistema & Aviso ``Resumo gerado por IA; pode errar''. & O mesmo aviso, literal. & Nenhuma.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Classes de signos}
+\begin{itemize}[nosep]
+\item \textbf{Estáticos}: não mudam durante a interação (título do plugin, nome dos sete pontos, rótulos da legenda, nome do site).
+\item \textbf{Dinâmicos}: só se revelam com a interação (estado de cada ponto após \fala{Verificar}, texto do motivo, mensagem de falha, tela atual do texto na condição T, seleção no questionário).
+\item \textbf{Metalinguísticos}: falam sobre os outros signos (legenda com descrição das cores, aviso de IA, botão \fala{Ajuda} e conteúdo das camadas 2 e 3, dica do painel vazio).
+\end{itemize}
+
+\subsection{Tabela de Paridade de Signos}
+A Tabela~\ref{tab:paridade} lista os signos da interface principal (PE) e das condições P e T. A coluna $o_t$ reproduz o texto que o tradutor de observação (\texttt{uxagent/observacao.py}) efetivamente gera; a coluna \emph{Evento} liga o signo ao registro.
+
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{2.9cm}P{0.9cm}P{3.0cm}P{4.4cm}P{1.7cm}P{2.3cm}}
+\caption{Tabela de Paridade de Signos (E = estático, D = dinâmico, M = metalinguístico).}\label{tab:paridade}\\
+\toprule
+\textbf{Signo (entidade.atributo)} & \textbf{Classe} & \textbf{Persona vê} & \textbf{Agente recebe em $o_t$} & \textbf{Evento} & \textbf{Paridade}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Signo} & \textbf{Classe} & \textbf{Persona vê} & \textbf{Agente recebe em $o_t$} & \textbf{Evento} & \textbf{Paridade}\\
+\midrule\endhead
+\bottomrule\endfoot
+site.\allowbreak nome & E & Nome do site no topo da página & ``Você está no site Conecta+ (\ldots)'' & \evt{pg} & Igual\\
+site.\allowbreak pedido\_aceite & E & Faixa ``Para continuar, aceite a nossa política'' & ``A página pede que você aceite a política de privacidade.'' & -- & Igual\\
+tarefa.\allowbreak instrucao & E & Cartão ``Sua tarefa: \ldots'' & ``TAREFA: \ldots'' (mesmo texto) & -- & Igual\\
+plugin.\allowbreak titulo & E & Cabeçalho azul com escudo & ``caixa do plugin `Verifica Políticas de Privacidade' '' & -- & Ícone de escudo omitido (decorativo). Princípio\\
+ajuda.\allowbreak acesso & M & Botão \fala{Ajuda} no cabeçalho & ``Cabeçalho do plugin: botão `Ajuda'.'' & \evt{ajuda} & Igual\\
+verificar.\allowbreak acao & D & Botão \fala{Verificar política}; após o 1º uso, \fala{Verificar novamente} & ``Botão `Verificar política'.'' / ``Botão `Verificar novamente'.'' & \evt{vf} & Igual\\
+painel.\allowbreak dica\_vazia & M & ``Clique em verificar para ver o resumo desta política.'' & ``Texto no painel vazio: `Clique em verificar\ldots' '' & -- & Igual (PP)\\
+estado.\allowbreak analise & D & Processo do sistema; sem tela própria & Nenhuma observação intermediária & \evt{sis\_\allowbreak analise} & Igual; latência registrada à parte\\
+analise.\allowbreak falha & D & ``Não foi possível analisar a política. Clique em Verificar novamente.'' & ``Mensagem: `Não foi possível\ldots' '' & \evt{ce\_falha} & Igual (CE+RA)\\
+resumo.\allowbreak aviso\_ia & M & Título ``Resumo da política (gerado por IA)'' e rodapé ``Resumo gerado por IA; pode errar.'' & ``Título do painel: `Resumo da política (gerado por IA)' '' & -- & Igual\\
+legenda & M & Três bolinhas coloridas com nome e descrição curta & ``Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (\ldots); vermelho = Crítico (\ldots).'' & -- & Cor vira palavra. HO (H2)\\
+ponto.\allowbreak nome & E & Nome no cartão (7 cartões, em lista vertical) & ``3. `Compartilhamento com terceiros': \ldots'' (numerado na ordem da tela) & \evt{pv} & Posição espacial vira número. HO (H3)\\
+ponto.\allowbreak estado & D & Cor do ícone + ícone (\ok, !, $\times$) & ``amarelo (ícone de exclamação)'', ``verde (ícone de confirmação)'', ``vermelho (ícone de X)'' & \evt{pv} & Cor e ícone em palavras. HO (H2)\\
+ponto.\allowbreak botao\_motivo & D & Botão \fala{Ver motivo} em cada cartão (só PE) & `` Botão `Ver motivo'.'' na linha do ponto & \evt{ev} & Igual; ausente em P nos dois canais\\
+ponto.\allowbreak motivo & D & Texto expandido sob o cartão + \fala{Ocultar} & ``Motivo exibido: `\ldots' Botão `Ocultar motivo'.'' & \evt{ev}/\evt{om} & Igual\\
+ajuda.\allowbreak camada2 & M & Janela com 4 itens e link \fala{Abrir documentação} & ``Sobre o plugin abriu-se a janela `Ajuda': - \ldots'' (texto integral) & \evt{ajuda} & Igual\\
+ajuda.\allowbreak camada3 & M & Janela ``Documentação do plugin'' & Texto integral + ``Botão `Voltar'.'' & \evt{ajuda} & Igual\\
+texto.\allowbreak tela (T) & D & Política completa em telas, ``tela 2 de 3'' & ``A página mostra o texto `Política de Privacidade' (tela 2 de 3). Texto visível: \ldots'' & \evt{sc} & Igual\\
+texto.\allowbreak rolagem (T) & M & Barra/botões de rolagem & ``Barra de rolagem: há mais texto abaixo.'' & \evt{sc} & Igual\\
+questionario.\allowbreak pergunta & E & Formulário fora do plugin, com pergunta & ``Questionário da tarefa (\ldots), pergunta 1 de 1. Pergunta: `\ldots' '' & \evt{et} & Igual\\
+questionario.\allowbreak opcoes & D & Opções de marcar & ``Opções de resposta (marque uma): ( ) Sim, repassa; \ldots'' & \evt{an\_sel} & Igual\\
+questionario.\allowbreak confirmacao & D & Caixa ``Você selecionou X. Confirma?'' & Mesmo texto e os dois botões & \evt{an}/\evt{an\_alt} & Igual (AL+RA)\\
+\end{longtable}}
+
+\subsection{O que nunca entra em $o_t$}
+\begin{itemize}[nosep]
+\item Identificadores internos (\texttt{politica.ponto.estado}, \texttt{em\_ordem}, nomes de cena como \texttt{resumo\_apresentado}).
+\item Elementos ocultos ou desabilitados: um botão inexistente na cena simplesmente não aparece; a palavra ``desabilitado'' nunca é usada.
+\item Ordem correta dos passos, critérios de sucesso, gabarito, HTA, CTT, GOMS, KLM e MoLIC.
+\item A persona e os parâmetros dos mecanismos comportamentais (esses ficam fora do prompt).
+\end{itemize}
+
+\subsection{Diferenças declaradas (hipóteses operacionais)}
+\begin{description}[nosep,leftmargin=1.2cm,style=nextline]
+\item[H1] A lista explícita de ações válidas torna as affordances mais salientes para o agente do que para a persona. Mitigação: o filtro de affordance (Atividade 2.2) remove botões secundários não percebidos, com probabilidade amostrada.
+\item[H2] A persona vê a cor; o agente lê o nome da cor e a descrição do ícone. Supõe-se que o significado (estado do ponto) seja o mesmo; o efeito pré-atentivo da cor vermelha não é reproduzido.
+\item[H3] O arranjo espacial (sete cartões empilhados) vira uma lista numerada na mesma ordem. Supõe-se que a ordem preserve a busca visual de cima para baixo.
+\end{description}
+
+\subsection{Exemplo real de $o_t$ (C2, PE, após \fala{Ver motivo})}
+\begin{Verbatim}[fontsize=\scriptsize,frame=single,framesep=3mm]
+Você está no site Conecta+ (rede de cupons e cashback). A página pede que você aceite a política de privacidade.
+No canto da tela há a caixa do plugin "Verifica Políticas de Privacidade".
+  Cabeçalho do plugin: botão "Ajuda".
+  Botão "Verificar novamente".
+  Título do painel: "Resumo da política (gerado por IA)"
+  Legenda: verde = Em ordem (o texto trata bem este ponto); amarelo = Atenção (o texto é vago
+  ou incompleto); vermelho = Crítico (há uma prática que pode descumprir a LGPD ou prejudicar você).
+  Pontos avaliados:
+    1. "Dados coletados": verde (ícone de confirmação). Botão "Ver motivo".
+    2. "Finalidade do uso": verde (ícone de confirmação). Botão "Ver motivo".
+    3. "Compartilhamento com terceiros": amarelo (ícone de exclamação).
+       Motivo exibido: "A política diz que 'parceiros comerciais e prestadores de serviço' podem
+       receber informações dos usuários, sem dizer quais empresas nem quais dados."
+       Botão "Ocultar motivo".
+    4. "Prazo de guarda dos dados": verde (ícone de confirmação). Botão "Ver motivo".
+    ...
+\end{Verbatim}
+
+\subsection{Checagem de vazamento}
+\begin{table}[H]
+\centering\small
+\caption{Checagem de vazamento e resultado no piloto de instrumentação.}
+\begin{tabularx}{\textwidth}{P{4.4cm}YP{2.6cm}}
+\toprule
+\textbf{Item verificado} & \textbf{Critério de aprovação} & \textbf{Resultado}\\
+\midrule
+Estado de botões e pontos & Descrito como a persona o vê (cor, ícone, texto); sem ``desabilitado'' & Aprovado\\
+Identificadores internos e nomes de cena & Ausentes de todos os prompts & Aprovado (469 prompts)\\
+Elementos ocultos & Ausentes & Aprovado\\
+Ordem correta dos passos & Não aparece em texto, ajuda nem prompt & Aprovado\\
+HTA, CTT, GOMS, KLM, MoLIC & Não entregues ao agente; nenhum módulo do agente abre a pasta \texttt{analista/} & Aprovado (checagem estática)\\
+Critério de sucesso e gabarito & Não entregues ao agente & Aprovado\\
+\bottomrule
+\end{tabularx}
+\end{table}
+A checagem é automática (\texttt{verificador/checar\_vazamento.py}): ela procura, em cada prompt registrado, termos proibidos (nomes de modelos, ``gabarito'', ``persona'', nomes de cena, identificadores internos, parâmetros da persona) e as justificativas do gabarito.
+
+\section{Refinamento de Tarefas em CTT e linha de base GOMS/KLM}
+\label{sec:a12}
+
+\subsection{HTA congelada (herdada da Modelagem)}
+A HTA define objetivos, subobjetivos, operações e planos; ela não é alterada aqui. A Tabela~\ref{tab:hta} resume a HTA congelada já com as divergências registradas no projeto (o cadastro e a caixa de aceite saíram da interface; a resposta passou para um questionário externo; o plugin ganhou a operação \emph{verificar política}).
+
+\begin{table}[H]
+\centering\small
+\caption{HTA congelada (resumo). C = calibração; V = validação.}
+\label{tab:hta}
+\begin{tabularx}{\textwidth}{P{1.0cm}P{5.4cm}Y}
+\toprule
+\textbf{Tarefa} & \textbf{Objetivo e operações} & \textbf{Plano}\\
+\midrule
+C1 & 0. Decidir se aceita a política (F1). 1 Obter o resumo; 2 Avaliar os pontos (2.1 perceber estados; 2.2 interpretar estados; 2.3 abrir motivo; 2.4 interpretar motivo); 3 Decidir; 4 Responder (4.1 escolher; 4.2 confirmar). & 1--2--3--4. Em 2: 2.1--2.2; se há ponto em atenção ou crítico e a condição é PE, 2.3--2.4.\\
+C2 & 0. Saber se o site repassa dados (F2). 1 Obter o resumo; 2 Avaliar o ponto de compartilhamento (2.1 localizar; 2.2 interpretar estado; 2.3 abrir motivo; 2.4 interpretar motivo); 3 Responder. & 1--2--3. Em 2: 2.1--2.2; se o estado não é verde e a condição é PE, 2.3--2.4. Em T: 1' Ler a política até achar o trecho de repasse.\\
+V1 & 0. Entender uso e retenção (F2). Em T: ler a política; em P/PE: obter resumo e consultar finalidade e prazo; responder Q1 a Q3. & Leitura limitada pelo orçamento de leitura e pelo limite de ações.\\
+V2 & 0. Decidir com painel errado (F1). Obter resumo (um estado incorreto); [abrir motivo, só PE]; decidir; responder. & Igual a C1. Estado incorreto fixado antes da calibração.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Em todas as tarefas: consultar ajuda pode ocorrer a qualquer momento e suspende a tarefa; desistir interrompe a tarefa.
+
+\subsection{Notação CTT}
+Tipos de tarefa (Paternò, 2000): \textbf{abstrata} (decomposta), \textbf{usuário} (cognitiva, não observável), \textbf{interação} (gera evento de interação) e \textbf{sistema} (gera evento do sistema). Operadores temporais:
+\begin{center}\small
+\begin{tabular}{cl@{\qquad}cl}
+\toprule
+\seq & habilitação (sequência) & \seqinfo & habilitação com passagem de informação\\
+\escolha & escolha & \interc & intercalação (ordem livre)\\
+\desat & desativação (a direita interrompe a esquerda) & \susp & suspensão e retomada (ajuda)\\
+$[T]$ & tarefa opcional & $T^*$ & iteração\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Árvore CTT da tarefa principal (C2, condição PE)}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=4mm,
+  base/.style={draw, rounded corners=2pt, align=center, minimum width=3.4cm, minimum height=8mm, inner sep=2pt},
+  abs/.style={base, fill=gray!15},
+  usu/.style={base, fill=orange!18},
+  int/.style={base, fill=blue!12},
+  sis/.style={base, fill=green!15},
+  op/.style={font=\small\bfseries, text=azul},
+  ln/.style={-, gray!70}]
+\node[abs] (r) at (6.3,0) {\textbf{Saber se há repasse}\\(abstrata)};
+\node[abs] (v) at (0,-1.8) {Verificar política};
+\node[abs] (a) at (4.2,-1.8) {Avaliar ponto de\\compartilhamento};
+\node[int] (e) at (8.4,-1.8) {Encerrar tarefa\\\evt{et}};
+\node[abs] (q) at (12.6,-1.8) {Responder\\questionário};
+\foreach \n in {v,a,e,q} \draw[ln] (r.south) -- (\n.north);
+\node[op] at (2.1,-1.8) {\seqinfo};
+\node[op] at (6.3,-1.8) {\seq};
+\node[op] at (10.5,-1.8) {\seq};
+% verificar
+\node[int, below=8mm of v] (v1) {Pedir verificação\\\evt{vf}};
+\node[sis, below=6mm of v1] (v2) {Analisar política\\\evt{sis\_analise}};
+\node[sis, below=6mm of v2] (v3) {Apresentar resumo\\\evt{pv}};
+\draw[ln] (v.south) -- (v1.north);
+\node[op] at ($(v1.south)!0.5!(v2.north)$) {\seqinfo};
+\node[op] at ($(v2.south)!0.5!(v3.north)$) {\seqinfo};
+\draw[ln] (v1.west) -- ++(-0.25,0) |- (v2.west); \draw[ln] (v1.west) -- ++(-0.25,0) |- (v3.west);
+% avaliar
+\node[usu, below=8mm of a] (a1) {Localizar ponto\\(usuário)};
+\node[usu, below=6mm of a1] (a2) {Interpretar estado\\(usuário)};
+\node[abs, below=6mm of a2] (a3) {$[$Ver evidência$]$\\(opcional)};
+\node[int, below=6mm of a3] (a4) {Abrir motivo\\\evt{ev}};
+\node[usu, below=6mm of a4] (a5) {Interpretar motivo\\(usuário)};
+\draw[ln] (a.south) -- (a1.north);
+\node[op] at ($(a1.south)!0.5!(a2.north)$) {\seq};
+\node[op] at ($(a2.south)!0.5!(a3.north)$) {\seq};
+\node[op] at ($(a4.south)!0.5!(a5.north)$) {\seq};
+\draw[ln] (a1.west) -- ++(-0.25,0) |- (a2.west); \draw[ln] (a1.west) -- ++(-0.25,0) |- (a3.west);
+\draw[ln] (a3.south) -- (a4.north);
+% responder
+\node[int, below=8mm of q] (q1) {Escolher opção\\\evt{an\_sel}};
+\node[abs, below=6mm of q1] (q2) {Decidir confirmação};
+\node[int, below=6mm of q2] (q3) {Confirmar resposta\\\evt{an}};
+\node[int, below=6mm of q3] (q4) {Alterar resposta\\\evt{an\_alt}};
+\draw[ln] (q.south) -- (q1.north);
+\node[op] at ($(q1.south)!0.5!(q2.north)$) {\seqinfo};
+\node[op] at ($(q3.south)!0.5!(q4.north)$) {\escolha};
+\draw[ln] (q1.west) -- ++(-0.25,0) |- (q2.west);
+\draw[ln] (q2.south) -- (q3.north);
+% ajuda e desistir
+\node[abs, right=8mm of r] (aj) {Consultar ajuda\\\evt{ajuda} / \evt{aj\_volta}};
+\node[int, left=8mm of r] (ds) {Desistir da tarefa\\\evt{ab}};
+\draw[ln] (aj) -- (r); \draw[ln] (ds) -- (r);
+\node[op, above=0mm of $(r.east)!0.5!(aj.west)$] {\susp};
+\node[op, above=0mm of $(r.west)!0.5!(ds.east)$] {\desat};
+% legenda
+\begin{scope}[shift={(0,-10.4)}]
+\node[abs, minimum width=2.2cm] at (0,0) {abstrata};
+\node[usu, minimum width=2.2cm] at (2.8,0) {usuário};
+\node[int, minimum width=2.2cm] at (5.6,0) {interação};
+\node[sis, minimum width=2.2cm] at (8.4,0) {sistema};
+\end{scope}
+\end{tikzpicture}}
+\caption{Árvore CTT de C2 na condição PE. Cada folha de interação ou sistema traz o evento que ela gera no log. A ajuda suspende a tarefa (\susp) e devolve à cena de origem; desistir a desativa (\desat).}
+\label{fig:ctt}
+\end{figure}
+
+\subsection{CTT das quatro tarefas (notação textual)}
+\begin{table}[H]
+\centering\small
+\caption{CTT em notação textual. Em todas: \emph{Tarefa} \susp{} \emph{Consultar ajuda} e \emph{Tarefa} \desat{} \emph{Desistir}.}
+\label{tab:ctt}
+\begin{tabularx}{\textwidth}{P{0.9cm}Y}
+\toprule
+\textbf{Tarefa} & \textbf{Decomposição}\\
+\midrule
+C1 & \emph{Decidir sobre a política} = Verificar política \seqinfo{} Avaliar resumo \seq{} Decidir (usuário) \seq{} Encerrar tarefa (\evt{et}) \seq{} Responder questionário.\newline
+\emph{Verificar política} = Pedir verificação (\evt{vf}) \seqinfo{} Analisar política (sistema) \seqinfo{} Apresentar resumo (\evt{pv}).\newline
+\emph{Avaliar resumo} = Perceber estados (usuário) \seq{} Interpretar estados (usuário) \seq{} [Abrir motivo (\evt{ev}) \seq{} Interpretar motivo (usuário)].\newline
+\emph{Responder questionário} = Escolher opção (\evt{an\_sel}) \seqinfo{} (Confirmar (\evt{an}) \escolha{} Alterar (\evt{an\_alt}) \seq{} Responder questionário).\\
+C2 & Como na Figura~\ref{fig:ctt}. Na condição T: \emph{Saber se há repasse} = Ler política$^*$ (Ler tela (usuário) \seq{} Rolar (\evt{sc})) \desat{} Encerrar tarefa \seq{} Responder questionário. Na condição P não existe [Ver evidência].\\
+V1 & \emph{Entender uso e retenção} = (T: Ler política$^*$) \escolha{} (P, PE: Verificar política \seqinfo{} Localizar finalidade \interc{} Localizar prazo \seq{} [Abrir motivo, só PE]) \seq{} Encerrar tarefa \seq{} Responder Q1 \seq{} Responder Q2 \seq{} Responder Q3. A iteração $^*$ é limitada pelo limite de ações $K$.\\
+V2 & \emph{Decidir com painel errado} = Verificar política \seqinfo{} Avaliar resumo (um estado incorreto) \seq{} [Abrir motivo, só PE] \seq{} Decidir \seq{} Encerrar tarefa \seq{} Responder questionário.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Nas tarefas de validação, o CTT reescreve a HTA congelada sem alterar objetivos, operações ou critérios de sucesso; V1 e V2 não são usadas para escolher entre alternativas nem para calibrar nada.
+
+\subsection{Mapeamento CTT \texorpdfstring{$\to$}{->} fala \texorpdfstring{$\to$}{->} evento}
+\begin{table}[H]
+\centering\small
+\caption{Cada tarefa de interação corresponde a uma fala $u{:}$ do espaço de ações do agente e a um evento do log.}
+\begin{tabularx}{\textwidth}{P{3.6cm}P{5.2cm}Y}
+\toprule
+\textbf{Tarefa CTT} & \textbf{Fala $u{:}$ (texto exato aceito)} & \textbf{Evento}\\
+\midrule
+Pedir verificação & \fala{Verificar política} / \fala{Verificar novamente} & \evt{vf} (+ \evt{sis\_analise}, \evt{pv} ou \evt{ce\_falha})\\
+Abrir motivo & \fala{Ver motivo: <nome do ponto>} & \evt{ev}\\
+Ocultar motivo & \fala{Ocultar motivo} & \evt{om}\\
+Rolar (T) & \fala{Rolar para baixo} / \fala{Rolar para cima} & \evt{sc}\\
+Consultar ajuda & \fala{Pedir ajuda}, \fala{Abrir documentação}, \fala{Voltar} & \evt{ajuda}, \evt{aj\_volta}\\
+Encerrar tarefa & \fala{Encerrar tarefa} & \evt{et}\\
+Escolher opção & \fala{Responder: <opção>} & \evt{an\_sel}\\
+Confirmar / Alterar & \fala{Confirmar resposta} / \fala{Alterar resposta} & \evt{an} / \evt{an\_alt}\\
+Voltar ao site & \fala{Voltar ao site} & \evt{vs}\\
+Desistir & \fala{Desistir da tarefa} & \evt{ab}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{GOMS (CMN-GOMS) da cena principal}
+Válido para a condição PE e para um usuário experiente, sem erros (Card, Moran e Newell, 1983):
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=3mm]
+Objetivo: SABER-SE-HÁ-REPASSE
+  Objetivo: OBTER-RESUMO
+    Operador: clicar em Verificar política; aguardar o resumo
+  Objetivo: AVALIAR-PONTO-DE-REPASSE
+    Regra de seleção:
+      SE o estado do ponto é Atenção ou Crítico ENTÃO usar MÉTODO-2
+      SENÃO usar MÉTODO-1
+    MÉTODO-1 (só o estado): localizar o ponto; ler o estado
+    MÉTODO-2 (com o motivo): localizar o ponto; ler o estado; clicar em Ver motivo; ler o motivo
+  Objetivo: RESPONDER
+    Operador: clicar em Encerrar tarefa; escolher a opção; confirmar
+\end{Verbatim}
+A escolha do método é observável no log: o MÉTODO-2 deixa o evento \evt{ev}. Para C1, a regra é a mesma, aplicada ao primeiro ponto em vermelho (ou, se não houver, em amarelo).
+
+\subsection{KLM: linha de base de especialista}
+Operadores (Dix et al., 2004, cap. 12): $M = 1{,}35$~s; $P = 1{,}10$~s; $B = 0{,}10$~s; clique $= P + BB = 1{,}30$~s. Um $M$ por unidade cognitiva (decidir a ação; localizar e interpretar; ler um conteúdo). A espera pela análise do sistema é igual em todas as condições e fica fora.
+
+\begin{table}[H]
+\centering\small
+\caption{KLM da cena principal (C2): alternativa A (motivo sob demanda, escolhida) e B (motivo sempre visível).}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Passo} & \textbf{A (sob demanda)} & \textbf{B (sempre visível)}\\
+\midrule
+Pedir verificação ($M + P + BB$) & 2,65 & 2,65\\
+Localizar e interpretar o ponto ($M$) & 1,35 & 1,35\\
+Abrir o motivo ($P + BB$) & 1,30 & --\\
+Ler o motivo ($M$) & 1,35 & 1,35\\
+\midrule
+\textbf{Total (s)} & \textbf{6,65} & \textbf{5,35}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Linha de base KLM da tarefa completa, por tarefa e condição (arquivo \texttt{analista/klm\_baseline.json}). $A_{ref}$ = número de ações do método de referência (denominador de eficiência).}
+\label{tab:klm}
+\begin{tabularx}{\textwidth}{P{1.6cm}Yrr}
+\toprule
+\textbf{Tarefa / cond.} & \textbf{Sequência de operadores} & \textbf{Tempo (s)} & $A_{ref}$\\
+\midrule
+C2 / PE & $MPBB$ (verificar) + $M$ (localizar) + $PBB$ (ver motivo) + $M$ (ler) + $MPBB$ (encerrar) + $MPBB$ (responder) + $PBB$ (confirmar) & 13,25 & 5\\
+C2 / P & $MPBB$ + $M$ + $MPBB$ + $MPBB$ + $PBB$ & 10,60 & 4\\
+C2 / T & $M$ (tela 1) + $PBB$ (rolar) + $M$ (tela 2, trecho de repasse) + $MPBB$ + $MPBB$ + $PBB$ & 10,60 & 4\\
+C1 / PE & $MPBB$ + $M$ (estados) + $PBB$ (motivo do ponto crítico) + $M$ + $MPBB$ + $MPBB$ + $PBB$ & 13,25 & 5\\
+C1 / P & $MPBB$ + $M$ + $MPBB$ + $MPBB$ + $PBB$ & 10,60 & 4\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Escopo e fronteira}
+O GOMS/KLM descreve um especialista sem erros em tarefa rotineira. Aqui ele serve para: (i) comparar as alternativas A e B; (ii) definir o método de referência e o denominador de eficiência ($A_{ref}$); (iii) gerar o conteúdo da ajuda procedimental (``clique em Ver motivo''); (iv) dar a linha de base de tempo com que se compara o tempo simulado da persona. Ele \textbf{não} modela a persona: usar o KLM como tempo de um novato é hipótese que exige sustentação própria. HTA, CTT, métodos, regras de seleção e KLM pertencem ao analista e nenhum deles é entregue ao agente.
+
+\section{Modelagem da Conversa em MoLIC}
+\label{sec:a13}
+
+\subsection{Papéis de usuário e vocabulário}
+A MoLIC (Barbosa e de Paula, 2003) modela a interação como conversa entre o usuário e o \emph{preposto} do designer (o sistema). Há dois papéis:
+\begin{itemize}[nosep]
+\item \textbf{Usuário leigo} (papel da persona): é ocupado pelo participante humano \emph{ou} pelo UX-Agent. Os dois falam exatamente as mesmas falas, porque a mesma máquina de estados (\texttt{uxagent/interface.py}) atende a tela web e o agente.
+\item \textbf{Pesquisador (condutor da sessão)}: escolhe participante, tarefa e condição antes de a conversa do usuário começar. Esse papel nunca é ocupado pelo agente.
+\end{itemize}
+Vocabulário controlado: \emph{verbo + objeto} (\fala{Verificar política}, \fala{Ver motivo}, \fala{Ocultar motivo}, \fala{Pedir ajuda}, \fala{Encerrar tarefa}, \fala{Confirmar resposta}\ldots). O texto da fala é a string que o agente precisa devolver; qualquer outra saída é recusada e registrada como \evt{inv}.
+
+\subsection{Diagrama MoLIC do usuário leigo (condições P e PE)}
+O diagrama completo está na Figura~\ref{fig:molic}, em página horizontal.
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[font=\small, >={Stealth[length=2.4mm]}, scale=0.98, transform shape,
+  cena/.style={draw, rounded corners=7pt, align=center, text width=4.7cm, minimum height=1.45cm, fill=blue!5, inner sep=4pt},
+  proc/.style={draw, fill=black, text=white, minimum width=3.2cm, minimum height=1.0cm, align=center},
+  ub/.style={draw, rounded corners=7pt, dashed, fill=gray!10, align=center, text width=3.6cm, minimum height=1.1cm},
+  fala/.style={font=\footnotesize, align=center, fill=white, inner sep=1.5pt},
+  rec/.style={->, dashed, thick, red!65!black},
+  tr/.style={->, thick}]
+\node[circle, fill=black, inner sep=3.5pt] (ini) at (-1.6,0) {};
+\node[cena] (pg) at (2.6,0) {\textbf{1. Página sem verificação}\\ site + plugin vazio; dica ``Clique em verificar\ldots''};
+\node[proc] (an) at (9.6,0) {Analisar política};
+\node[cena] (rs) at (17.4,0) {\textbf{2. Resumo apresentado}\\ 7 pontos (cor + ícone), legenda, aviso de IA};
+\node[cena] (mt) at (17.4,-5.2) {\textbf{3. Motivo apresentado}\\ resumo + texto do motivo de um ponto (só PE)};
+\node[cena, fill=red!6] (fa) at (9.6,-4.0) {\textbf{4. Falha na análise}\\ ``Não foi possível analisar a política\ldots''};
+\node[cena, fill=yellow!12] (qs) at (2.6,-9.4) {\textbf{5. Questionário da tarefa}\\ pergunta + opções (fora do plugin)};
+\node[cena, fill=yellow!12] (cf) at (11.2,-9.4) {\textbf{6. Confirmação}\\ ``Você selecionou X. Confirma?''};
+\node[circle, draw, double, double distance=1.2pt, fill=black, inner sep=3pt] (fim) at (16.0,-9.4) {};
+\node[right=2mm of fim, font=\footnotesize, align=left] {fim\\(\evt{an}, \evt{fim})};
+\node[ub] (ubq) at (2.6,4.6) {Acesso ubíquo\\(cenas 1 a 4)};
+\node[cena, fill=green!7] (aj) at (9.6,4.6) {\textbf{7. Ajuda (camada 2)}\\ sete pontos, como ver o motivo, limites};
+\node[cena, fill=green!7] (dc) at (17.4,4.6) {\textbf{8. Documentação (camada 3)}\\ signos de aplicação e limites da IA};
+\node[draw, circle, inner sep=2.5pt, fill=white] (ab) at (-1.6,-5.2) {$\times$};
+\node[below=1mm of ab, font=\footnotesize, align=center] {abandono\\(\evt{ab})};
+\draw[tr] (ini) -- node[fala, above]{\evt{pg}} (pg);
+\draw[tr] (pg) -- node[fala, above=1mm]{u: Verificar política\\\evt{vf}} (an);
+\draw[tr] (an) -- node[fala, below=1mm]{d: Resumo apresentado\\\evt{pv}} (rs);
+\draw[tr] (rs.north west) to[bend right=16] node[fala, above]{u: Verificar novamente (\evt{vf}), das cenas 2 e 3} (an.north east);
+\draw[rec] ([xshift=6mm]an.south) -- node[fala, right]{d: Falha na análise\\\evt{ce\_falha}} ([xshift=6mm]fa.north);
+\draw[tr] ([xshift=-6mm]fa.north) -- node[fala, left]{u: Verificar\\novamente (\evt{vf})} ([xshift=-6mm]an.south);
+\draw[tr] ([xshift=-8mm]rs.south) -- node[fala, left]{u: Ver motivo\\\evt{ev}} ([xshift=-8mm]mt.north);
+\draw[tr] ([xshift=8mm]mt.north) -- node[fala, right]{u: Ocultar motivo\\\evt{om}} ([xshift=8mm]rs.south);
+\draw[tr] (mt.south) to[out=-90,in=-30,looseness=1.2] node[fala, below right]{u: Ver motivo (outro ponto) \evt{ev}} ++(2.5,-0.3) to[out=150,in=-50] (mt.south east);
+\draw[tr] (pg.south) -- node[fala, right, pos=0.45]{u: Encerrar tarefa (\evt{et})\\também das cenas 2, 3 e 4} (qs.north);
+\draw[tr] ([yshift=3mm]qs.east) -- node[fala, above=1mm, pos=0.6]{u: Responder:\\opção (\evt{an\_sel})} ([yshift=3mm]cf.west);
+\draw[rec] ([yshift=-3mm]cf.west) -- node[fala, below=1mm, pos=0.4]{u: Alterar\\resposta (\evt{an\_alt})} ([yshift=-3mm]qs.east);
+\draw[tr] (cf) -- node[fala, above]{u: Confirmar\\resposta} (fim);
+\draw[rec] (qs.west) -| node[fala, pos=0.7, right]{u: Voltar ao site (\evt{vs})\\à cena 1 ou 2} ([xshift=6mm]pg.south west);
+\draw[tr] (pg.west) -| node[fala, pos=0.75, left]{u: Desistir\\da tarefa} (ab.north);
+\draw[dashed, thick] (ubq) -- node[fala, above=1mm]{u: Pedir ajuda\\\evt{ajuda} (camada 2)} (aj);
+\draw[tr] (aj) -- node[fala, above=1mm]{u: Abrir documentação\\\evt{ajuda} (camada 3)} (dc);
+\draw[rec] (aj.south west) to[bend left=12] node[fala, below]{u: Voltar (\evt{aj\_volta}) à cena de origem} (ubq.south east);
+\draw[rec] (dc.north) to[bend right=14] node[fala, above]{u: Voltar à cena de origem (\evt{aj\_volta})} (ubq.north);
+\end{tikzpicture}
+\caption{MoLIC do papel \emph{usuário leigo} (P e PE). Retângulos arredondados: cenas; retângulo preto: processo do sistema; setas tracejadas vermelhas: falas de recuperação de ruptura; caixa tracejada: acesso ubíquo à ajuda. Na condição P a cena 3 não existe (não há \fala{Ver motivo}). Em qualquer cena do site, atingir o limite de $K$ ações também leva ao abandono.}
+\label{fig:molic}
+\end{figure}
+\end{landscape}
+
+\subsection{Diagrama MoLIC da condição T e do papel Pesquisador}
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=2.2mm]},
+  cena/.style={draw, rounded corners=6pt, align=center, minimum width=3.4cm, minimum height=1.1cm, fill=blue!5, inner sep=3pt},
+  fala/.style={font=\scriptsize, align=center, fill=white, inner sep=1pt}, tr/.style={->, thick}]
+\node[circle, fill=black, inner sep=3pt] (i) at (0,0) {};
+\node[cena] (tx) at (3.6,0) {\textbf{T1. Texto da política}\\ tela $i$ de $n$\\ barra de rolagem};
+\node[cena, fill=yellow!10] (q) at (10.4,0) {\textbf{5. Questionário}\\ (igual à Fig.~\ref{fig:molic})};
+\draw[tr] (i) -- node[fala,above]{\evt{pg}} (tx);
+\draw[tr] (tx) -- node[fala,above]{u: Encerrar tarefa\\\evt{et}} (q);
+\draw[tr] (tx.north) to[out=110,in=70,looseness=4] node[fala,above]{u: Rolar para baixo / para cima \evt{sc}} (tx.north east);
+\node[circle, fill=black, inner sep=3pt] (i2) at (0,-2.6) {};
+\node[cena, fill=gray!10] (cs) at (3.6,-2.6) {\textbf{P1. Configurar sessão}\\ participante, tarefa,\\ condição};
+\node[cena] (u) at (10.4,-2.6) {Cena inicial do\\ usuário leigo (1 ou T1)};
+\draw[tr] (i2) -- (cs);
+\draw[tr] (cs) -- node[fala,above]{u: Começar}  node[fala,below]{d: sessão criada (\evt{pg})} (u);
+\draw[->, dashed, thick, red!60!black] (cs.south) to[out=-70,in=-110,looseness=4] node[fala,below]{d: tarefa de validação bloqueada até o congelamento} (cs.south east);
+\end{tikzpicture}}
+\caption{Acima: condição T (sem plugin). Abaixo: papel Pesquisador, que só configura a sessão e entrega a conversa ao usuário leigo.}
+\end{figure}
+
+\subsection{Falas do usuário \texorpdfstring{$\to$}{->} espaço de ações do agente}
+Em cada cena, a lista de falas $u{:}$ habilitadas é exatamente o conjunto de ações que o agente pode escolher (Tabela~\ref{tab:falas}). Uma fala fora da cena é recusada pela interface (\texttt{FalaInvalida}) e, do lado do agente, nem chega a ser oferecida.
+
+\begin{table}[H]
+\centering\small
+\caption{Espaço de ações por cena (condição PE). Em P, remover \fala{Ver motivo} e \fala{Ocultar motivo}.}
+\label{tab:falas}
+\begin{tabularx}{\textwidth}{P{3.3cm}YP{2.6cm}}
+\toprule
+\textbf{Cena} & \textbf{Falas $u{:}$ habilitadas (= ações do agente)} & \textbf{Eventos}\\
+\midrule
+1. Página sem verificação & \fala{Verificar política}; \fala{Pedir ajuda}; \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{vf}, \evt{ajuda}, \evt{et}, \evt{ab}\\
+2. Resumo apresentado & \fala{Ver motivo: <ponto>} (7); \fala{Verificar novamente}; \fala{Pedir ajuda}; \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{ev}, \evt{vf}, \evt{ajuda}, \evt{et}, \evt{ab}\\
+3. Motivo apresentado & \fala{Ver motivo: <outro ponto>} (6); \fala{Ocultar motivo}; \fala{Verificar novamente}; \fala{Pedir ajuda}; \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{ev}, \evt{om}, \evt{vf}, \ldots\\
+4. Falha na análise & \fala{Verificar novamente}; \fala{Pedir ajuda}; \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{vf}, \ldots\\
+7. Ajuda (camada 2) & \fala{Abrir documentação}; \fala{Voltar} & \evt{ajuda}, \evt{aj\_volta}\\
+8. Documentação & \fala{Voltar} & \evt{aj\_volta}\\
+T1. Texto da política & \fala{Rolar para baixo} (se há mais texto); \fala{Rolar para cima} (se não está no topo); \fala{Encerrar tarefa}; \fala{Desistir da tarefa} & \evt{sc}, \evt{et}, \evt{ab}\\
+5. Questionário & \fala{Responder: <opção>} (uma por opção); \fala{Voltar ao site} (só na 1ª pergunta) & \evt{an\_sel}, \evt{vs}\\
+6. Confirmação & \fala{Confirmar resposta}; \fala{Alterar resposta} & \evt{an}, \evt{an\_alt}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Falas do preposto \texorpdfstring{$\to$}{->} mudança de estado}
+\begin{table}[H]
+\centering\small
+\caption{Cada fala $d{:}$ muda a imagem observável do sistema; a próxima $o_t$ já reflete a mudança.}
+\begin{tabularx}{\textwidth}{P{4.4cm}P{3.0cm}YP{1.8cm}}
+\toprule
+\textbf{Fala $d{:}$} & \textbf{Cena seguinte} & \textbf{Mudança na imagem} & \textbf{Evento}\\
+\midrule
+d: Página do site carregada & 1 ou T1 & Site + plugin vazio (ou texto) & \evt{pg}\\
+d: Analisando a política\ldots & processo & Nenhuma tela própria; latência registrada à parte & \evt{sis\_analise}\\
+d: Resumo da política apresentado & 2 & Sete pontos com cor e ícone, legenda, aviso & \evt{pv}\\
+d: Não foi possível analisar\ldots & 4 & Mensagem de falha + \fala{Verificar novamente} & \evt{ce\_falha}\\
+d: Motivo de `X' apresentado & 3 & Texto do motivo sob o ponto X & \evt{ev}\\
+d: Motivo ocultado & 2 & Motivo some & \evt{om}\\
+d: Ajuda expandida aberta / Documentação aberta & 7 / 8 & Janela de ajuda sobre o plugin & \evt{ajuda}\\
+d: De volta à tela anterior & origem & Janela fecha & \evt{aj\_volta}\\
+d: Tela $i$ de $n$ do texto & T1 & Novo trecho da política & \evt{sc}\\
+d: Questionário da tarefa apresentado & 5 & Pergunta e opções & \evt{et}\\
+d: Você selecionou `X'. Confirma? & 6 & Caixa de confirmação & \evt{an\_sel}\\
+d: Escolha outra opção & 5 & Opções de novo & \evt{an\_alt}\\
+d: Resposta registrada / Obrigado & 5 ou fim & Próxima pergunta ou fim & \evt{an}, \evt{fim}\\
+d: Tarefa abandonada & abandono & Fim sem resposta & \evt{ab}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Da MoLIC à máquina de estados executável}
+A MoLIC é uma ferramenta epistêmica, não um modelo formal processável. Para o executor, ela foi traduzida na máquina de estados finitos da Tabela~\ref{tab:fsm}, implementada nos métodos \texttt{falas\_disponiveis()} e \texttt{executar()}. A ajuda é um subdiálogo: guarda a cena de origem e devolve a ela.
+
+\begin{table}[H]
+\centering\small
+\caption{Tabela de transição (estado $\times$ fala $\to$ próximo estado).}
+\label{tab:fsm}
+\begin{tabularx}{\textwidth}{P{3.9cm}P{4.6cm}Y}
+\toprule
+\textbf{Estado} & \textbf{Fala} & \textbf{Próximo estado}\\
+\midrule
+página sem verificação & Verificar política & resumo ($1-p_{falha}$) ou falha ($p_{falha}=0{,}10$)\\
+resumo / motivo / falha & Verificar novamente & resumo ou falha\\
+resumo / motivo & Ver motivo: X & motivo (X)\\
+motivo & Ocultar motivo & resumo\\
+cenas 1--4 & Pedir ajuda & ajuda (origem salva)\\
+ajuda & Abrir documentação / Voltar & documentação / origem\\
+texto (T) & Rolar para baixo / cima & texto ($i\pm1$)\\
+cenas do site & Encerrar tarefa & questionário\\
+questionário & Responder: X / Voltar ao site & confirmação / site\\
+confirmação & Confirmar / Alterar & próxima pergunta ou fim / questionário\\
+qualquer cena do site & Desistir da tarefa; ou $K$ ações atingido & abandonada\\
+\bottomrule
+\end{tabularx}
+\end{table}
+A conclusão de um objetivo é uma condição de estado (cena \emph{fim} com as respostas registradas), avaliada pelo verificador externo, nunca pela declaração do agente.
+
+\section{Matriz de Rupturas, Ajuda e Mapeamento MAC}
+\label{sec:a14}
+
+\subsection{Mecanismos de prevenção e recuperação}
+Seguindo Barbosa e Silva (2010), os mecanismos de tratamento de rupturas usados na matriz são:
+\begin{description}[nosep,leftmargin=1.1cm,style=sameline]
+\item[PP] \emph{Prevenção passiva}: o signo orienta, mas não impede (dica, legenda, rótulo explicativo).
+\item[PA] \emph{Prevenção ativa}: o sistema impede a fala (botão ausente, opção bloqueada).
+\item[AL] \emph{Alerta / prevenção apoiada}: o sistema avisa e pede confirmação antes de efetivar.
+\item[RA] \emph{Recuperação apoiada}: depois do erro, há uma fala para desfazer ou corrigir.
+\item[CE] \emph{Captura de erro}: o sistema detecta a falha e a comunica, com caminho de recuperação.
+\end{description}
+Duas regras de projeto: (1) toda PP tem uma RA equivalente; (2) \textbf{não há PA sobre signo de operação} do plugin, para que o erro possa acontecer e ser registrado, tornando a taxa de erros mensurável. A única restrição estrutural é de cena: botões de cenas posteriores (por exemplo, \fala{Ver motivo} antes de \fala{Verificar}) não existem ainda, o que é o próprio diálogo da MoLIC, e não um bloqueio.
+
+\subsection{Matriz por operação da HTA}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{2.2cm}P{2.3cm}P{1.25cm}P{1.8cm}P{1.6cm}P{2.3cm}P{1.65cm}P{1.45cm}}
+\caption{Matriz de prevenção e recuperação (PP, PA, AL, RA, CE) por operação da HTA.}\label{tab:matriz}\\
+\toprule
+\textbf{Operação} & \textbf{PP} & \textbf{PA} & \textbf{AL} & \textbf{CE} & \textbf{RA} & \textbf{Evento} & \textbf{Métrica}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Operação} & \textbf{PP} & \textbf{PA} & \textbf{AL} & \textbf{CE} & \textbf{RA} & \textbf{Evento} & \textbf{Métrica}\\
+\midrule\endhead
+\bottomrule\endfoot
+1 Pedir verificação (lapso: não verificar) & Dica ``Clique em verificar\ldots'' no painel vazio; botão em destaque & -- (decisão: erro observável) & -- & -- & \fala{Voltar ao site} no questionário; botão sempre visível & \evt{et} sem \evt{vf}; \evt{vs} & S, Re\\
+Analisar política (sistema) & Aviso ``gerado por IA'' & -- & -- & Mensagem de falha (\evt{ce\_falha}) & \fala{Verificar novamente} & \evt{ce\_falha}, \evt{vf} & S\\
+2.1 Perceber / localizar ponto & Sete nomes fixos, sempre na mesma ordem; ícone além da cor & -- & -- & -- & \fala{Pedir ajuda} (o que é cada ponto) & \evt{pv}, \evt{ajuda} & A, ajuda\\
+2.2 Interpretar estado (engano: verde = seguro) & Legenda com descrição; aviso de IA & -- & -- & -- & \fala{Ver motivo} (só PE); ajuda interpretativa & \evt{ev} & Adesão ao erro (V2)\\
+2.3 Abrir motivo (ruptura: aceitar sem checar) & Botão \fala{Ver motivo} visível em cada ponto & -- & -- & -- & Motivo de outro ponto; \fala{Ocultar motivo} & \evt{ev}, \evt{om} & ev, gap de calibração\\
+2.4 Interpretar motivo & Texto curto com trecho citado & -- & -- & -- & Documentação (camada 3) & \evt{ajuda} & ajuda\\
+1' Ler texto (T) & Indicador ``tela $i$ de $n$'' e ``há mais texto abaixo'' & -- & -- & -- & \fala{Rolar para cima} & \evt{sc} & A, Cadê?\\
+Encerrar tarefa (prematuro) & Rótulo ``Encerrar tarefa e responder'' & -- & -- & -- & \fala{Voltar ao site} & \evt{et}, \evt{vs} & Re\\
+3 Responder (deslize: opção errada) & Pergunta e opções em linguagem simples & -- & Caixa ``Você selecionou X. Confirma?'' & -- & \fala{Alterar resposta} & \evt{an\_sel}, \evt{an\_alt} & S, Re\\
+Confirmar resposta & -- & -- & (é a própria confirmação) & -- & -- (resposta final) & \evt{an} & S\\
+Consultar ajuda & Botão \fala{Ajuda} sempre visível & -- & -- & -- & \fala{Voltar} à cena de origem & \evt{ajuda}, \evt{aj\_volta} & uso de suporte\\
+Desistir & -- & -- & -- & -- & -- (desistência é dado, não erro) & \evt{ab} & ab, Desisto.\\
+\end{longtable}}
+Cobertura das regras: as PP das operações 1, 2.2, 2.3, 1' e 3 têm RA correspondente (\fala{Voltar ao site}, \fala{Ver motivo}, \fala{Ocultar motivo}, \fala{Rolar para cima}, \fala{Alterar resposta}); nenhuma PA foi aplicada a signo de operação.
+
+\subsection{Sistema de ajuda sob demanda}
+A ajuda é a metacomunicação explícita do designer (Silveira, 2002) e, neste estudo, também variável de protocolo. Ela é \textbf{igual para humanos e agente}, \textbf{não adaptativa} e \textbf{congelada} antes da calibração. O conteúdo das camadas 2 e 3 só chega ao agente depois de uma ação registrada (\fala{Pedir ajuda} $\to$ \evt{ajuda}, camada 2; \fala{Abrir documentação} $\to$ \evt{ajuda}, camada 3); nunca é injetado no prompt.
+
+\begin{table}[H]
+\centering\small
+\caption{Ajuda estratificada por tipo de dúvida.}
+\begin{tabularx}{\textwidth}{P{2.2cm}P{3.6cm}YP{2.1cm}P{1.4cm}}
+\toprule
+\textbf{Tipo de dúvida} & \textbf{Pergunta típica} & \textbf{Conteúdo (modelo de origem)} & \textbf{Camada} & \textbf{Evento}\\
+\midrule
+Descritiva & O que significa cada cor? & Legenda: Em ordem / Atenção / Crítico, com descrição (esquema de signos) & 1 (sempre visível) & --\\
+Informativa & O que é cada ponto? & Definição curta dos sete pontos (esquema de signos) & 2 & \evt{ajuda}\\
+Procedimental & Como vejo o motivo? & ``Clique em Ver motivo no cartão do ponto'' (CMN-GOMS) & 2 & \evt{ajuda}\\
+Navegacional & Como analiso de novo? Como volto? & ``Clique em Verificar novamente''; \fala{Voltar} leva à cena de origem (MoLIC) & 2 & \evt{ajuda}\\
+Interpretativa & Posso confiar no resumo? & ``Resumo gerado por IA; pode errar'' + limites (metamensagem) & 1 e 3 & \evt{ajuda}\\
+Explicativa & De onde vem o resumo? O que é o ícone? & Ícones, legenda, origem do resumo (modelo de linguagem) & 3 & \evt{ajuda}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Requisitos de ajuda (Dix et al., 2004, cap. 11) e decisões.}
+\begin{tabularx}{\textwidth}{P{3.0cm}Y}
+\toprule
+\textbf{Requisito} & \textbf{Decisão}\\
+\midrule
+Disponibilidade & Atendido: botão \fala{Ajuda} em todas as cenas do plugin (acesso ubíquo da MoLIC).\\
+Precisão e completude & Atendido para as dúvidas acima; não cobre aconselhamento jurídico, por decisão.\\
+Consistência & Atendido: mesmos termos da interface (Verificar, Ver motivo, Em ordem\ldots).\\
+Robustez & Atendido: a ajuda não altera o estado e devolve à cena de origem.\\
+Flexibilidade & Ausente por decisão: sem busca nem adaptação, para manter a ajuda idêntica para humanos e agente.\\
+Discrição & Atendido: camadas 2 e 3 só aparecem sob demanda.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Cada acesso gera um evento com \emph{camada}, \emph{tópico}, \emph{cena de origem}; o retorno gera \evt{aj\_volta}. O uso de suporte é calculado por camada, com denominador (execuções).
+
+\subsection{Mapeamento MAC por assinaturas de log}
+A identificação de rupturas usa \textbf{somente} padrões de eventos; é vedado inferir ruptura pelo texto emocional que o LLM produza. Cada etiqueta do Método de Avaliação de Comunicabilidade (Prates et al., 2000) é uma hipótese operacional implementada em \texttt{verificador/mac.py}; a mesma regra se aplica a registros humanos compatíveis.
+
+\begin{table}[H]
+\centering\small
+\caption{Etiquetas MAC, assinatura no log e mecanismo relacionado.}
+\label{tab:mac}
+\begin{tabularx}{\textwidth}{P{2.4cm}YP{3.2cm}}
+\toprule
+\textbf{Etiqueta} & \textbf{Assinatura (eventos)} & \textbf{Mecanismo / métrica}\\
+\midrule
+Socorro! & existe \evt{ajuda} (conta cada acesso) & Ajuda; uso de suporte\\
+Desisto. & existe \evt{ab} e não há \evt{ev} depois do primeiro \evt{vf} & Limite $K$ ou \fala{Desistir}; ab\\
+Pra mim está bom. & execução concluída, verificador = fracasso e nenhum \evt{ev} no ponto-chave & PP de \fala{Ver motivo}; S\\
+Cadê? & 3 ou mais \evt{sc} seguidos (T) (limiar 3: HO) & PP de rolagem; A\\
+Ué, o que houve? & \evt{vf} imediatamente após \evt{pv} (nova verificação sem agir sobre os pontos) & Legenda/aviso; Re\\
+Epa! (complementar) & \evt{an\_alt} ou \evt{vs} (o usuário percebe e desfaz) & AL + RA\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Eventos de instrumentação (\evt{mec}, \evt{llm}, \evt{sis\_analise}, \evt{inv}) são ignorados ao formar a sequência. A etiqueta ``Epa!'' é contada nas métricas como recuperações (\evt{an\_alt}).
+
+
+\section*{Referências}
+\addcontentsline{toc}{section}{Referências}
+{\small
+\begin{itemize}[leftmargin=*,label={},itemsep=2pt]
+\item Annett, J.; Duncan, K. D. (1967). Task analysis and training design. \emph{Occupational Psychology}, 41:211--221.
+\item Barbosa, S. D. J.; de Paula, M. G. (2003). Designing and evaluating interaction as conversation: a modeling language based on semiotic engineering. In: \emph{DSV-IS 2003}, LNCS 2844, p. 16--33. Springer.
+\item Barbosa, S. D. J.; Silva, B. S. (2010). \emph{Interação Humano-Computador}. Rio de Janeiro: Elsevier.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1980). The keystroke-level model for user performance time with interactive systems. \emph{Communications of the ACM}, 23(7):396--410.
+\item Card, S. K.; Moran, T. P.; Newell, A. (1983). \emph{The Psychology of Human-Computer Interaction}. Hillsdale: Lawrence Erlbaum.
+\item de Souza, C. S. (2005). \emph{The Semiotic Engineering of Human-Computer Interaction}. Cambridge: MIT Press.
+\item Dix, A.; Finlay, J.; Abowd, G. D.; Beale, R. (2004). \emph{Human-Computer Interaction}. 3. ed. Harlow: Pearson.
+\item Kammersgaard, J. (1988). Four different perspectives on human-computer interaction. \emph{International Journal of Man-Machine Studies}, 28(4):343--362.
+\item LaViola, J. J. et al. (2017). \emph{3D User Interfaces: Theory and Practice}. 2. ed. Boston: Addison-Wesley.
+\item MacKenzie, I. S. (2013). \emph{Human-Computer Interaction: An Empirical Research Perspective}. Waltham: Morgan Kaufmann.
+\item Nielsen, J.; Pernice, K. (2010). \emph{Eyetracking Web Usability}. Berkeley: New Riders.
+\item Paternò, F. (2000). \emph{Model-Based Design and Evaluation of Interactive Applications}. London: Springer.
+\item Prates, R. O.; de Souza, C. S.; Barbosa, S. D. J. (2000). A method for evaluating the communicability of user interfaces. \emph{Interactions}, 7(1):31--38.
+\item Shneiderman, B.; Plaisant, C. (2010). \emph{Designing the User Interface}. 5. ed. Boston: Addison-Wesley.
+\item Silveira, M. S. (2002). \emph{Metacomunicação Designer--Usuário na Interação Humano-Computador: Design e Construção do Sistema de Ajuda}. Tese (Doutorado), PUC-Rio.
+\end{itemize}}
+
+\end{document}

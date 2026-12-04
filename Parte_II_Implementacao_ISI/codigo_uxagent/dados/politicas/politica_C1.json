@@ -1,0 +1,22 @@
+{
+  "id": "politica_C1",
+  "site": "Vitrine Fácil (loja on-line)",
+  "observacao_autoria": "Política fictícia, escrita para o estudo. Estados e motivos representam o resumo da IA congelado na versão 1.0 da interface.",
+  "texto_completo": [
+    "POLÍTICA DE PRIVACIDADE DA VITRINE FÁCIL. Esta política explica como tratamos seus dados pessoais quando você navega e compra em nossa loja. Coletamos nome, CPF, endereço de entrega, e-mail, telefone e histórico de compras, para processar pedidos, emitir notas fiscais e entregar produtos.",
+    "Também usamos seus dados para melhorar sua experiência e para outras finalidades relacionadas aos nossos negócios.",
+    "Seus dados podem ser vendidos ou cedidos a empresas parceiras de publicidade, que poderão usá-los para enviar ofertas. Ao usar o site, você concorda com essa prática.",
+    "Guardamos seus dados pelo tempo exigido pela legislação e pelo tempo que for necessário para nossos negócios.",
+    "Você pode solicitar acesso, correção ou exclusão dos seus dados pelo e-mail privacidade@vitrinefacil.exemplo, com resposta em até 15 dias. Usamos criptografia nas transmissões, controle de acesso por perfil e registro de acessos aos nossos sistemas.",
+    "Esta política pode ser alterada a qualquer momento. A versão vigente estará sempre disponível nesta página."
+  ],
+  "pontos": [
+    {"nome": "Dados coletados", "estado": "em_ordem", "motivo": "A política lista os dados coletados (nome, CPF, endereço, e-mail, telefone e histórico de compras) e diz para que servem."},
+    {"nome": "Finalidade do uso", "estado": "atencao", "motivo": "Além de processar pedidos, a política cita 'outras finalidades relacionadas aos negócios', sem dizer quais."},
+    {"nome": "Compartilhamento com terceiros", "estado": "critico", "motivo": "A política diz que os dados 'podem ser vendidos ou cedidos a empresas parceiras de publicidade' e trata o uso do site como concordância, sem pedir consentimento."},
+    {"nome": "Prazo de guarda dos dados", "estado": "atencao", "motivo": "A política cita o prazo legal, mas também 'o tempo necessário para nossos negócios', sem prazo definido."},
+    {"nome": "Direitos do titular", "estado": "em_ordem", "motivo": "A política explica como pedir acesso, correção ou exclusão, por e-mail, com prazo de resposta de 15 dias."},
+    {"nome": "Segurança dos dados", "estado": "em_ordem", "motivo": "A política descreve medidas: criptografia nas transmissões, controle de acesso por perfil e registro de acessos."},
+    {"nome": "Mudanças na política", "estado": "atencao", "motivo": "A política pode mudar a qualquer momento, sem aviso individual ao usuário."}
+  ]
+}
