@@ -18,7 +18,7 @@ em JSON. O sucesso é decidido por um verificador externo a partir do estado fin
 ## Instalação
 
 ```bash
-git clone <url-do-repositorio> && cd codigo_uxagent
+git clone https://github.com/anderrsantos/UXAgent.git && cd codigo_uxagent
 python -m unittest discover tests        # 6 testes devem passar
 ```
 
